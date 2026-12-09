@@ -1,0 +1,502 @@
+<?php
+
+namespace App\Support;
+
+class ConcertDefaults
+{
+    public const SECTION_KEYS = [
+        'rules', 'program', 'about', 'songs', 'composer', 'choir',
+        'conductor', 'soloists', 'members', 'accompanists',
+    ];
+
+    public const NAME_TITLED = ['composer', 'choir', 'conductor'];
+
+    public const FONTS = [
+        'Outfit'            => 'wght@300;400;500;600',
+        'Plus Jakarta Sans' => 'ital,wght@0,300;0,400;0,500;0,600;1,400',
+        'DM Sans'           => 'ital,wght@0,300;0,400;0,500;0,600;1,400',
+        'Montserrat'        => 'ital,wght@0,300;0,400;0,500;0,600;1,400',
+        'Poppins'           => 'ital,wght@0,300;0,400;0,500;0,600;1,400',
+        'Cormorant Garamond'=> 'ital,wght@0,400;0,500;0,600;1,400;1,500',
+        'EB Garamond'       => 'ital,wght@0,400;0,500;0,600;1,400;1,500',
+        'Playfair Display'  => 'ital,wght@0,400;0,500;0,600;1,400;1,500',
+        'Lora'              => 'ital,wght@0,400;0,500;0,600;1,400;1,500',
+        'Libre Baskerville' => 'ital,wght@0,400;0,700;1,400',
+        'Instrument Serif'  => 'ital@0;1',
+        'Marcellus'         => '',
+        'Cinzel'            => 'wght@400;500;600',
+        'Amiri'             => 'ital,wght@0,400;0,700;1,400;1,700',
+        'Great Vibes'       => '',
+        'Oswald'            => 'wght@300;400;500;600',
+        'Shippori Mincho'   => 'wght@400;500;600;700',
+        'Zen Kaku Gothic New' => 'wght@300;400;500;700',
+    ];
+
+    public const TEMPLATES = [
+        'natal-messiah' => 'Konser Natal: Messiah',
+        'natal-lagu' => 'Konser Lagu Natal',
+        'lebaran' => 'Halalbihalal Lebaran',
+        'paskah' => 'Konser Paskah',
+        'kemerdekaan' => 'Konser Kemerdekaan',
+        'anniversary' => 'Anniversary',
+    ];
+
+    public static function template(string $key): ?array
+    {
+        if (!array_key_exists($key, self::TEMPLATES)) return null;
+        $file = resource_path('templates/' . $key . '.json');
+        if (!is_file($file)) return null;
+        $data = json_decode((string) file_get_contents($file), true);
+        return is_array($data) ? self::normalize($data) : null;
+    }
+
+    public const ORNAMENTS = [
+        'none'    => 'Tanpa ornamen',
+        'natal'   => 'Natal',
+        'lebaran' => 'Lebaran',
+        'paskah'  => 'Paskah',
+        'jepang'  => 'Jepang',
+        'merdeka' => 'Merdeka',
+        'custom'  => 'Gambar sendiri',
+    ];
+
+    public const ICONS = [
+        'auto' => 'Ikut ornamen', 'star' => 'Bintang', 'lebaran' => 'Ketupat', 'paskah' => 'Salib', 'jepang' => 'Lentera', 'merdeka' => 'Bendera',
+    ];
+
+    public const ICON_GLYPHS = [
+        'star' => '<path d="M12 1.5l1.9 7.1 7.1 1.9-7.1 1.9L12 19.5l-1.9-7.1-7.1-1.9 7.1-1.9z" fill="currentColor"/>',
+        'lebaran' => '<path d="M12 3.5L19.5 11L12 18.5L4.5 11Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.25 7.25L15.75 14.75M15.75 7.25L8.25 14.75M10.1 5.4L17.6 12.9M13.9 5.4L6.4 12.9M6.4 9.1L13.9 16.6M17.6 9.1L10.1 16.6" stroke="currentColor" stroke-width=".8" opacity=".8"/><path d="M12 18.5Q11 21 8.5 22.5M12 18.5Q13.4 21 16 21.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>',
+        'paskah' => '<path d="M10.8 3.5H13.2V20.5H10.8ZM6.5 7.8H17.5V10.2H6.5Z" fill="currentColor"/><path d="M18.5 13.7L20.8 14.6M14.7 17.5L15.6 19.8M9.3 17.5L8.4 19.8M5.5 13.7L3.2 14.6M5.5 8.3L3.2 7.4M9.3 4.5L8.4 2.2M14.7 4.5L15.6 2.2M18.5 8.3L20.8 7.4" stroke="currentColor" stroke-width=".9" stroke-linecap="round" opacity=".6"/>',
+        'jepang' => '<path d="M12 1.5V3.5M12 21V23" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="8.5" y="3.5" width="7" height="2" rx=".6" fill="currentColor"/><rect x="8.5" y="19" width="7" height="2" rx=".6" fill="currentColor"/><path d="M8.5 5.5H15.5C19.6 7 20.6 10 20.6 12.25S19.6 17.5 15.5 19H8.5C4.4 17.5 3.4 14.5 3.4 12.25S4.4 7 8.5 5.5Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.7 9.3H18.3M5 12.25H19M5.7 15.2H18.3" stroke="currentColor" stroke-width=".8" opacity=".7"/>',
+        'merdeka' => '<path d="M5 2.5V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.8 4C9 3 11 5 14.5 4.2C16.5 3.8 18 3.9 19.5 4.4V9.4C18 8.9 16.5 8.8 14.5 9.2C11 10 9 8 5.8 9Z" fill="currentColor"/><path d="M5.8 9C9 8 11 10 14.5 9.2C16.5 8.8 18 8.9 19.5 9.4V14.4C18 13.9 16.5 13.8 14.5 14.2C11 15 9 13 5.8 14Z" fill="#fff" stroke="currentColor" stroke-width=".8"/>',
+    ];
+
+    public const THEME_PRESETS = [
+        'natal-emas' => [
+            'label' => 'Natal Hitam Emas',
+            'bg' => '#000000', 'bgSoft' => '#08080a', 'card' => '#0f0f12', 'ink' => '#f6f3ec', 'accent' => '#d8b56a',
+            'headingFont' => 'Outfit', 'bodyFont' => 'Cormorant Garamond', 'accentFont' => 'Instrument Serif',
+            'ornament' => 'natal', 'sparkles' => true, 'grain' => true,
+        ],
+        'natal-merah' => [
+            'label' => 'Natal Merah',
+            'bg' => '#2b070d', 'bgSoft' => '#350a12', 'card' => '#420e18', 'ink' => '#fbf0e6', 'accent' => '#e3bf74',
+            'headingFont' => 'Playfair Display', 'bodyFont' => 'Lora', 'accentFont' => 'Playfair Display',
+            'ornament' => 'natal', 'sparkles' => true, 'grain' => true,
+        ],
+        'lebaran-zamrud' => [
+            'label' => 'Lebaran Hijau',
+            'bg' => '#052219', 'bgSoft' => '#082b20', 'card' => '#0c3527', 'ink' => '#f4f0e2', 'accent' => '#dcc074',
+            'headingFont' => 'Marcellus', 'bodyFont' => 'Lora', 'accentFont' => 'Amiri',
+            'ornament' => 'lebaran', 'sparkles' => true, 'grain' => true,
+        ],
+        'paskah-terang' => [
+            'label' => 'Paskah Putih',
+            'bg' => '#faf6ee', 'bgSoft' => '#f2ecdf', 'card' => '#ffffff', 'ink' => '#231e15', 'accent' => '#a3822f',
+            'headingFont' => 'Cormorant Garamond', 'bodyFont' => 'EB Garamond', 'accentFont' => 'Cormorant Garamond',
+            'ornament' => 'paskah', 'sparkles' => true, 'grain' => false,
+        ],
+        'anniversary-jepang' => [
+            'label' => 'Anniversary Jepang',
+            'bg' => '#b0111d', 'bgSoft' => '#141012', 'card' => '#1d1719', 'ink' => '#fff6ee', 'accent' => '#f4ead8',
+            'headingFont' => 'Shippori Mincho', 'bodyFont' => 'Zen Kaku Gothic New', 'accentFont' => 'Shippori Mincho',
+            'ornament' => 'jepang', 'sparkles' => false, 'grain' => true,
+        ],
+        'merdeka' => [
+            'label' => 'Kemerdekaan RI',
+            'bg' => '#fbfaf7', 'bgSoft' => '#f3eee8', 'card' => '#ffffff', 'ink' => '#1c1515', 'accent' => '#ce1126',
+            'headingFont' => 'Oswald', 'bodyFont' => 'DM Sans', 'accentFont' => 'Playfair Display',
+            'ornament' => 'merdeka', 'sparkles' => false, 'grain' => false,
+        ],
+    ];
+
+    public const SECTION_OPTIONS = [
+        'rules'        => ['showNumbers' => true],
+        'program'      => ['showComposer' => true, 'showPerformer' => true],
+        'about'        => [],
+        'songs'        => ['showNumber' => true, 'showKind' => false, 'showTranslation' => true, 'showScripture' => true, 'showNotes' => true],
+        'composer'     => ['showPhoto' => true, 'showYears' => true],
+        'choir'        => ['showPhoto' => true],
+        'conductor'    => ['showPhoto' => true],
+        'soloists'     => ['showPhoto' => true, 'showBio' => true],
+        'members'      => ['showPhotos' => true, 'showCount' => true],
+        'accompanists' => ['showPhotos' => true, 'showCount' => true],
+    ];
+
+    public const HERO_OPTIONS = ['showCountdown' => true, 'showFacts' => true, 'showButtons' => true];
+    public const FOOTER_OPTIONS = ['showGreeting' => true, 'showSocials' => true, 'showContacts' => true, 'showSponsors' => true];
+
+    public static function sectionDefaults(): array
+    {
+        $rows = [
+            ['key' => 'rules',        'visible' => true, 'navLabel' => 'Tata Tertib',   'eyebrow' => 'Mohon diperhatikan', 'title' => 'Tata Tertib', 'titleAccent' => 'Penonton'],
+            ['key' => 'program',      'visible' => true, 'navLabel' => 'Program',       'eyebrow' => '', 'title' => 'Program', 'titleAccent' => 'Konser'],
+            ['key' => 'about',        'visible' => true, 'navLabel' => 'Tentang Karya', 'eyebrow' => 'Catatan dari kami', 'title' => 'Tentang Konser', 'titleAccent' => ''],
+            ['key' => 'songs',        'visible' => true, 'navLabel' => 'Lagu & Makna',  'eyebrow' => '', 'title' => 'Lagu &', 'titleAccent' => 'Makna'],
+            ['key' => 'composer',     'visible' => true, 'navLabel' => 'Komposer',      'eyebrow' => 'Komposer', 'title' => '', 'titleAccent' => ''],
+            ['key' => 'choir',        'visible' => true, 'navLabel' => 'Choir',         'eyebrow' => 'Tentang kami', 'title' => '', 'titleAccent' => ''],
+            ['key' => 'conductor',    'visible' => true, 'navLabel' => 'Konduktor',     'eyebrow' => 'Konduktor', 'title' => '', 'titleAccent' => ''],
+            ['key' => 'soloists',     'visible' => true, 'navLabel' => 'Solois',        'eyebrow' => '', 'title' => 'Para', 'titleAccent' => 'Solois'],
+            ['key' => 'members',      'visible' => true, 'navLabel' => 'Anggota',       'eyebrow' => '', 'title' => 'Anggota', 'titleAccent' => 'Choir'],
+            ['key' => 'accompanists', 'visible' => true, 'navLabel' => 'Pengiring',     'eyebrow' => '', 'title' => 'Para', 'titleAccent' => 'Pengiring'],
+        ];
+        return array_map(fn ($sec) => $sec + ['options' => self::SECTION_OPTIONS[$sec['key']]], $rows);
+    }
+
+    public static function blank(): array
+    {
+        return [
+            'theme' => self::presetTheme('natal-emas'),
+            'meta' => [
+                'brandName' => 'Sanggar Harmoni', 'logo' => '', 'favicon' => '',
+                'presenter' => '', 'title' => '', 'titleAccent' => '', 'subtitle' => '',
+                'date' => '', 'time' => '', 'doorsOpen' => '', 'startAt' => '', 'durationMinutes' => 120,
+                'venue' => '', 'venueAddress' => '', 'mapsUrl' => '',
+            ],
+            'hero' => ['videoType' => 'none', 'video' => '', 'youtubeUrl' => '', 'poster' => ''] + self::HERO_OPTIONS,
+            'sections' => self::sectionDefaults(),
+            'houseRules' => [],
+            'program' => [],
+            'about' => ['body' => ''],
+            'songs' => [],
+            'composers' => [],
+            'choir' => ['name' => '', 'photo' => '', 'bio' => ''],
+            'conductors' => [],
+            'soloists' => [],
+            'members' => [],
+            'accompanists' => [],
+            'footer' => ['greeting' => '', 'copyright' => '', 'socials' => [], 'contacts' => [], 'sponsors' => []] + self::FOOTER_OPTIONS,
+        ];
+    }
+
+    public static function normalize(array $in): array
+    {
+        $d = self::blank();
+
+        $d['theme'] = self::normalizeTheme(self::arr($in['theme'] ?? null));
+
+        $m = self::arr($in['meta'] ?? null);
+        foreach (['brandName', 'presenter', 'title', 'titleAccent', 'subtitle', 'date', 'time', 'doorsOpen', 'venue', 'venueAddress'] as $k) {
+            $d['meta'][$k] = self::str($m[$k] ?? '', 200);
+        }
+        $d['meta']['logo'] = self::path($m['logo'] ?? '');
+        $d['meta']['favicon'] = self::path($m['favicon'] ?? '');
+        $d['meta']['mapsUrl'] = self::url($m['mapsUrl'] ?? '');
+        $start = is_string($m['startAt'] ?? null) ? substr($m['startAt'], 0, 16) : '';
+        $d['meta']['startAt'] = preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $start) ? $start : '';
+        $dur = $m['durationMinutes'] ?? 120;
+        $d['meta']['durationMinutes'] = max(10, min(600, is_numeric($dur) ? (int) $dur : 120));
+
+        $h = self::arr($in['hero'] ?? null);
+        $d['hero']['videoType'] = self::oneOf($h['videoType'] ?? null, ['none', 'mp4', 'youtube']) ?? 'none';
+        $d['hero']['video'] = self::path($h['video'] ?? '');
+        $d['hero']['youtubeUrl'] = self::str($h['youtubeUrl'] ?? '', 300);
+        $d['hero']['poster'] = self::path($h['poster'] ?? '');
+        foreach (self::HERO_OPTIONS as $k => $def) {
+            $d['hero'][$k] = self::bool($h[$k] ?? $def);
+        }
+
+        $defaults = collect(self::sectionDefaults())->keyBy('key');
+        $seen = [];
+        $sections = [];
+        foreach (self::arr($in['sections'] ?? null) as $s) {
+            $s = self::arr($s);
+            $key = self::oneOf($s['key'] ?? null, self::SECTION_KEYS);
+            if ($key === null || isset($seen[$key])) continue;
+            $seen[$key] = true;
+            $sections[] = [
+                'key' => $key,
+                'visible' => self::bool($s['visible'] ?? true),
+                'navLabel' => self::str($s['navLabel'] ?? '', 40) ?: $defaults[$key]['navLabel'],
+                'eyebrow' => self::str($s['eyebrow'] ?? '', 120),
+                'title' => self::str($s['title'] ?? '', 120),
+                'titleAccent' => self::str($s['titleAccent'] ?? '', 120),
+                'options' => self::options(self::arr($s['options'] ?? null), self::SECTION_OPTIONS[$key]),
+            ];
+        }
+        foreach ($defaults as $key => $def) {
+            if (!isset($seen[$key])) $sections[] = $def;
+        }
+        $d['sections'] = $sections;
+
+        $d['houseRules'] = self::list($in['houseRules'] ?? [], fn ($r) => [
+            'title' => self::str($r['title'] ?? '', 120),
+            'text' => self::str($r['text'] ?? '', 600),
+        ]);
+
+        $d['program'] = self::list($in['program'] ?? [], fn ($b) => [
+            'type' => ($b['type'] ?? '') === 'intermission' ? 'intermission' : 'session',
+            'title' => self::str($b['title'] ?? '', 150),
+            'time' => self::str($b['time'] ?? '', 60),
+            'showTime' => self::bool($b['showTime'] ?? true),
+            'items' => self::list($b['items'] ?? [], fn ($i) => [
+                'no' => self::str($i['no'] ?? '', 10),
+                'title' => self::str($i['title'] ?? '', 200),
+                'composer' => self::str($i['composer'] ?? '', 120),
+                'performer' => self::str($i['performer'] ?? '', 200),
+            ]),
+        ]);
+
+        $d['about']['body'] = self::str(self::arr($in['about'] ?? null)['body'] ?? '', 6000);
+
+        $d['songs'] = self::list($in['songs'] ?? [], fn ($g) => [
+            'session' => self::str($g['session'] ?? '', 150),
+            'items' => self::list($g['items'] ?? [], fn ($s) => [
+                'no' => self::str($s['no'] ?? '', 10),
+                'type' => self::str($s['type'] ?? '', 60),
+                'voice' => self::str($s['voice'] ?? '', 60),
+                'title' => self::str($s['title'] ?? '', 200),
+                'lyrics' => self::str($s['lyrics'] ?? '', 6000),
+                'translation' => self::str($s['translation'] ?? '', 6000),
+                'scripture' => self::str($s['scripture'] ?? '', 150),
+                'notes' => self::str($s['notes'] ?? '', 2000),
+            ]),
+        ]);
+
+        $person = fn ($p) => [
+            'name' => self::str($p['name'] ?? '', 120),
+            'role' => self::str($p['role'] ?? '', 120),
+            'photo' => self::path($p['photo'] ?? ''),
+            'bio' => self::str($p['bio'] ?? '', 3000),
+        ];
+        $d['composers'] = self::list($in['composers'] ?? [], fn ($p) => $person($p) + ['years' => self::str($p['years'] ?? '', 60)]);
+        $d['conductors'] = self::list($in['conductors'] ?? [], $person);
+        $d['soloists'] = self::list($in['soloists'] ?? [], $person);
+
+        $c = self::arr($in['choir'] ?? null);
+        $d['choir'] = [
+            'name' => self::str($c['name'] ?? '', 120),
+            'photo' => self::path($c['photo'] ?? ''),
+            'bio' => self::str($c['bio'] ?? '', 4000),
+        ];
+
+        $roster = function ($g) {
+            $people = $g['people'] ?? null;
+            if (!is_array($people)) {
+                $people = self::namesToPeople(is_string($g['names'] ?? null) ? $g['names'] : '');
+            }
+            return [
+                'group' => self::str($g['group'] ?? '', 80),
+                'people' => self::list($people, fn ($p) => [
+                    'name' => self::str($p['name'] ?? '', 120),
+                    'photo' => self::path($p['photo'] ?? ''),
+                    'leader' => self::bool($p['leader'] ?? false),
+                ], 150),
+            ];
+        };
+        $d['members'] = self::list($in['members'] ?? [], $roster);
+        $d['accompanists'] = self::list($in['accompanists'] ?? [], $roster);
+
+        $f = self::arr($in['footer'] ?? null);
+        $d['footer'] = [
+            'greeting' => self::str($f['greeting'] ?? '', 200),
+            'copyright' => self::str($f['copyright'] ?? '', 200),
+            'socials' => self::list($f['socials'] ?? [], fn ($s) => [
+                'name' => self::str($s['name'] ?? '', 40),
+                'url' => self::url($s['url'] ?? ''),
+            ]),
+            'contacts' => self::list($f['contacts'] ?? [], fn ($c) => [
+                'label' => self::str($c['label'] ?? '', 60),
+                'value' => self::str($c['value'] ?? '', 160),
+                'url' => self::url($c['url'] ?? '', true),
+            ]),
+            'sponsors' => self::list($f['sponsors'] ?? [], fn ($s) => [
+                'name' => self::str($s['name'] ?? '', 120),
+                'logo' => self::path($s['logo'] ?? ''),
+                'url' => self::url($s['url'] ?? ''),
+                'visible' => self::bool($s['visible'] ?? true),
+            ]),
+        ];
+        foreach (self::FOOTER_OPTIONS as $k => $def) {
+            $d['footer'][$k] = self::bool($f[$k] ?? $def);
+        }
+
+        return $d;
+    }
+
+    public static function presetTheme(string $id): array
+    {
+        $p = self::THEME_PRESETS[$id] ?? self::THEME_PRESETS['natal-emas'];
+        unset($p['label']);
+        return ['preset' => $id] + $p + [
+            'ornamentImage' => '', 'ornamentStrength' => 70,
+            'icon' => 'auto', 'iconOwnColor' => false, 'iconBg' => $p['bg'], 'iconColor' => $p['accent'],
+        ];
+    }
+
+    public static function normalizeTheme(array $t): array
+    {
+        $d = self::presetTheme('natal-emas');
+        $preset = $t['preset'] ?? null;
+        $d['preset'] = is_string($preset) && preg_match('/^[a-z0-9-]{1,40}$/', $preset) ? $preset : 'custom';
+        foreach (['bg', 'bgSoft', 'card', 'ink', 'accent'] as $k) {
+            $d[$k] = self::color($t[$k] ?? null, $d[$k]);
+        }
+        foreach (['headingFont', 'bodyFont', 'accentFont'] as $k) {
+            $d[$k] = self::oneOf($t[$k] ?? null, array_keys(self::FONTS)) ?? $d[$k];
+        }
+
+        $fallbackOrn = self::THEME_PRESETS[$d['preset']]['ornament'] ?? 'none';
+        $d['ornament'] = self::oneOf($t['ornament'] ?? null, array_keys(self::ORNAMENTS)) ?? $fallbackOrn;
+        $d['ornamentImage'] = self::path($t['ornamentImage'] ?? '');
+        if ($d['ornament'] === 'custom' && $d['ornamentImage'] === '') {
+            $d['ornament'] = 'none';
+        }
+        $str = $t['ornamentStrength'] ?? 70;
+        $d['ornamentStrength'] = max(0, min(100, is_numeric($str) ? (int) $str : 70));
+        $d['sparkles'] = self::bool($t['sparkles'] ?? true);
+        $d['grain'] = self::bool($t['grain'] ?? true);
+        $d['icon'] = self::oneOf($t['icon'] ?? null, array_keys(self::ICONS)) ?? 'auto';
+        $d['iconOwnColor'] = self::bool($t['iconOwnColor'] ?? false);
+        $d['iconBg'] = self::color($t['iconBg'] ?? null, $d['bg']);
+        $d['iconColor'] = self::color($t['iconColor'] ?? null, $d['accent']);
+        return $d;
+    }
+
+    public static function normalizeCustomThemes($list): array
+    {
+        $out = [];
+        foreach (array_slice(is_array($list) ? array_values($list) : [], 0, 40) as $t) {
+            if (!is_array($t)) continue;
+            $id = is_string($t['id'] ?? null) && preg_match('/^my-[a-z0-9]{4,20}$/', $t['id']) ? $t['id'] : null;
+            if (!$id) continue;
+            $out[] = ['id' => $id, 'label' => self::str($t['label'] ?? '', 40) ?: 'Tema saya']
+                + array_merge(self::normalizeTheme($t), ['preset' => $id]);
+        }
+        return $out;
+    }
+
+    public static function youtubeId(?string $url): ?string
+    {
+        $url = trim((string) $url);
+        if ($url === '') return null;
+        if (preg_match('~^[A-Za-z0-9_-]{11}$~', $url)) return $url;
+        if (preg_match('~(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $url, $m)) {
+            return $m[1];
+        }
+        return null;
+    }
+
+    public static function onColor(string $hex): string
+    {
+        return self::isLight($hex) ? '#14110a' : '#ffffff';
+    }
+
+    public static function isLight(string $hex): bool
+    {
+        if (!preg_match('/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i', $hex, $m)) return false;
+        [$r, $g, $b] = array_map(fn ($x) => hexdec($x) / 255, [$m[1], $m[2], $m[3]]);
+        $lin = fn ($c) => $c <= 0.03928 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4;
+        return (0.2126 * $lin($r) + 0.7152 * $lin($g) + 0.0722 * $lin($b)) > 0.4;
+    }
+
+    public static function iconParams(array $theme): array
+    {
+        $g = $theme['icon'] ?? 'auto';
+        if ($g === 'auto') {
+            $orn = $theme['ornament'] ?? 'none';
+            $g = isset(self::ICON_GLYPHS[$orn]) ? $orn : 'star';
+        }
+        $own = !empty($theme['iconOwnColor']);
+        $bg = self::color($own ? ($theme['iconBg'] ?? null) : ($theme['bg'] ?? null), '#000000');
+        $fg = self::color($own ? ($theme['iconColor'] ?? null) : ($theme['accent'] ?? null), '#d8b56a');
+        return ['g' => $g, 'b' => ltrim($bg, '#'), 'c' => ltrim($fg, '#')];
+    }
+
+    public static function iconSvg(string $glyph, string $bg, string $fg): string
+    {
+        $inner = self::ICON_GLYPHS[$glyph] ?? self::ICON_GLYPHS['star'];
+        $bg = self::color($bg, '#000000');
+        $fg = self::color($fg, '#d8b56a');
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" color="' . $fg . '">'
+            . '<rect width="64" height="64" rx="14" fill="' . $bg . '"/>'
+            . '<rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="' . $fg . '" stroke-opacity=".45" stroke-width="2"/>'
+            . '<g transform="translate(10 10) scale(1.8333)">' . $inner . '</g>'
+            . '</svg>';
+    }
+
+    public static function fontsUrl(array $theme): string
+    {
+        $families = array_unique([$theme['headingFont'], $theme['bodyFont'], $theme['accentFont']]);
+        $parts = [];
+        foreach ($families as $name) {
+            if (!array_key_exists($name, self::FONTS)) continue;
+            $axis = self::FONTS[$name];
+            $parts[] = 'family=' . str_replace(' ', '+', $name) . ($axis !== '' ? ':' . $axis : '');
+        }
+        return 'https://fonts.googleapis.com/css2?' . implode('&', $parts) . '&display=swap';
+    }
+
+    public static function namesToPeople(string $text): array
+    {
+        $out = [];
+        foreach (preg_split('/\R/', $text) as $line) {
+            $line = trim($line);
+            if ($line === '') continue;
+            $out[] = ['name' => rtrim(rtrim($line, '*')), 'photo' => '', 'leader' => str_ends_with($line, '*')];
+        }
+        return $out;
+    }
+
+    private static function list($items, callable $map, int $max = 200): array
+    {
+        if (!is_array($items)) return [];
+        $out = [];
+        foreach (array_slice(array_values($items), 0, $max) as $item) {
+            if (is_array($item)) $out[] = $map($item);
+        }
+        return $out;
+    }
+
+    private static function str($v, int $max): string
+    {
+        if (!is_scalar($v)) return '';
+        $v = str_replace("\r\n", "\n", trim((string) $v));
+        return mb_substr($v, 0, $max);
+    }
+
+    private static function arr($v): array
+    {
+        return is_array($v) ? $v : [];
+    }
+
+    private static function oneOf($v, array $allowed): ?string
+    {
+        return is_string($v) && in_array($v, $allowed, true) ? $v : null;
+    }
+
+    private static function options($in, array $defaults): array
+    {
+        $out = [];
+        foreach ($defaults as $k => $def) {
+            $out[$k] = is_array($in) && array_key_exists($k, $in) ? self::bool($in[$k]) : $def;
+        }
+        return $out;
+    }
+
+    private static function bool($v): bool
+    {
+        return filter_var($v, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    private static function color($v, string $fallback): string
+    {
+        return is_string($v) && preg_match('/^#[0-9a-fA-F]{6}$/', $v) ? strtolower($v) : $fallback;
+    }
+
+    private static function path($v): string
+    {
+        $v = self::str($v, 300);
+        return preg_match('~^/(uploads|assets)/[A-Za-z0-9/_.\-]+$~', $v) && !str_contains($v, '..') ? $v : '';
+    }
+
+    private static function url($v, bool $allowContact = false): string
+    {
+        $v = self::str($v, 500);
+        if ($v === '') return '';
+        if (preg_match('~^https?://~i', $v) && filter_var($v, FILTER_VALIDATE_URL)) return $v;
+        if ($allowContact && preg_match('~^(mailto:|tel:)[^\s<>"]+$~i', $v)) return $v;
+        return '';
+    }
+}

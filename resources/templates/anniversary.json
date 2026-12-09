@@ -1,0 +1,378 @@
+{
+  "theme": {
+    "preset": "anniversary-jepang",
+    "bg": "#b0111d",
+    "bgSoft": "#141012",
+    "card": "#1d1719",
+    "ink": "#fff6ee",
+    "accent": "#f4ead8",
+    "headingFont": "Shippori Mincho",
+    "bodyFont": "Zen Kaku Gothic New",
+    "accentFont": "Shippori Mincho",
+    "ornament": "jepang",
+    "sparkles": false,
+    "grain": true,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#b0111d",
+    "iconColor": "#f4ead8"
+  },
+  "meta": {
+    "brandName": "Sanggar Harmoni",
+    "logo": "",
+    "presenter": "Bersama Sanggar Harmoni",
+    "title": "Sepuluh Musim,",
+    "titleAccent": "Satu Harmoni",
+    "subtitle": "Anniversary ke-10 Sanggar Harmoni",
+    "date": "Sabtu, 12 Juni 2027",
+    "time": "18.00 WIB",
+    "doorsOpen": "Open gate 17.30 WIB",
+    "startAt": "2027-06-12T18:00",
+    "durationMinutes": 180,
+    "venue": "Gedung Serbaguna Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "none",
+    "video": "",
+    "youtubeUrl": "",
+    "poster": "",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Tata Tertib",
+      "eyebrow": "Mohon diperhatikan",
+      "title": "Tata Tertib",
+      "titleAccent": "Tamu",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Susunan Acara",
+      "eyebrow": "",
+      "title": "Susunan",
+      "titleAccent": "Acara",
+      "options": {
+        "showComposer": false,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Cerita Kami",
+      "eyebrow": "Terima kasih",
+      "title": "Cerita",
+      "titleAccent": "kami",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Lagu",
+      "eyebrow": "",
+      "title": "Lagu",
+      "titleAccent": "Malam Ini",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": true,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": false,
+      "navLabel": "Komposer",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Tentang Kami",
+      "eyebrow": "Tentang",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": false,
+      "navLabel": "Konduktor",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Pengisi Acara",
+      "eyebrow": "",
+      "title": "Pengisi",
+      "titleAccent": "Acara",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": false,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": false,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Simpan kupon doorprize",
+      "text": "Kupon dibagikan di meja registrasi. Simpan sampai pengundian selesai."
+    },
+    {
+      "title": "Ponsel dalam mode senyap",
+      "text": "Terutama saat sambutan dan penampilan musik."
+    },
+    {
+      "title": "Area foto",
+      "text": "Silakan berfoto di photo booth dekat pintu masuk. Bagikan dengan tagar acara kami."
+    },
+    {
+      "title": "Anak-anak",
+      "text": "Mohon anak-anak tetap didampingi, terutama di dekat panggung."
+    },
+    {
+      "title": "Hidangan",
+      "text": "Bento makan malam dibagikan setelah sambutan. Ambil secukupnya agar semua kebagian."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Pembukaan",
+      "time": "18.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "Penampilan taiko",
+          "composer": "",
+          "performer": "Grup Taiko Harmoni"
+        },
+        {
+          "no": "2",
+          "title": "Sambutan",
+          "composer": "",
+          "performer": "Ketua Sanggar Harmoni"
+        },
+        {
+          "no": "3",
+          "title": "Pemutaran video sepuluh tahun perjalanan",
+          "composer": "",
+          "performer": "Panitia"
+        }
+      ]
+    },
+    {
+      "type": "intermission",
+      "title": "Makan malam bersama",
+      "time": "45 menit",
+      "showTime": true
+    },
+    {
+      "type": "session",
+      "title": "Malam Penuh Cerita",
+      "time": "19.15 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "4",
+          "title": "Lagu-lagu Jepang",
+          "composer": "",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "5",
+          "title": "Pengundian doorprize",
+          "composer": "",
+          "performer": "Dimas Pratama (Pembawa acara)"
+        },
+        {
+          "no": "6",
+          "title": "Potong kue ulang tahun",
+          "composer": "",
+          "performer": "Pengurus & anggota"
+        },
+        {
+          "no": "7",
+          "title": "Foto bersama",
+          "composer": "",
+          "performer": "Seluruh tamu"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Sepuluh tahun lalu kami mulai sebagai kelompok kecil yang berkumpul setiap Sabtu sore untuk menari, bermain musik, dan belajar budaya Jepang bersama.\n\nMalam ini kami ingin berterima kasih kepada semua yang pernah datang, berlatih, dan tampil bersama kami.\n\nTerima kasih sudah tumbuh bersama Sanggar Harmoni. Kanpai!"
+  },
+  "songs": [
+    {
+      "session": "Lagu Malam Ini",
+      "items": [
+        {
+          "no": "1",
+          "type": "",
+          "voice": "",
+          "title": "Sakura Sakura",
+          "lyrics": "Sakura, sakura,\nyayoi no sora wa\nmiwatasu kagiri,\nkasumi ka kumo ka,\nnioi zo izuru,\nizaya, izaya,\nmi ni yukan.",
+          "translation": "Sakura, sakura,\ndi langit bulan ketiga,\nsejauh mata memandang,\nkabut atau awan?\nHarumnya semerbak.\nAyo, ayo,\nkita pergi melihatnya.",
+          "scripture": "Lagu tradisional Jepang",
+          "notes": "Lagu rakyat Jepang tentang musim bunga sakura. Sering dimainkan dengan koto dan menjadi salah satu lagu Jepang yang paling dikenal di dunia."
+        },
+        {
+          "no": "2",
+          "type": "",
+          "voice": "",
+          "title": "Furusato",
+          "lyrics": "Usagi oishi kano yama,\nkobuna tsurishi kano kawa,\nyume wa ima mo megurite,\nwasuregataki furusato.",
+          "translation": "Gunung tempat dulu kukejar kelinci,\nsungai tempat dulu kupancing ikan kecil,\nmimpi itu masih terus terkenang,\nkampung halaman yang tak terlupakan.",
+          "scripture": "Lirik Takano Tatsuyuki, musik Okano Teiichi (1914)",
+          "notes": "Lagu tentang rindu kampung halaman yang diajarkan di sekolah-sekolah Jepang sejak 1914."
+        },
+        {
+          "no": "3",
+          "type": "",
+          "voice": "",
+          "title": "Ue o Muite Arukō",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Dipopulerkan Kyu Sakamoto (1961)",
+          "notes": "Dikenal di luar Jepang sebagai Sukiyaki. Lagu ceria tentang tetap menengadah agar air mata tidak jatuh."
+        }
+      ]
+    }
+  ],
+  "composers": [],
+  "choir": {
+    "name": "Sanggar Harmoni",
+    "photo": "",
+    "bio": "Sanggar Harmoni adalah komunitas seni dan budaya Jepang yang terbuka untuk umum. Setiap ulang tahun, kami mengundang anggota, keluarga, dan sahabat untuk merayakan perjalanan ini bersama."
+  },
+  "conductors": [],
+  "soloists": [
+    {
+      "name": "Grup Taiko Harmoni",
+      "role": "Taiko",
+      "photo": "",
+      "bio": "Membuka acara dengan tabuhan drum taiko."
+    },
+    {
+      "name": "Harmoni Choir",
+      "role": "Paduan suara",
+      "photo": "",
+      "bio": "Membawakan lagu-lagu Jepang di bagian kedua acara."
+    },
+    {
+      "name": "Dimas Pratama",
+      "role": "Pembawa acara",
+      "photo": "",
+      "bio": "Memandu acara dan pengundian doorprize."
+    }
+  ],
+  "members": [],
+  "accompanists": [],
+  "footer": {
+    "greeting": "Terima kasih sudah tumbuh bersama Sanggar Harmoni.",
+    "copyright": "© 2027 Sanggar Harmoni",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "YouTube",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "@sanggarharmoni",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      },
+      {
+        "label": "Email",
+        "value": "halo@example.com",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kedai Senja",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  }
+}

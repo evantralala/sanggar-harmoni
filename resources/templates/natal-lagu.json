@@ -1,0 +1,695 @@
+{
+  "theme": {
+    "preset": "natal-merah",
+    "bg": "#2b070d",
+    "bgSoft": "#350a12",
+    "card": "#420e18",
+    "ink": "#fbf0e6",
+    "accent": "#e3bf74",
+    "headingFont": "Playfair Display",
+    "bodyFont": "Lora",
+    "accentFont": "Playfair Display",
+    "ornament": "natal",
+    "sparkles": true,
+    "grain": true,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#2b070d",
+    "iconColor": "#e3bf74"
+  },
+  "meta": {
+    "brandName": "Sanggar Harmoni",
+    "logo": "",
+    "presenter": "Sanggar Harmoni mempersembahkan",
+    "title": "Malam yang",
+    "titleAccent": "Terang",
+    "subtitle": "Konser Lagu Natal 2026",
+    "date": "Minggu, 20 Desember 2026",
+    "time": "18.30 WIB",
+    "doorsOpen": "Open gate 17.45 WIB",
+    "startAt": "2026-12-20T18:30",
+    "durationMinutes": 100,
+    "venue": "Gedung Serbaguna Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "mp4",
+    "video": "/assets/video/bumper.mp4",
+    "youtubeUrl": "",
+    "poster": "/assets/img/poster.webp",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Tata Tertib",
+      "eyebrow": "Mohon diperhatikan",
+      "title": "Tata Tertib",
+      "titleAccent": "Penonton",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Program",
+      "eyebrow": "",
+      "title": "Program",
+      "titleAccent": "Konser",
+      "options": {
+        "showComposer": true,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Tentang Konser",
+      "eyebrow": "Catatan dari kami",
+      "title": "Lagu yang kita",
+      "titleAccent": "kenal bersama",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Lagu & Makna",
+      "eyebrow": "",
+      "title": "Lagu &",
+      "titleAccent": "Makna",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": true,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": false,
+      "navLabel": "Komposer",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Choir",
+      "eyebrow": "Tentang kami",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": true,
+      "navLabel": "Konduktor",
+      "eyebrow": "Konduktor",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Solois",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Solois",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": true,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "Anggota",
+      "titleAccent": "Choir",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": true,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Pengiring",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Ponsel dalam mode senyap",
+      "text": "Matikan nada dering dan getar selama konser."
+    },
+    {
+      "title": "Tanpa flash",
+      "text": "Silakan memotret atau merekam, asal tanpa lampu kilat dan tidak menghalangi penonton di belakang Anda."
+    },
+    {
+      "title": "Ikut bernyanyi",
+      "text": "Di beberapa lagu kami mengajak Anda ikut bernyanyi. Liriknya ada di bagian Lagu & Makna."
+    },
+    {
+      "title": "Lilin di Silent Night",
+      "text": "Panitia membagikan lilin elektrik. Nyalakan saat lagu Silent Night dimulai."
+    },
+    {
+      "title": "Datang terlambat",
+      "text": "Panitia akan mengantar Anda masuk saat jeda antarlagu."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Kabar dari Betlehem",
+      "time": "18.30 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "O Come, All Ye Faithful",
+          "composer": "John Francis Wade",
+          "performer": "Harmoni Choir & penonton"
+        },
+        {
+          "no": "2",
+          "title": "Hark! The Herald Angels Sing",
+          "composer": "Felix Mendelssohn",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "3",
+          "title": "O Holy Night",
+          "composer": "Adolphe Adam",
+          "performer": "Angelina Wijaya (Sopran)"
+        },
+        {
+          "no": "4",
+          "title": "The First Noel",
+          "composer": "Tradisional Inggris",
+          "performer": "Harmoni Choir"
+        }
+      ]
+    },
+    {
+      "type": "intermission",
+      "title": "Istirahat",
+      "time": "15 menit",
+      "showTime": true
+    },
+    {
+      "type": "session",
+      "title": "Malam Kudus",
+      "time": "19.25 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "5",
+          "title": "Angels We Have Heard on High",
+          "composer": "Tradisional Prancis",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "6",
+          "title": "Go Tell It on the Mountain",
+          "composer": "Spiritual Afrika-Amerika",
+          "performer": "Yohanes Pratama (Tenor) & Harmoni Choir"
+        },
+        {
+          "no": "7",
+          "title": "Silent Night",
+          "composer": "Franz Xaver Gruber",
+          "performer": "Harmoni Choir & penonton"
+        },
+        {
+          "no": "8",
+          "title": "Joy to the World",
+          "composer": "Lowell Mason, dari tema G. F. Handel",
+          "performer": "Harmoni Choir & penonton"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Malam ini kami menyanyikan lagu-lagu Natal yang mungkin sudah Anda kenal sejak kecil, dari gereja, dari sekolah, atau dari radio di bulan Desember.\n\nBagian pertama bercerita tentang kabar kelahiran di Betlehem. Bagian kedua lebih tenang, ditutup dengan Silent Night dan Joy to the World.\n\nDi lagu-lagu tertentu kami mengajak Anda ikut bernyanyi. Tidak perlu malu, suara Anda bagian dari konser ini."
+  },
+  "songs": [
+    {
+      "session": "Bagian I: Kabar dari Betlehem",
+      "items": [
+        {
+          "no": "1",
+          "type": "",
+          "voice": "",
+          "title": "O Come, All Ye Faithful",
+          "lyrics": "O come, all ye faithful, joyful and triumphant,\nO come ye, O come ye to Bethlehem;\nCome and behold him, born the King of angels:\nO come, let us adore him,\nO come, let us adore him,\nO come, let us adore him, Christ the Lord.",
+          "translation": "Datanglah, hai kalian yang setia, dengan sukacita dan kemenangan,\ndatanglah ke Betlehem;\nlihatlah Dia, Raja para malaikat yang baru lahir.\nMarilah kita menyembah Dia, Kristus Tuhan.",
+          "scripture": "Lukas 2:15",
+          "notes": "Teks Latinnya, Adeste Fideles, beredar sejak abad ke-18. Terjemahan Inggris yang paling sering dinyanyikan ditulis Frederick Oakeley pada 1841."
+        },
+        {
+          "no": "2",
+          "type": "",
+          "voice": "",
+          "title": "Hark! The Herald Angels Sing",
+          "lyrics": "Hark! the herald angels sing,\n\"Glory to the newborn King;\npeace on earth, and mercy mild,\nGod and sinners reconciled!\"\nJoyful, all ye nations, rise,\njoin the triumph of the skies;\nwith th'angelic host proclaim,\n\"Christ is born in Bethlehem!\"\nHark! the herald angels sing,\n\"Glory to the newborn King!\"",
+          "translation": "Dengarlah, para malaikat bernyanyi:\n\"Kemuliaan bagi Raja yang baru lahir,\ndamai di bumi dan belas kasih,\nAllah dan manusia diperdamaikan.\"\nBangkitlah dengan gembira, hai segala bangsa,\nikutlah bersorak bersama langit.",
+          "scripture": "Lukas 2:13–14",
+          "notes": "Charles Wesley menulis teksnya pada 1739. Melodinya diambil dari karya Felix Mendelssohn, lalu dipasangkan dengan teks ini oleh William Cummings pada 1855."
+        },
+        {
+          "no": "3",
+          "type": "Solo",
+          "voice": "Sopran",
+          "title": "O Holy Night",
+          "lyrics": "O holy night! The stars are brightly shining,\nIt is the night of our dear Saviour's birth.\nLong lay the world in sin and error pining,\nTill He appeared and the soul felt its worth.\nA thrill of hope, the weary world rejoices,\nFor yonder breaks a new and glorious morn.\nFall on your knees! O hear the angel voices!\nO night divine, O night when Christ was born;\nO night divine, O night, O night divine.",
+          "translation": "Malam kudus, bintang-bintang bersinar terang,\nmalam kelahiran Juruselamat kita.\nLama dunia merana dalam dosa,\nsampai Ia datang dan jiwa tahu betapa berharganya dirinya.\nSecercah harapan, dunia yang letih bersukacita,\nsebab pagi yang baru dan mulia telah merekah.",
+          "scripture": "Lukas 2:8–11",
+          "notes": "Adolphe Adam menggubah lagu ini di Prancis pada 1847. Terjemahan Inggrisnya dibuat John Sullivan Dwight. Lagu ini dibawakan solo, nikmati nada tinggi di bagian akhirnya."
+        },
+        {
+          "no": "4",
+          "type": "",
+          "voice": "",
+          "title": "The First Noel",
+          "lyrics": "The first Noel the angel did say\nWas to certain poor shepherds in fields as they lay;\nIn fields where they lay keeping their sheep,\nOn a cold winter's night that was so deep.\nNoel, Noel, Noel, Noel,\nBorn is the King of Israel.",
+          "translation": "Kabar Natal pertama disampaikan malaikat\nkepada gembala-gembala miskin di padang,\nyang sedang menjaga domba\npada malam musim dingin yang pekat.\nNoel, telah lahir Raja Israel.",
+          "scripture": "Lukas 2:8–12",
+          "notes": "Lagu rakyat Inggris yang dicetak pertama kali pada 1823. Kata Noel berasal dari bahasa Prancis dan berarti Natal."
+        }
+      ]
+    },
+    {
+      "session": "Bagian II: Malam Kudus",
+      "items": [
+        {
+          "no": "5",
+          "type": "",
+          "voice": "",
+          "title": "Angels We Have Heard on High",
+          "lyrics": "Angels we have heard on high,\nSweetly singing o'er the plains,\nAnd the mountains in reply\nEchoing their joyous strains.\nGloria in excelsis Deo!\nGloria in excelsis Deo!",
+          "translation": "Kami mendengar malaikat di tempat tinggi\nbernyanyi merdu di atas padang,\ndan gunung-gunung menjawab,\nmenggemakan lagu sukacita mereka.\nKemuliaan bagi Allah di tempat yang mahatinggi!",
+          "scripture": "Lukas 2:13–14",
+          "notes": "Berasal dari lagu Prancis Les Anges dans nos campagnes. Bagian Gloria yang panjang menjadi tantangan napas bagi paduan suara."
+        },
+        {
+          "no": "6",
+          "type": "",
+          "voice": "",
+          "title": "Go Tell It on the Mountain",
+          "lyrics": "Go, tell it on the mountain,\nOver the hills and everywhere;\nGo, tell it on the mountain\nThat Jesus Christ is born.\n\nWhile shepherds kept their watching\nO'er silent flocks by night,\nBehold throughout the heavens\nThere shone a holy light.",
+          "translation": "Pergilah, kabarkan di atas gunung,\ndi bukit-bukit dan di mana saja,\nbahwa Yesus Kristus telah lahir.\n\nKetika gembala berjaga\nmenjaga domba di malam sunyi,\nlihatlah, di seluruh langit\nbersinar cahaya kudus.",
+          "scripture": "Lukas 2:17–18",
+          "notes": "Lagu spiritual Afrika-Amerika yang dikumpulkan dan diterbitkan John Wesley Work Jr. pada awal abad ke-20."
+        },
+        {
+          "no": "7",
+          "type": "",
+          "voice": "",
+          "title": "Silent Night",
+          "lyrics": "Silent night, holy night,\nAll is calm, all is bright\nRound yon virgin mother and child.\nHoly infant, so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.",
+          "translation": "Malam sunyi, malam kudus,\nsemua tenang, semua terang\ndi sekeliling ibu dan Anak itu.\nBayi kudus yang lembut,\ntidurlah dalam damai surgawi.",
+          "scripture": "Lukas 2:6–7",
+          "notes": "Joseph Mohr menulis teksnya dan Franz Xaver Gruber menggubah melodinya. Lagu ini pertama kali dinyanyikan di Oberndorf, Austria, pada malam Natal 1818."
+        },
+        {
+          "no": "8",
+          "type": "",
+          "voice": "",
+          "title": "Joy to the World",
+          "lyrics": "Joy to the world, the Lord is come!\nLet earth receive her King;\nLet every heart prepare him room,\nAnd heaven and nature sing,\nAnd heaven and nature sing,\nAnd heaven, and heaven, and nature sing.",
+          "translation": "Bersukacitalah dunia, Tuhan telah datang!\nBiarlah bumi menyambut Rajanya,\nbiarlah setiap hati menyediakan tempat bagi-Nya,\ndan langit serta alam bernyanyi.",
+          "scripture": "Mazmur 98:4–9",
+          "notes": "Isaac Watts menulis teks ini pada 1719 berdasarkan Mazmur 98. Kami menutup konser dengan lagu ini, silakan ikut bernyanyi."
+        }
+      ]
+    }
+  ],
+  "composers": [
+    {
+      "name": "George Frideric Handel",
+      "role": "",
+      "years": "1685 – 1759",
+      "photo": "",
+      "bio": "Handel lahir di Halle, Jerman, pada 1685 dan menetap di London sejak usia dua puluhan. Di sana ia menulis opera, oratorio, dan musik untuk keluarga kerajaan Inggris.\n\nIa menulis Messiah pada 1741 dalam waktu sekitar tiga minggu. Pertunjukan pertamanya berlangsung di Dublin pada April 1742."
+    }
+  ],
+  "choir": {
+    "name": "Harmoni Choir",
+    "photo": "",
+    "bio": "Harmoni Choir mulai berlatih pada 2019 sebagai kelompok kecil yang bertemu setiap Sabtu sore. Sekarang anggota kami tiga puluh orang, dari mahasiswa sampai karyawan kantor.\n\nKami menyiapkan konser ini sejak Juli bersama konduktor, empat solois, dan sebelas pemusik. Terima kasih sudah datang."
+  },
+  "conductors": [
+    {
+      "name": "Stefanus Hadi Nugroho",
+      "role": "Konduktor",
+      "photo": "",
+      "bio": "Stefanus memimpin Harmoni Choir sejak latihan pertama. Ia belajar direksi paduan suara di Yogyakarta dan juga mengajar vokal untuk anak-anak."
+    }
+  ],
+  "soloists": [
+    {
+      "name": "Angelina Wijaya",
+      "role": "Sopran",
+      "photo": "",
+      "bio": "Angelina bernyanyi sejak kecil di paduan suara gereja dan kini aktif di resital klasik."
+    },
+    {
+      "name": "Yohanes Pratama",
+      "role": "Tenor",
+      "photo": "",
+      "bio": "Yohanes menyanyikan Comfort ye dan O Holy Night malam ini."
+    }
+  ],
+  "members": [
+    {
+      "group": "Sopran",
+      "people": [
+        {
+          "name": "Clara Anindita",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Felicia Putri",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Grace Natalia",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Jessica Halim",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Monica Sari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Theresia Ayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vania Lestari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yulia Kartika",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Alto",
+      "people": [
+        {
+          "name": "Bernadeta Wulan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Christine Dewi",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Elisabeth Rahayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Helena Purnama",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Lidya Kusuma",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Novita Andriani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ruth Oktaviani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Sisilia Margareta",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Tenor",
+      "people": [
+        {
+          "name": "Antonius Bima",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Benediktus Arya",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Gabriel Santoso",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Kevin Gunawan",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Michael Tanoto",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Samuel Wibowo",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Timotius Adi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Bass",
+      "people": [
+        {
+          "name": "Andreas Kurniawan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Bonifasius Raka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Fransiskus Dimas",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ignatius Bayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Leonardus Eka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Paulus Hendra",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vincentius Ardi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "accompanists": [
+    {
+      "group": "Violin I",
+      "people": [
+        {
+          "name": "Albertus Yoga",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Cecilia Indah",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Dominika Sekar",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Violin II",
+      "people": [
+        {
+          "name": "Agnes Pramesti",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Kristoforus Ian",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Laurensia Nita",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Viola & Cello",
+      "people": [
+        {
+          "name": "Martinus Galih",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Veronika Ratna",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yosef Krisna",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Piano & Organ",
+      "people": [
+        {
+          "name": "Katarina Melati",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Robertus Aditya",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "greeting": "Selamat Natal 2026 dan Tahun Baru 2027",
+    "copyright": "© 2026 Sanggar Harmoni",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "YouTube",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "@sanggarharmoni",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      },
+      {
+        "label": "Email",
+        "value": "halo@example.com",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kedai Senja",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  }
+}

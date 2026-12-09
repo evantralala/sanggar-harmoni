@@ -1,0 +1,206 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Concert;
+use App\Models\Order;
+use App\Models\OrderSeat;
+use App\Models\Venue;
+use App\Support\Seating;
+use App\Support\Ticketing;
+use Illuminate\Http\Request;
+
+class TicketAdminController extends Controller
+{
+    public function show(Request $request, Concert $concert)
+    {
+        Ticketing::releaseExpired($concert->id);
+        $config = $concert->ticketConfig();
+
+        $status = (string) $request->query('status', '');
+        $search = trim((string) $request->query('q', ''));
+        $orders = $concert->orders()
+            ->when($status !== '', fn ($q) => $q->where('status', $status))
+            ->when($search !== '', function ($q) use ($search) {
+                $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $search) . '%';
+                $q->where(fn ($w) => $w->where('code', 'like', $like)->orWhere('name', 'like', $like)
+                    ->orWhere('email', 'like', $like)->orWhere('phone', 'like', $like));
+            })
+            ->latest('id')
+            ->paginate(30)
+            ->withQueryString();
+
+        $taken = $config['layout'] ? Ticketing::takenSeats($concert) : [];
+
+        return view('admin.tickets.show', [
+            'theme' => Concert::adminTheme(),
+            'concert' => $concert,
+            'config' => $config,
+            'venues' => Venue::query()->orderBy('name')->get(['id', 'name']),
+            'summary' => Ticketing::summary($concert),
+            'orders' => $orders,
+            'status' => $status,
+            'search' => $search,
+            'grid' => $config['layout'] ? Seating::grid($config['layout']) : [],
+            'taken' => $taken,
+            'hasOrders' => $this->hasActiveOrders($concert),
+            'gatewayReady' => Ticketing::gatewayReady(),
+            'production' => (bool) config('midtrans.production'),
+        ]);
+    }
+
+    public function update(Request $request, Concert $concert)
+    {
+        $config = $concert->ticketConfig();
+
+        $data = $request->validate([
+            'mode' => ['required', 'in:free,paid'],
+            'maxPerOrder' => ['required', 'integer', 'min:1', 'max:' . Ticketing::MAX_PER_ORDER],
+            'buttonLabel' => ['nullable', 'string', 'max:30'],
+            'note' => ['nullable', 'string', 'max:2000'],
+            'prices' => ['nullable', 'array'],
+        ], [
+            'maxPerOrder.max' => 'Maksimal ' . Ticketing::MAX_PER_ORDER . ' kursi per pesanan.',
+        ]);
+
+        $next = array_merge($config, [
+            'enabled' => $request->boolean('enabled'),
+            'open' => $request->boolean('open'),
+            'mode' => $data['mode'],
+            'maxPerOrder' => (int) $data['maxPerOrder'],
+            'buttonLabel' => (string) ($data['buttonLabel'] ?? ''),
+            'note' => (string) ($data['note'] ?? ''),
+            'prices' => array_merge($config['prices'], (array) ($data['prices'] ?? [])),
+        ]);
+
+        $concert->forceFill(['tickets' => Ticketing::config($next)])->save();
+
+        return back()->with('status', 'Pengaturan tiket tersimpan.');
+    }
+
+    public function applyVenue(Request $request, Concert $concert)
+    {
+        $data = $request->validate(['venue_id' => ['required', 'integer', 'exists:venues,id']], ['venue_id.required' => 'Pilih denah.']);
+
+        if ($this->hasActiveOrders($concert)) {
+            return back()->withErrors(['venue_id' => 'Denah tidak bisa diganti karena sudah ada pesanan aktif.']);
+        }
+
+        $venue = Venue::query()->findOrFail($data['venue_id']);
+        $config = $concert->ticketConfig();
+        $config['venueId'] = $venue->id;
+        $config['venueName'] = $venue->name;
+        $config['layout'] = $venue->grid();
+        $concert->forceFill(['tickets' => Ticketing::config($config)])->save();
+
+        return back()->with('status', 'Denah "' . $venue->name . '" dipakai untuk event ini.');
+    }
+
+    public function cancel(Order $order)
+    {
+        if (!in_array($order->status, ['pending', 'paid', 'confirmed'], true)) {
+            return back()->withErrors(['order' => 'Pesanan ini sudah tidak aktif.']);
+        }
+        $wasPaid = $order->status === 'paid';
+        Ticketing::release($order, 'cancelled');
+
+        return back()->with('status', 'Pesanan ' . $order->code . ' dibatalkan, kursi dilepas.' . ($wasPaid ? ' Pengembalian dana dilakukan manual.' : ''));
+    }
+
+    public function resend(Order $order)
+    {
+        if (!$order->isValid()) {
+            return back()->withErrors(['order' => 'E-tiket hanya bisa dikirim untuk pesanan lunas atau terkonfirmasi.']);
+        }
+
+        return Ticketing::sendTicket($order)
+            ? back()->with('status', 'E-tiket ' . $order->code . ' dikirim ulang ke ' . $order->email . '.')
+            : back()->withErrors(['order' => 'Email gagal dikirim.']);
+    }
+
+    public function export(Concert $concert)
+    {
+        $rows = OrderSeat::query()
+            ->where('order_seats.concert_id', $concert->id)
+            ->join('orders', 'orders.id', '=', 'order_seats.order_id')
+            ->orderBy('orders.id')->orderBy('order_seats.id')
+            ->get([
+                'orders.code', 'orders.name', 'orders.email', 'orders.phone', 'orders.status', 'orders.paid_at',
+                'order_seats.seat', 'order_seats.category', 'order_seats.price', 'order_seats.ticket_code', 'order_seats.checked_in_at',
+            ]);
+
+        $layout = $concert->ticketConfig()['layout'];
+        $out = fopen('php://temp', 'r+');
+        fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['Kode pesanan', 'Nama', 'Email', 'HP', 'Status', 'Kursi', 'Kategori', 'Harga', 'Kode tiket', 'Waktu bayar', 'Check-in']);
+        foreach ($rows as $r) {
+            $cat = $layout ? Seating::category($layout, $r->category) : null;
+            fputcsv($out, [
+                $r->code, $r->name, $r->email, "'" . $r->phone, Ticketing::STATUS_LABELS[$r->status] ?? $r->status,
+                $r->seat, $cat['label'] ?? $r->category, $r->price, $r->ticket_code,
+                $r->paid_at ? \Illuminate\Support\Carbon::parse($r->paid_at)->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
+                $r->checked_in_at ? \Illuminate\Support\Carbon::parse($r->checked_in_at)->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
+            ]);
+        }
+        rewind($out);
+        $csv = stream_get_contents($out);
+        fclose($out);
+
+        $name = 'tiket-' . \Illuminate\Support\Str::slug($concert->label()) . '-' . now()->format('Ymd-Hi') . '.csv';
+
+        return response($csv, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $name . '"',
+        ]);
+    }
+
+    public function checkin(Concert $concert)
+    {
+        return view('admin.tickets.checkin', [
+            'theme' => Concert::adminTheme(),
+            'concert' => $concert,
+            'summary' => Ticketing::summary($concert),
+        ]);
+    }
+
+    public function scan(Request $request, Concert $concert)
+    {
+        $code = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) $request->input('code')));
+        $ticket = $code === '' ? null : OrderSeat::query()
+            ->where('concert_id', $concert->id)
+            ->where('ticket_code', $code)
+            ->with('order')
+            ->first();
+
+        if (!$ticket || !$ticket->order || !$ticket->order->isValid()) {
+            return response()->json(['ok' => false, 'title' => 'Tiket tidak valid', 'detail' => $code ?: 'Kode kosong']);
+        }
+
+        $layout = $concert->ticketConfig()['layout'];
+        $cat = $layout ? Seating::category($layout, $ticket->category) : null;
+        $base = [
+            'seat' => $ticket->seat,
+            'category' => $cat['label'] ?? $ticket->category,
+            'name' => $ticket->order->name,
+            'code' => $ticket->ticket_code,
+        ];
+
+        if ($ticket->checked_in_at) {
+            return response()->json($base + [
+                'ok' => false,
+                'title' => 'Sudah masuk',
+                'detail' => 'Dipakai pukul ' . $ticket->checked_in_at->timezone(config('app.timezone'))->format('H.i'),
+            ]);
+        }
+
+        $ticket->forceFill(['checked_in_at' => now()])->save();
+
+        return response()->json($base + ['ok' => true, 'title' => 'Silakan masuk', 'detail' => '']);
+    }
+
+    private function hasActiveOrders(Concert $concert): bool
+    {
+        return $concert->orders()->whereIn('status', Ticketing::ACTIVE)->exists();
+    }
+}

@@ -1,0 +1,398 @@
+{
+  "theme": {
+    "preset": "lebaran-zamrud",
+    "bg": "#052219",
+    "bgSoft": "#082b20",
+    "card": "#0c3527",
+    "ink": "#f4f0e2",
+    "accent": "#dcc074",
+    "headingFont": "Marcellus",
+    "bodyFont": "Lora",
+    "accentFont": "Amiri",
+    "ornament": "lebaran",
+    "sparkles": true,
+    "grain": true,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#052219",
+    "iconColor": "#dcc074"
+  },
+  "meta": {
+    "brandName": "Sanggar Harmoni",
+    "logo": "",
+    "presenter": "Sanggar Harmoni mempersembahkan",
+    "title": "Merajut",
+    "titleAccent": "Silaturahmi",
+    "subtitle": "Halalbihalal Idulfitri 1448 H",
+    "date": "Sabtu, 20 Maret 2027",
+    "time": "16.00 WIB",
+    "doorsOpen": "Open gate 15.30 WIB",
+    "startAt": "2027-03-20T16:00",
+    "durationMinutes": 180,
+    "venue": "Gedung Serbaguna Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "none",
+    "video": "",
+    "youtubeUrl": "",
+    "poster": "",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Tata Tertib",
+      "eyebrow": "Mohon diperhatikan",
+      "title": "Tata Tertib",
+      "titleAccent": "Tamu",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Susunan Acara",
+      "eyebrow": "",
+      "title": "Susunan",
+      "titleAccent": "Acara",
+      "options": {
+        "showComposer": false,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Sambutan",
+      "eyebrow": "Sambutan",
+      "title": "Saling",
+      "titleAccent": "memaafkan",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Lantunan",
+      "eyebrow": "",
+      "title": "Lantunan &",
+      "titleAccent": "Makna",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": true,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": false,
+      "navLabel": "Komposer",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Penampil",
+      "eyebrow": "Penampil",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": false,
+      "navLabel": "Konduktor",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Pengisi Acara",
+      "eyebrow": "",
+      "title": "Pengisi",
+      "titleAccent": "Acara",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": false,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": false,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Datang tepat waktu",
+      "text": "Acara dimulai pukul 16.00 WIB dengan pembacaan ayat suci Al-Qur'an."
+    },
+    {
+      "title": "Ponsel dalam mode senyap",
+      "text": "Terutama saat tilawah, tausiyah, dan doa bersama."
+    },
+    {
+      "title": "Jeda salat Magrib",
+      "text": "Acara berhenti sejenak saat azan Magrib. Tempat salat dan wudu tersedia di area belakang."
+    },
+    {
+      "title": "Hidangan",
+      "text": "Silakan menikmati hidangan setelah doa bersama. Mohon ambil secukupnya agar semua tamu kebagian."
+    },
+    {
+      "title": "Jaga kebersihan",
+      "text": "Buang sampah di tempat yang disediakan."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Pembukaan",
+      "time": "16.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "Pembukaan",
+          "composer": "",
+          "performer": "Dimas Pratama (Pembawa acara)"
+        },
+        {
+          "no": "2",
+          "title": "Pembacaan ayat suci Al-Qur'an",
+          "composer": "",
+          "performer": "Rahma Aulia (Qariah)"
+        },
+        {
+          "no": "3",
+          "title": "Takbir bersama",
+          "composer": "",
+          "performer": "Grup Nasyid Harmoni & seluruh tamu"
+        }
+      ]
+    },
+    {
+      "type": "session",
+      "title": "Silaturahmi",
+      "time": "16.30 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "4",
+          "title": "Sambutan",
+          "composer": "",
+          "performer": "Perwakilan Sanggar Harmoni"
+        },
+        {
+          "no": "5",
+          "title": "Tausiyah halalbihalal",
+          "composer": "",
+          "performer": "Ust. Ahmad Fauzi"
+        },
+        {
+          "no": "6",
+          "title": "Doa bersama",
+          "composer": "",
+          "performer": "Ust. Ahmad Fauzi"
+        }
+      ]
+    },
+    {
+      "type": "intermission",
+      "title": "Salat Magrib",
+      "time": "18.00 WIB",
+      "showTime": true
+    },
+    {
+      "type": "session",
+      "title": "Ramah Tamah",
+      "time": "18.30 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "7",
+          "title": "Penampilan nasyid",
+          "composer": "",
+          "performer": "Grup Nasyid Harmoni"
+        },
+        {
+          "no": "8",
+          "title": "Bersalam-salaman",
+          "composer": "",
+          "performer": "Seluruh tamu"
+        },
+        {
+          "no": "9",
+          "title": "Makan bersama",
+          "composer": "",
+          "performer": "Seluruh tamu"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Setelah sebulan berpuasa, Idulfitri mengajak kita kembali bersih dan saling membuka pintu maaf.\n\nSore ini kami ingin berkumpul bersama keluarga, sahabat, dan seluruh tim. Kami berterima kasih atas setiap kunjungan, masukan, dan doa sepanjang tahun ini.\n\nMohon maaf lahir dan batin atas segala kekurangan kami."
+  },
+  "songs": [
+    {
+      "session": "Lantunan Sore Ini",
+      "items": [
+        {
+          "no": "1",
+          "type": "",
+          "voice": "",
+          "title": "Takbir Idulfitri",
+          "lyrics": "Allāhu akbar, Allāhu akbar, Allāhu akbar,\nlā ilāha illallāhu wallāhu akbar,\nAllāhu akbar wa lillāhil-ḥamd.",
+          "translation": "Allah Mahabesar, Allah Mahabesar, Allah Mahabesar,\ntiada Tuhan selain Allah, dan Allah Mahabesar,\nAllah Mahabesar, dan segala puji hanya bagi Allah.",
+          "scripture": "QS. Al-Baqarah: 185",
+          "notes": "Takbir dikumandangkan sebagai ungkapan syukur setelah menyempurnakan puasa Ramadan. Silakan ikut melantunkan bersama."
+        },
+        {
+          "no": "2",
+          "type": "",
+          "voice": "",
+          "title": "Selawat Nabi",
+          "lyrics": "Allāhumma ṣalli ʿalā Sayyidinā Muḥammad,\nwa ʿalā āli Sayyidinā Muḥammad.",
+          "translation": "Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad\ndan kepada keluarga junjungan kami Nabi Muhammad.",
+          "scripture": "QS. Al-Ahzab: 56",
+          "notes": "Selawat dilantunkan untuk memuliakan Nabi Muhammad. Grup nasyid membawakannya dengan iringan rebana."
+        },
+        {
+          "no": "3",
+          "type": "",
+          "voice": "",
+          "title": "Selamat Hari Lebaran",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan Ismail Marzuki",
+          "notes": "Lagu Lebaran yang akrab di telinga banyak keluarga Indonesia. Isinya ajakan untuk saling memaafkan di hari yang fitri."
+        }
+      ]
+    }
+  ],
+  "composers": [],
+  "choir": {
+    "name": "Grup Nasyid Harmoni",
+    "photo": "",
+    "bio": "Grup nasyid yang mengisi acara sore ini dengan takbir, selawat, dan lagu-lagu Lebaran, diiringi rebana dan perkusi sederhana."
+  },
+  "conductors": [],
+  "soloists": [
+    {
+      "name": "Ust. Ahmad Fauzi",
+      "role": "Tausiyah",
+      "photo": "",
+      "bio": "Mengisi tausiyah halalbihalal dan memimpin doa bersama."
+    },
+    {
+      "name": "Rahma Aulia",
+      "role": "Qariah",
+      "photo": "",
+      "bio": "Membacakan ayat suci Al-Qur'an di awal acara."
+    },
+    {
+      "name": "Dimas Pratama",
+      "role": "Pembawa acara",
+      "photo": "",
+      "bio": "Memandu acara dari pembukaan sampai ramah tamah."
+    }
+  ],
+  "members": [],
+  "accompanists": [],
+  "footer": {
+    "greeting": "Selamat Idulfitri 1448 H. Mohon maaf lahir dan batin.",
+    "copyright": "© 2027 Sanggar Harmoni",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "YouTube",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "@sanggarharmoni",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      },
+      {
+        "label": "Email",
+        "value": "halo@example.com",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kedai Senja",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  }
+}

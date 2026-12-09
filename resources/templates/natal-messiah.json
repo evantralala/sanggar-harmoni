@@ -1,0 +1,759 @@
+{
+  "theme": {
+    "preset": "natal-emas",
+    "bg": "#000000",
+    "bgSoft": "#08080a",
+    "card": "#0f0f12",
+    "ink": "#f6f3ec",
+    "accent": "#d8b56a",
+    "headingFont": "Outfit",
+    "bodyFont": "Cormorant Garamond",
+    "accentFont": "Instrument Serif",
+    "ornament": "natal",
+    "sparkles": true,
+    "grain": true,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#000000",
+    "iconColor": "#d8b56a"
+  },
+  "meta": {
+    "brandName": "Sanggar Harmoni",
+    "logo": "",
+    "presenter": "Sanggar Harmoni mempersembahkan",
+    "title": "Malam Kudus,",
+    "titleAccent": "Gloria",
+    "subtitle": "Konser Natal 2026",
+    "date": "Sabtu, 19 Desember 2026",
+    "time": "19.00 WIB",
+    "doorsOpen": "Open gate 18.15 WIB",
+    "startAt": "2026-12-19T19:00",
+    "durationMinutes": 120,
+    "venue": "Gedung Serbaguna Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "mp4",
+    "video": "/assets/video/bumper.mp4",
+    "youtubeUrl": "",
+    "poster": "/assets/img/poster.webp",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Tata Tertib",
+      "eyebrow": "Mohon diperhatikan",
+      "title": "Tata Tertib",
+      "titleAccent": "Penonton",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Program",
+      "eyebrow": "",
+      "title": "Program",
+      "titleAccent": "Konser",
+      "options": {
+        "showComposer": true,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Tentang Karya",
+      "eyebrow": "Catatan dari kami",
+      "title": "Dari Yesaya sampai Hallelujah",
+      "titleAccent": "",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Lagu & Makna",
+      "eyebrow": "",
+      "title": "Lagu &",
+      "titleAccent": "Makna",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": true,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": true,
+      "navLabel": "Komposer",
+      "eyebrow": "Komposer Messiah",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Choir",
+      "eyebrow": "Tentang kami",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": true,
+      "navLabel": "Konduktor",
+      "eyebrow": "Konduktor",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Solois",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Solois",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": true,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "Anggota",
+      "titleAccent": "Choir",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": true,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Pengiring",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Ponsel dalam mode senyap",
+      "text": "Matikan nada dering dan getar selama konser."
+    },
+    {
+      "title": "Tanpa flash",
+      "text": "Silakan memotret atau merekam, asal tanpa lampu kilat dan tidak menghalangi penonton di belakang Anda."
+    },
+    {
+      "title": "Tepuk tangan",
+      "text": "Tunggu sampai konduktor menurunkan tangan. Di antara nomor-nomor Messiah, kami mohon Anda menahan tepuk tangan sampai akhir sesi."
+    },
+    {
+      "title": "Datang terlambat",
+      "text": "Panitia akan mengantar Anda masuk saat jeda antarlagu."
+    },
+    {
+      "title": "Hallelujah",
+      "text": "Kami mengundang Anda berdiri saat paduan suara menyanyikan Hallelujah, seperti tradisi penonton Messiah sejak abad ke-18."
+    },
+    {
+      "title": "Makanan dan minuman",
+      "text": "Mohon tidak membawa makanan dan minuman ke ruang konser."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Nubuat dan Kelahiran",
+      "time": "19.00 WIB",
+      "items": [
+        {
+          "no": "1",
+          "title": "Comfort ye, my people",
+          "composer": "G. F. Handel",
+          "performer": "Yohanes Pratama (Tenor)"
+        },
+        {
+          "no": "2",
+          "title": "And the glory of the Lord",
+          "composer": "G. F. Handel",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "3",
+          "title": "O thou that tellest good tidings to Zion",
+          "composer": "G. F. Handel",
+          "performer": "Maria Kristanti (Alto) & Choir"
+        },
+        {
+          "no": "4",
+          "title": "The people that walked in darkness",
+          "composer": "G. F. Handel",
+          "performer": "Daniel Setiawan (Bass)"
+        },
+        {
+          "no": "5",
+          "title": "For unto us a child is born",
+          "composer": "G. F. Handel",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "6",
+          "title": "Glory to God",
+          "composer": "G. F. Handel",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "7",
+          "title": "Rejoice greatly, O daughter of Zion",
+          "composer": "G. F. Handel",
+          "performer": "Angelina Wijaya (Sopran)"
+        }
+      ],
+      "showTime": true
+    },
+    {
+      "type": "intermission",
+      "title": "Istirahat",
+      "time": "15 menit",
+      "showTime": true
+    },
+    {
+      "type": "session",
+      "title": "Lagu-lagu Natal",
+      "time": "20.10 WIB",
+      "items": [
+        {
+          "no": "8",
+          "title": "Silent Night",
+          "composer": "F. X. Gruber",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "9",
+          "title": "O Holy Night",
+          "composer": "A. Adam",
+          "performer": "Yohanes Pratama (Tenor) & Choir"
+        },
+        {
+          "no": "10",
+          "title": "Hark! The Herald Angels Sing",
+          "composer": "F. Mendelssohn",
+          "performer": "Choir bersama hadirin"
+        },
+        {
+          "no": "11",
+          "title": "Hallelujah",
+          "composer": "G. F. Handel",
+          "performer": "Harmoni Choir & orkestra"
+        }
+      ],
+      "showTime": true
+    }
+  ],
+  "about": {
+    "body": "Konser malam ini kami bagi menjadi dua bagian. Bagian pertama memuat tujuh nomor dari Messiah karya Handel, mulai dari nubuat Yesaya sampai nyanyian para malaikat kepada para gembala.\n\nSetelah istirahat, kami menyanyikan lagu-lagu Natal yang mungkin sudah Anda kenal sejak kecil. Untuk Hark! The Herald Angels Sing, silakan ikut bernyanyi. Liriknya ada di bagian Lagu & Makna.\n\nKami menutup konser dengan Hallelujah. Kalau Anda ingin ikut berdiri, kami akan senang sekali."
+  },
+  "songs": [
+    {
+      "session": "Sesi I: Nubuat dan Kelahiran",
+      "items": [
+        {
+          "no": "1",
+          "type": "Accompagnato",
+          "voice": "Tenor",
+          "title": "Comfort ye, my people",
+          "lyrics": "Comfort ye, comfort ye my people, saith your God.\nSpeak ye comfortably to Jerusalem,\nand cry unto her, that her warfare is accomplished,\nthat her iniquity is pardoned.",
+          "translation": "Hiburkanlah, hiburkanlah umat-Ku, firman Allahmu.\nTenangkanlah hati Yerusalem,\ndan serukan kepadanya bahwa perjuangannya telah selesai,\nbahwa kesalahannya telah diampuni.",
+          "scripture": "Yesaya 40:1–2",
+          "notes": "Setelah overture, Handel membuka Messiah dengan penghiburan. Tenor menyanyikannya pelan, seperti orang yang menenangkan sahabatnya."
+        },
+        {
+          "no": "2",
+          "type": "Chorus",
+          "voice": "SATB",
+          "title": "And the glory of the Lord",
+          "lyrics": "And the glory of the Lord shall be revealed,\nand all flesh shall see it together:\nfor the mouth of the Lord hath spoken it.",
+          "translation": "Kemuliaan Tuhan akan dinyatakan,\ndan semua manusia akan melihatnya bersama-sama,\nsebab Tuhan sendiri telah berfirman.",
+          "scripture": "Yesaya 40:5",
+          "notes": "Ini paduan suara pertama dalam Messiah. Alto memulai temanya, lalu sopran, tenor, dan bass menyusul satu per satu."
+        },
+        {
+          "no": "3",
+          "type": "Aria & Chorus",
+          "voice": "Alto",
+          "title": "O thou that tellest good tidings to Zion",
+          "lyrics": "O thou that tellest good tidings to Zion,\nget thee up into the high mountain.\nArise, shine, for thy light is come,\nand the glory of the Lord is risen upon thee.",
+          "translation": "Hai engkau pembawa kabar baik bagi Sion,\nnaiklah ke atas gunung yang tinggi.\nBangkitlah, menjadi teranglah, sebab terangmu datang,\ndan kemuliaan Tuhan terbit atasmu.",
+          "scripture": "Yesaya 40:9; 60:1",
+          "notes": "Alto bernyanyi dengan irama ringan, lalu paduan suara mengulang ajakannya: bangkit dan bersinar."
+        },
+        {
+          "no": "4",
+          "type": "Aria",
+          "voice": "Bass",
+          "title": "The people that walked in darkness",
+          "lyrics": "The people that walked in darkness\nhave seen a great light;\nand they that dwell in the land of the shadow of death,\nupon them hath the light shined.",
+          "translation": "Bangsa yang berjalan dalam kegelapan\ntelah melihat terang yang besar;\nmereka yang diam di negeri bayang-bayang maut,\natas mereka terang telah bersinar.",
+          "scripture": "Yesaya 9:2",
+          "notes": "Dengarkan baris pembukanya. Biola dan penyanyi bass bergerak dengan nada yang sama tanpa arah yang jelas, menggambarkan orang yang berjalan dalam gelap."
+        },
+        {
+          "no": "5",
+          "type": "Chorus",
+          "voice": "SATB",
+          "title": "For unto us a child is born",
+          "lyrics": "For unto us a child is born, unto us a son is given,\nand the government shall be upon his shoulder:\nand his name shall be called Wonderful, Counsellor,\nThe mighty God, The everlasting Father, The Prince of Peace.",
+          "translation": "Sebab seorang anak telah lahir bagi kita, seorang putra diberikan kepada kita,\ndan pemerintahan ada di atas bahunya;\nnamanya disebut Penasihat Ajaib,\nAllah yang Perkasa, Bapa yang Kekal, Raja Damai.",
+          "scripture": "Yesaya 9:6",
+          "notes": "Bagian ini dimulai ringan, hampir seperti tarian. Pada kata Wonderful dan Counsellor seluruh paduan suara dan orkestra masuk bersamaan."
+        },
+        {
+          "no": "6",
+          "type": "Chorus",
+          "voice": "SATB",
+          "title": "Glory to God",
+          "lyrics": "Glory to God in the highest,\nand peace on earth,\ngood will towards men.",
+          "translation": "Kemuliaan bagi Allah di tempat yang mahatinggi,\ndan damai di bumi,\ndi antara manusia yang berkenan kepada-Nya.",
+          "scripture": "Lukas 2:14",
+          "notes": "Sopran dan alto menyanyikan kemuliaan di tempat tinggi, lalu tenor dan bass menjawab dengan damai di bumi."
+        },
+        {
+          "no": "7",
+          "type": "Aria",
+          "voice": "Sopran",
+          "title": "Rejoice greatly, O daughter of Zion",
+          "lyrics": "Rejoice greatly, O daughter of Zion;\nshout, O daughter of Jerusalem:\nbehold, thy King cometh unto thee.\nHe is the righteous Saviour,\nand he shall speak peace unto the heathen.",
+          "translation": "Bersorak-soraklah, hai putri Sion;\nbersorak-sorailah, hai putri Yerusalem!\nLihat, Rajamu datang kepadamu.\nIa adalah Juruselamat yang adil,\nIa akan memberitakan damai kepada bangsa-bangsa.",
+          "scripture": "Zakharia 9:9–10",
+          "notes": "Aria sopran yang cepat dan penuh hiasan nada. Penyanyi harus menahan napas panjang di beberapa frasa."
+        }
+      ]
+    },
+    {
+      "session": "Sesi II: Lagu-lagu Natal",
+      "items": [
+        {
+          "no": "8",
+          "type": "Chorus",
+          "voice": "SATB",
+          "title": "Silent Night",
+          "lyrics": "Silent night, holy night,\nAll is calm, all is bright\nRound yon virgin mother and child.\nHoly infant so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.",
+          "translation": "Malam sunyi, malam kudus,\nsemua tenang, semua terang\ndi sekeliling sang ibu dan Anak.\nBayi kudus yang lembut dan manis,\ntidurlah dalam damai surgawi,\ntidurlah dalam damai surgawi.",
+          "scripture": "Lukas 2:7",
+          "notes": "Joseph Mohr menulis syairnya dan Franz Xaver Gruber menggubah melodinya. Jemaat di Oberndorf, Austria, pertama kali menyanyikannya pada malam Natal 1818 dengan iringan gitar."
+        },
+        {
+          "no": "9",
+          "type": "Solo & Chorus",
+          "voice": "Tenor",
+          "title": "O Holy Night",
+          "lyrics": "O holy night! The stars are brightly shining,\nIt is the night of our dear Saviour's birth.\nLong lay the world in sin and error pining,\nTill He appeared and the soul felt its worth.",
+          "translation": "O malam kudus! Bintang bersinar terang,\ninilah malam kelahiran Juruselamat kita.\nLama dunia merana dalam dosa dan kesesatan,\nsampai Ia datang dan jiwa merasakan berharganya.",
+          "scripture": "Lukas 2:8–11",
+          "notes": "Adolphe Adam menggubah lagu ini pada 1847. Tenor kami menyanyikan bait pertama sendirian, lalu paduan suara bergabung di refrein."
+        },
+        {
+          "no": "10",
+          "type": "Chorus",
+          "voice": "Choir & hadirin",
+          "title": "Hark! The Herald Angels Sing",
+          "lyrics": "Hark! the herald angels sing,\n\"Glory to the newborn King;\nPeace on earth, and mercy mild,\nGod and sinners reconciled!\"",
+          "translation": "Dengar, malaikat bernyanyi,\n\"Kemuliaan bagi Raja yang baru lahir;\ndamai di bumi dan rahmat yang lembut,\nAllah dan orang berdosa diperdamaikan!\"",
+          "scripture": "Lukas 2:13–14",
+          "notes": "Charles Wesley menulis syairnya pada 1739, sedangkan melodinya berasal dari karya Mendelssohn. Silakan ikut bernyanyi."
+        },
+        {
+          "no": "11",
+          "type": "Chorus",
+          "voice": "SATB",
+          "title": "Hallelujah",
+          "lyrics": "Hallelujah! For the Lord God omnipotent reigneth.\nThe kingdom of this world is become\nthe kingdom of our Lord, and of his Christ;\nand he shall reign for ever and ever.\nKing of Kings, and Lord of Lords.",
+          "translation": "Haleluya! Sebab Tuhan, Allah yang Mahakuasa, memerintah.\nKerajaan dunia ini telah menjadi\nkerajaan Tuhan kita dan Kristus-Nya;\nIa akan memerintah sampai selama-lamanya.\nRaja segala raja, Tuan di atas segala tuan.",
+          "scripture": "Wahyu 19:6; 11:15; 19:16",
+          "notes": "Penonton Messiah biasa berdiri saat bagian ini dimulai. Silakan berdiri bersama kami."
+        }
+      ]
+    }
+  ],
+  "composers": [
+    {
+      "name": "George Frideric Handel",
+      "role": "",
+      "years": "1685 – 1759",
+      "photo": "",
+      "bio": "Handel lahir di Halle, Jerman, pada 1685 dan menetap di London sejak usia dua puluhan. Di sana ia menulis opera, oratorio, dan musik untuk keluarga kerajaan Inggris.\n\nIa menulis Messiah pada 1741 dalam waktu sekitar tiga minggu. Pertunjukan pertamanya berlangsung di Dublin pada April 1742."
+    }
+  ],
+  "choir": {
+    "name": "Harmoni Choir",
+    "photo": "",
+    "bio": "Harmoni Choir mulai berlatih pada 2019 sebagai kelompok kecil yang bertemu setiap Sabtu sore. Sekarang anggota kami tiga puluh orang, dari mahasiswa sampai karyawan kantor.\n\nKami menyiapkan konser ini sejak Juli bersama konduktor, empat solois, dan sebelas pemusik. Terima kasih sudah datang."
+  },
+  "conductors": [
+    {
+      "name": "Stefanus Hadi Nugroho",
+      "role": "Konduktor",
+      "photo": "",
+      "bio": "Stefanus memimpin Harmoni Choir sejak latihan pertama. Ia belajar direksi paduan suara di Yogyakarta dan juga mengajar vokal untuk anak-anak."
+    }
+  ],
+  "soloists": [
+    {
+      "name": "Angelina Wijaya",
+      "role": "Sopran",
+      "photo": "",
+      "bio": "Angelina bernyanyi sejak kecil di paduan suara gereja dan kini aktif di resital klasik."
+    },
+    {
+      "name": "Maria Kristanti",
+      "role": "Alto",
+      "photo": "",
+      "bio": "Maria belajar vokal sejak SMA dan sudah tiga kali menyanyikan aria Messiah."
+    },
+    {
+      "name": "Yohanes Pratama",
+      "role": "Tenor",
+      "photo": "",
+      "bio": "Yohanes menyanyikan Comfort ye dan O Holy Night malam ini."
+    },
+    {
+      "name": "Daniel Setiawan",
+      "role": "Bass",
+      "photo": "",
+      "bio": "Daniel menyanyikan The people that walked in darkness malam ini."
+    }
+  ],
+  "members": [
+    {
+      "group": "Sopran",
+      "people": [
+        {
+          "name": "Clara Anindita",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Felicia Putri",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Grace Natalia",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Jessica Halim",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Monica Sari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Theresia Ayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vania Lestari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yulia Kartika",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Alto",
+      "people": [
+        {
+          "name": "Bernadeta Wulan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Christine Dewi",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Elisabeth Rahayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Helena Purnama",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Lidya Kusuma",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Novita Andriani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ruth Oktaviani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Sisilia Margareta",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Tenor",
+      "people": [
+        {
+          "name": "Antonius Bima",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Benediktus Arya",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Gabriel Santoso",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Kevin Gunawan",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Michael Tanoto",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Samuel Wibowo",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Timotius Adi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Bass",
+      "people": [
+        {
+          "name": "Andreas Kurniawan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Bonifasius Raka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Fransiskus Dimas",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ignatius Bayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Leonardus Eka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Paulus Hendra",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vincentius Ardi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "accompanists": [
+    {
+      "group": "Violin I",
+      "people": [
+        {
+          "name": "Albertus Yoga",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Cecilia Indah",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Dominika Sekar",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Violin II",
+      "people": [
+        {
+          "name": "Agnes Pramesti",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Kristoforus Ian",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Laurensia Nita",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Viola & Cello",
+      "people": [
+        {
+          "name": "Martinus Galih",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Veronika Ratna",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yosef Krisna",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Piano & Organ",
+      "people": [
+        {
+          "name": "Katarina Melati",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Robertus Aditya",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "greeting": "Selamat Natal 2026 dan Tahun Baru 2027",
+    "copyright": "© 2026 Sanggar Harmoni",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "YouTube",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "@sanggarharmoni",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      },
+      {
+        "label": "Email",
+        "value": "halo@example.com",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kedai Senja",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  }
+}

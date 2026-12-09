@@ -1,0 +1,349 @@
+{
+  const $ = (id) => document.getElementById(id);
+  const data = JSON.parse($("concert-data").textContent || "{}");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const esc = (v) => String(v ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  const roman = (n) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][n - 1] || String(n);
+  const paras = (text) => String(text || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    .map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+  const link = (url, inner) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : inner;
+  const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")}, dan ${a[a.length - 1]}`;
+  const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; return el; };
+
+  const SVG = {
+    person: `<svg class="ph" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="15" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 92c2-20 14-32 30-32s28 12 30 32" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M50 6l1.4 4.6L56 12l-4.6 1.4L50 18l-1.4-4.6L44 12l4.6-1.4z" fill="currentColor"/></svg>`,
+    group: `<svg class="ph" viewBox="0 0 160 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="40" cy="44" r="11"/><path d="M18 92c2-15 11-24 22-24s20 9 22 24"/><circle cx="120" cy="44" r="11"/><path d="M98 92c2-15 11-24 22-24s20 9 22 24"/><circle cx="80" cy="38" r="13"/><path d="M54 92c2-18 13-28 26-28s24 10 26 28"/></g><path d="M80 4l1.4 4.6L86 10l-4.6 1.4L80 16l-1.4-4.6L74 10l4.6-1.4z" fill="currentColor"/></svg>`,
+    plus: `<svg class="song-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+    instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>`,
+    youtube: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>`,
+    tiktok: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 11-3-3.46M14 4c.4 2.6 2.2 4.2 5 4.4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+    facebook: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4 4 0 0010 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+    whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.9A8 8 0 1112 20a8 8 0 01-3.9-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 9.5c.3 2 2 4 4.5 4.8l1.3-1.2 1.7.8c-.2 1-.9 1.7-2 1.7-3 0-6.5-3.5-6.5-6.4 0-1.1.7-1.8 1.7-2l.8 1.7z" fill="currentColor"/></svg>`,
+    link: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`
+  };
+  const photo = (src, name, kind = "person", extra = "") =>
+    `<div class="photo ${extra}">${src ? `<img src="${esc(src)}" alt="Foto ${esc(name)}" loading="lazy" decoding="async">` : SVG[kind]}</div>`;
+  const count = (arr, fn) => (arr || []).reduce((n, x) => n + fn(x), 0);
+
+  const opt = (key, name) => {
+    const s = (data.sections || []).find((x) => x.key === key);
+    return !s || !s.options || s.options[name] !== false;
+  };
+
+  function autoEyebrows() {
+    const people = (groups) => count(groups, (g) => (g.people || []).length);
+    const auto = {
+      songs: (data.songs || []).length ? `${count(data.songs, (g) => (g.items || []).length)} lagu dalam ${data.songs.length} sesi` : "",
+      soloists: list((data.soloists || []).map((s) => s.role).filter(Boolean)),
+      members: (data.members || []).length && opt("members", "showCount") ? `${people(data.members)} penyanyi dalam ${data.members.length} kelompok suara` : "",
+      accompanists: (data.accompanists || []).length && opt("accompanists", "showCount") ? `${people(data.accompanists)} pemusik` : "",
+    };
+    document.querySelectorAll(".eyebrow[data-auto]").forEach((el) => {
+      const key = el.dataset.auto;
+      if (key && auto[key]) el.textContent = auto[key];
+    });
+  }
+
+  function setupHero() {
+    const theme = data.theme || {};
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const v = $("heroVideo");
+    if (v && !reduceMotion && !saveData) {
+      v.src = v.dataset.src;
+      v.autoplay = true;
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    }
+    const yt = $("heroYt");
+    if (yt && !reduceMotion && !saveData) {
+      const id = encodeURIComponent(yt.dataset.id);
+      const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
+      yt.innerHTML = `<iframe src="${src}" title="Video bumper" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe>`;
+
+      yt.querySelector("iframe").addEventListener("load", () => setTimeout(() => yt.classList.add("ready"), 2200));
+    }
+    if (theme.sparkles !== false && !reduceMotion) { sparkles($("sparkles"), 22); sparkles($("sparkles2"), 12); }
+  }
+
+  function sparkles(box, n) {
+    if (!box) return;
+    const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+    box.innerHTML = Array.from({ length: n }, () =>
+      `<i style="left:${r(0, 100)}%;--s:${r(3, 9)}px;--d:${r(10, 22)}s;--delay:-${r(0, 22)}s;--o:${r(.3, .85)};--x:${r(-60, 60)}px"></i>`).join("");
+  }
+
+  function setupCountdown() {
+    const m = data.meta || {};
+    const el = $("countdown");
+    if (!el || !m.startAt) return;
+    const start = new Date(m.startAt);
+    if (isNaN(start)) return;
+    const end = new Date(start.getTime() + (Number(m.durationMinutes) || 120) * 60000);
+    const tick = () => {
+      const now = new Date();
+      const days = Math.round((new Date(start.toDateString()) - new Date(now.toDateString())) / 86400000);
+      const mins = Math.floor((start - now) / 60000);
+      if (now < start) el.textContent = days > 1 ? `${days} hari lagi` : days === 1 ? "Besok" : mins >= 60 ? `Hari ini, ${Math.floor(mins / 60)} jam lagi` : `${mins} menit lagi`;
+      else if (now < end) el.textContent = "Konser sedang berlangsung";
+      else el.textContent = "";
+      el.hidden = !el.textContent;
+    };
+    tick(); setInterval(tick, 30000);
+  }
+
+  function renderRules() {
+    const el = $("rulesList");
+    if (el && !opt("rules", "showNumbers")) el.classList.add("no-num");
+    set("rulesList", (data.houseRules || []).map((r) => `<li><strong>${esc(r.title)}</strong><span>${esc(r.text)}</span></li>`).join(""));
+  }
+
+  function renderProgram() {
+    let n = 0;
+    const showComposer = opt("program", "showComposer"), showPerformer = opt("program", "showPerformer");
+    set("programList", (data.program || []).map((b) => {
+      if (b.type === "intermission") {
+        return `<div class="prog-break">${esc(b.title || "Istirahat")}${b.time && b.showTime !== false ? ` <small>${esc(b.time)}</small>` : ""}</div>`;
+      }
+      n += 1;
+      return `
+        <article class="prog-session">
+          <div class="prog-head">
+            <span class="prog-num" aria-hidden="true">${roman(n)}</span>
+            <h3 class="prog-title">${esc(b.title)}</h3>
+            ${b.time && b.showTime !== false ? `<p class="prog-time">mulai ${esc(b.time)}</p>` : ""}
+          </div>
+          <ol class="prog-items">
+            ${(b.items || []).map((it) => `
+              <li>
+                <span class="prog-no">${esc(it.no)}</span>
+                <span class="leader"><span class="t">${esc(it.title)}</span>${it.composer && showComposer ? `<span class="dots"></span><span class="c">${esc(it.composer)}</span>` : ""}</span>
+                ${it.performer && showPerformer ? `<span class="prog-who">${esc(it.performer)}</span>` : ""}
+              </li>`).join("")}
+          </ol>
+        </article>`;
+    }).join(""));
+  }
+
+  function renderAbout() {
+    const body = (data.about || {}).body || "";
+    const el = set("aboutText", paras(body));
+    if (el && body.trim() && !/^\[/.test(body.trim())) el.classList.add("dropcap");
+  }
+
+  function renderSongs() {
+    const o = { no: opt("songs", "showNumber"), kind: opt("songs", "showKind"), tr: opt("songs", "showTranslation"), ref: opt("songs", "showScripture"), note: opt("songs", "showNotes") };
+    const el = set("songList", (data.songs || []).map((g) => `
+      <div class="song-group">
+        ${g.session ? `<h3 class="song-group-title">${esc(g.session)}</h3>` : ""}
+        ${(g.items || []).map((s) => `
+          <details class="song">
+            <summary>
+              <span class="song-no">${o.no ? esc(s.no) : ""}</span>
+              <span><span class="song-title">${esc(s.title)}</span>${o.kind && (s.type || s.voice) ? `<span class="song-kind">${[s.type, s.voice].filter(Boolean).map(esc).join(", ")}</span>` : ""}</span>
+              ${SVG.plus}
+            </summary>
+            <div class="song-body">
+              <div class="song-cols">
+                ${s.lyrics ? `<div><h4>Lirik</h4><p class="lyric">${esc(s.lyrics)}</p></div>` : ""}
+                ${s.translation && o.tr ? `<div><h4>Terjemahan</h4><p class="lyric tr">${esc(s.translation)}</p></div>` : ""}
+              </div>
+              ${s.scripture && o.ref ? `<p class="song-ref">${esc(s.scripture)}</p>` : ""}
+              ${s.notes && o.note ? `<p class="song-note">${esc(s.notes)}</p>` : ""}
+            </div>
+          </details>`).join("")}
+      </div>`).join(""));
+    const btn = $("toggleAll");
+    if (!el || !btn) return;
+    btn.addEventListener("click", () => {
+      const all = [...el.querySelectorAll("details")];
+      const openAll = all.some((d) => !d.open);
+      all.forEach((d) => (d.open = openAll));
+      btn.textContent = openAll ? "Tutup semua" : "Buka semua";
+    });
+  }
+
+  const eyebrowOf = (id, fallback) => esc(($(id) && $(id).dataset.eyebrow) || fallback || "");
+
+  function renderComposers() {
+    const eb = eyebrowOf("composer");
+    const ph = opt("composer", "showPhoto"), yrs = opt("composer", "showYears");
+    set("composerBox", (data.composers || []).map((c) => `
+      <div class="feature${ph ? "" : " no-photo"}">
+        ${ph ? photo(c.photo, c.name) : ""}
+        <div>
+          ${eb ? `<p class="eyebrow">${eb}</p>` : ""}
+          <h2 class="h2">${esc(c.name)}</h2>
+          ${c.years && yrs ? `<p class="feature-meta">${esc(c.years)}</p>` : ""}
+          <div class="prose">${paras(c.bio)}</div>
+        </div>
+      </div>`).join(""));
+  }
+
+  function renderChoir() {
+    const c = data.choir || {};
+    const eb = eyebrowOf("choir");
+    const ph = opt("choir", "showPhoto");
+    set("choirBox", `
+      <div class="feature flip${ph ? "" : " no-photo"}">
+        ${ph ? photo(c.photo, c.name, "group", "wide") : ""}
+        <div>
+          ${eb ? `<p class="eyebrow">${eb}</p>` : ""}
+          <h2 class="h2">${esc(c.name)}</h2>
+          <div class="prose">${paras(c.bio)}</div>
+        </div>
+      </div>`);
+  }
+
+  function renderConductors() {
+    const eb = $("conductor") && $("conductor").dataset.eyebrow;
+    const ph = opt("conductor", "showPhoto");
+    set("conductorList", (data.conductors || []).map((p) => `
+      <div class="feature${ph ? "" : " no-photo"}">
+        ${ph ? photo(p.photo, p.name) : ""}
+        <div>
+          <p class="eyebrow">${esc(p.role || eb || "")}</p>
+          <h2 class="h2">${esc(p.name)}</h2>
+          <blockquote class="prose">${paras(p.bio)}</blockquote>
+        </div>
+      </div>`).join(""));
+  }
+
+  function renderSoloists() {
+    const ph = opt("soloists", "showPhoto"), bio = opt("soloists", "showBio");
+    const el = set("soloistList", (data.soloists || []).map((p) => `
+      <article class="person">
+        ${ph ? photo(p.photo, p.name) : ""}
+        <div>
+          ${p.role ? `<p class="eyebrow">${esc(p.role)}</p>` : ""}
+          <h3>${esc(p.name)}</h3>
+          ${p.bio && bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
+        </div>
+      </article>`).join(""));
+    if (el && (data.soloists || []).length > 1) el.insertAdjacentHTML("afterend", `<p class="swipe-hint">Geser untuk melihat solois lainnya</p>`);
+  }
+
+  const initials = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
+  const memberGroup = (g, showPhotos) => {
+    const people = g.people || [];
+    if (!showPhotos) {
+      return `
+        <div class="m-group plain-names">
+          <h3>${esc(g.group)} <small>${people.length} orang</small></h3>
+          <ul class="plain">${people.map((p) => `<li>${esc(p.name)}${p.leader ? ' <span class="star" aria-label="pemimpin">*</span>' : ""}</li>`).join("")}</ul>
+        </div>`;
+    }
+    return `
+      <div class="m-group">
+        <h3>${esc(g.group)} <small>${people.length} orang</small></h3>
+        <ul class="m-grid">
+          ${people.map((p) => `
+            <li class="m-card${p.leader ? " is-lead" : ""}">
+              <div class="m-photo">${p.photo
+                ? `<img src="${esc(p.photo)}" alt="Foto ${esc(p.name)}" loading="lazy" decoding="async">`
+                : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
+              <p class="m-name">${esc(p.name)}${p.leader ? ' <span class="star" aria-label="pemimpin suara">*</span>' : ""}</p>
+            </li>`).join("")}
+        </ul>
+      </div>`;
+  };
+
+  function renderRosters() {
+    ["members", "accompanists"].forEach((key) => {
+      const box = $(key === "members" ? "memberList" : "accompList");
+      if (!box) return;
+      const showPhotos = opt(key, "showPhotos");
+      box.classList.toggle("names-only", !showPhotos);
+      box.innerHTML = (data[key] || []).map((g) => memberGroup(g, showPhotos)).join("");
+    });
+  }
+
+  function renderFooter() {
+    const f = data.footer || {};
+    set("socialList", (f.socials || []).filter((s) => s.url).map((s) => {
+      const icon = SVG[String(s.name).toLowerCase()] || SVG.link;
+      return `<li><a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${icon}</a></li>`;
+    }).join(""));
+    set("contactList", (f.contacts || []).map((c) =>
+      `<li><span class="contact-label">${esc(c.label)}:</span> ${link(c.url, esc(c.value))}</li>`).join(""));
+    set("sponsorList", (f.sponsors || []).filter((s) => s.visible !== false).map((s) =>
+      `<li>${link(s.url, s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : esc(s.name))}</li>`).join(""));
+  }
+
+  function setupRail() {
+    const rail = $("rail");
+    const sections = [...document.querySelectorAll("main > section[data-nav]")];
+    if (!rail || !sections.length) return;
+    rail.innerHTML = `<ul>${sections.map((s) =>
+      `<li><a href="#${s.id}" data-id="${s.id}" aria-label="${esc(s.dataset.nav)}"><span class="lbl">${esc(s.dataset.nav)}</span><span class="dot"></span></a></li>`).join("")}</ul>`;
+
+    const links = new Map([...rail.querySelectorAll("a")].map((a) => [a.dataset.id, a]));
+    let peekTimer;
+    const peek = () => { rail.classList.add("peek"); clearTimeout(peekTimer); peekTimer = setTimeout(() => rail.classList.remove("peek"), 1600); };
+
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.classList.remove("active"));
+        const a = links.get(en.target.id);
+        if (a) { a.classList.add("active"); peek(); }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => spy.observe(s));
+
+    const touch = matchMedia("(hover: none)").matches;
+    rail.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (!a) return;
+      if (touch && !rail.classList.contains("open")) {
+        e.preventDefault();
+        rail.classList.add("open");
+        return;
+      }
+      rail.classList.remove("open");
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest("#rail")) rail.classList.remove("open"); });
+  }
+
+  function setupScrollUI() {
+    const bar = $("topbar"), prog = $("progress"), top = $("toTop"), rail = $("rail");
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      bar.classList.toggle("solid", y > 40);
+      top.classList.toggle("show", y > innerHeight * 1.2);
+      if (rail) rail.classList.toggle("on", y > innerHeight * 0.6);
+      prog.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  function setupReveal() {
+    if (reduceMotion) return;
+    const rev = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".sec-head, .prog-session, .feature, .about-text, .greeting")
+      .forEach((el) => { el.classList.add("reveal"); rev.observe(el); });
+  }
+
+  autoEyebrows();
+  setupHero();
+  setupCountdown();
+  renderRules();
+  renderProgram();
+  renderAbout();
+  renderSongs();
+  renderComposers();
+  renderChoir();
+  renderConductors();
+  renderSoloists();
+  renderRosters();
+  renderFooter();
+  setupRail();
+  setupScrollUI();
+  setupReveal();
+}

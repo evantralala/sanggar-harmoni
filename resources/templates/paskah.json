@@ -1,0 +1,679 @@
+{
+  "theme": {
+    "preset": "paskah-terang",
+    "bg": "#faf6ee",
+    "bgSoft": "#f2ecdf",
+    "card": "#ffffff",
+    "ink": "#231e15",
+    "accent": "#a3822f",
+    "headingFont": "Cormorant Garamond",
+    "bodyFont": "EB Garamond",
+    "accentFont": "Cormorant Garamond",
+    "ornament": "paskah",
+    "sparkles": true,
+    "grain": false,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#faf6ee",
+    "iconColor": "#a3822f"
+  },
+  "meta": {
+    "brandName": "Sanggar Harmoni",
+    "logo": "",
+    "presenter": "Sanggar Harmoni mempersembahkan",
+    "title": "Ia Telah",
+    "titleAccent": "Bangkit",
+    "subtitle": "Konser Paskah 2027",
+    "date": "Minggu, 28 Maret 2027",
+    "time": "18.00 WIB",
+    "doorsOpen": "Open gate 17.15 WIB",
+    "startAt": "2027-03-28T18:00",
+    "durationMinutes": 100,
+    "venue": "Gedung Serbaguna Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "none",
+    "video": "",
+    "youtubeUrl": "",
+    "poster": "",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Tata Tertib",
+      "eyebrow": "Mohon diperhatikan",
+      "title": "Tata Tertib",
+      "titleAccent": "Penonton",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Program",
+      "eyebrow": "",
+      "title": "Program",
+      "titleAccent": "Konser",
+      "options": {
+        "showComposer": true,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Tentang Konser",
+      "eyebrow": "Catatan dari kami",
+      "title": "Dari salib",
+      "titleAccent": "sampai kubur kosong",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Lagu & Makna",
+      "eyebrow": "",
+      "title": "Lagu &",
+      "titleAccent": "Makna",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": true,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": false,
+      "navLabel": "Komposer",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Choir",
+      "eyebrow": "Tentang kami",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": true,
+      "navLabel": "Konduktor",
+      "eyebrow": "Konduktor",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Solois",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Solois",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": true,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "Anggota",
+      "titleAccent": "Choir",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": true,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Pengiring",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Ponsel dalam mode senyap",
+      "text": "Matikan nada dering dan getar selama konser."
+    },
+    {
+      "title": "Tanpa flash",
+      "text": "Silakan memotret atau merekam, asal tanpa lampu kilat."
+    },
+    {
+      "title": "Hening di bagian pertama",
+      "text": "Bagian pertama mengenang sengsara Kristus. Kami mohon Anda menahan tepuk tangan sampai bagian ini selesai."
+    },
+    {
+      "title": "Ikut bernyanyi",
+      "text": "Di Christ the Lord Is Risen Today, silakan ikut bernyanyi. Liriknya ada di bagian Lagu & Makna."
+    },
+    {
+      "title": "Datang terlambat",
+      "text": "Panitia akan mengantar Anda masuk saat jeda antarlagu."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Jalan Salib",
+      "time": "18.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "O Sacred Head, Now Wounded",
+          "composer": "Hans Leo Hassler, harmonisasi J. S. Bach",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "2",
+          "title": "When I Survey the Wondrous Cross",
+          "composer": "Lowell Mason",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "3",
+          "title": "Were You There",
+          "composer": "Spiritual Afrika-Amerika",
+          "performer": "Daniel Setiawan (Bass)"
+        }
+      ]
+    },
+    {
+      "type": "intermission",
+      "title": "Istirahat",
+      "time": "15 menit",
+      "showTime": true
+    },
+    {
+      "type": "session",
+      "title": "Kebangkitan",
+      "time": "18.50 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "4",
+          "title": "Christ the Lord Is Risen Today",
+          "composer": "Lyra Davidica",
+          "performer": "Harmoni Choir & penonton"
+        },
+        {
+          "no": "5",
+          "title": "Thine Be the Glory",
+          "composer": "G. F. Handel",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "6",
+          "title": "The Strife Is O'er",
+          "composer": "Giovanni Pierluigi da Palestrina, adaptasi W. H. Monk",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "7",
+          "title": "Hallelujah",
+          "composer": "G. F. Handel",
+          "performer": "Harmoni Choir & orkestra"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Konser ini mengikuti perjalanan Paskah dalam dua bagian.\n\nBagian pertama mengajak kita diam sejenak di depan salib, lewat himne-himne yang dinyanyikan gereja selama berabad-abad.\n\nSetelah istirahat, suasananya berubah. Kubur itu kosong, dan kami menutup malam ini dengan Hallelujah."
+  },
+  "songs": [
+    {
+      "session": "Bagian I: Jalan Salib",
+      "items": [
+        {
+          "no": "1",
+          "type": "",
+          "voice": "",
+          "title": "O Sacred Head, Now Wounded",
+          "lyrics": "O sacred Head, now wounded,\nwith grief and shame weighed down,\nnow scornfully surrounded\nwith thorns, thine only crown;\nhow pale thou art with anguish,\nwith sore abuse and scorn!\nHow does that visage languish,\nwhich once was bright as morn!",
+          "translation": "Ya Kepala yang kudus, kini terluka,\nterbeban duka dan cela,\ndikelilingi ejekan,\nberduri sebagai satu-satunya mahkota.\nBetapa pucat wajah-Mu karena derita,\nwajah yang dulu bercahaya seperti pagi.",
+          "scripture": "Matius 27:27–31",
+          "notes": "Teks Jermannya ditulis Paul Gerhardt. Melodinya dari Hans Leo Hassler dan dipakai Bach beberapa kali dalam St. Matthew Passion."
+        },
+        {
+          "no": "2",
+          "type": "",
+          "voice": "",
+          "title": "When I Survey the Wondrous Cross",
+          "lyrics": "When I survey the wondrous cross\nOn which the Prince of glory died,\nMy richest gain I count but loss,\nAnd pour contempt on all my pride.",
+          "translation": "Ketika aku memandang salib yang ajaib\ntempat Raja kemuliaan wafat,\nsegala keuntunganku kuanggap rugi,\ndan kesombonganku tak berarti lagi.",
+          "scripture": "Galatia 6:14",
+          "notes": "Isaac Watts menulis himne ini pada 1707. Banyak orang menganggapnya salah satu himne terindah dalam bahasa Inggris."
+        },
+        {
+          "no": "3",
+          "type": "Solo",
+          "voice": "Bass",
+          "title": "Were You There",
+          "lyrics": "Were you there when they crucified my Lord?\nWere you there when they crucified my Lord?\nOh! Sometimes it causes me to tremble, tremble, tremble.\nWere you there when they crucified my Lord?",
+          "translation": "Apakah engkau di sana ketika mereka menyalibkan Tuhanku?\nKadang aku gemetar mengingatnya.",
+          "scripture": "Lukas 23:33",
+          "notes": "Lagu spiritual Afrika-Amerika yang mengajak pendengar seolah berdiri di Golgota."
+        }
+      ]
+    },
+    {
+      "session": "Bagian II: Kebangkitan",
+      "items": [
+        {
+          "no": "4",
+          "type": "",
+          "voice": "",
+          "title": "Christ the Lord Is Risen Today",
+          "lyrics": "Christ the Lord is risen today, Alleluia!\nEarth and heaven in chorus say, Alleluia!\nRaise your joys and triumphs high, Alleluia!\nSing, ye heavens, and earth, reply, Alleluia!",
+          "translation": "Kristus Tuhan bangkit hari ini, Haleluya!\nBumi dan surga bersama berseru, Haleluya!\nAngkatlah sukacita dan kemenanganmu, Haleluya!\nBernyanyilah, hai langit, dan bumi, jawablah, Haleluya!",
+          "scripture": "1 Korintus 15:20",
+          "notes": "Teks Charles Wesley dari 1739. Silakan ikut bernyanyi."
+        },
+        {
+          "no": "5",
+          "type": "",
+          "voice": "",
+          "title": "Thine Be the Glory",
+          "lyrics": "Thine be the glory, risen, conquering Son;\nendless is the victory thou o'er death hast won.\nAngels in bright raiment rolled the stone away,\nkept the folded grave-clothes where thy body lay.\nThine be the glory, risen, conquering Son;\nendless is the victory thou o'er death hast won.",
+          "translation": "Bagi-Mu kemuliaan, Putra yang bangkit dan menang;\nkekal kemenangan-Mu atas maut.\nMalaikat berjubah terang menggulingkan batu,\nkain kafan terlipat di tempat tubuh-Mu dibaringkan.",
+          "scripture": "Matius 28:2–6",
+          "notes": "Melodinya berasal dari oratorio Judas Maccabaeus karya Handel. Teks Prancisnya ditulis Edmond Budry, lalu diterjemahkan ke bahasa Inggris oleh Richard Hoyle."
+        },
+        {
+          "no": "6",
+          "type": "",
+          "voice": "",
+          "title": "The Strife Is O'er",
+          "lyrics": "Alleluia! Alleluia! Alleluia!\nThe strife is o'er, the battle done;\nthe victory of life is won;\nthe song of triumph has begun. Alleluia!",
+          "translation": "Haleluya!\nPergumulan telah usai, pertempuran selesai;\nkemenangan hidup telah diraih;\nnyanyian kemenangan pun dimulai. Haleluya!",
+          "scripture": "1 Korintus 15:54–57",
+          "notes": "Teks Latin abad ke-17 yang diterjemahkan Francis Pott pada 1861."
+        },
+        {
+          "no": "7",
+          "type": "Chorus",
+          "voice": "SATB",
+          "title": "Hallelujah",
+          "lyrics": "Hallelujah! For the Lord God omnipotent reigneth.\nThe kingdom of this world is become the kingdom of our Lord, and of His Christ;\nand He shall reign for ever and ever.\nKing of kings, and Lord of lords. Hallelujah!",
+          "translation": "Haleluya! Sebab Tuhan Allah Yang Mahakuasa memerintah.\nKerajaan dunia telah menjadi kerajaan Tuhan kita dan Kristus-Nya,\ndan Ia akan memerintah selama-lamanya.\nRaja segala raja dan Tuan segala tuan. Haleluya!",
+          "scripture": "Wahyu 19:6; 11:15; 19:16",
+          "notes": "Penutup bagian kedua Messiah karya Handel. Kami mengundang Anda berdiri bila berkenan."
+        }
+      ]
+    }
+  ],
+  "composers": [
+    {
+      "name": "George Frideric Handel",
+      "role": "",
+      "years": "1685 – 1759",
+      "photo": "",
+      "bio": "Handel lahir di Halle, Jerman, pada 1685 dan menetap di London sejak usia dua puluhan. Di sana ia menulis opera, oratorio, dan musik untuk keluarga kerajaan Inggris.\n\nIa menulis Messiah pada 1741 dalam waktu sekitar tiga minggu. Pertunjukan pertamanya berlangsung di Dublin pada April 1742."
+    }
+  ],
+  "choir": {
+    "name": "Harmoni Choir",
+    "photo": "",
+    "bio": "Harmoni Choir mulai berlatih pada 2019 sebagai kelompok kecil yang bertemu setiap Sabtu sore. Sekarang anggota kami tiga puluh orang, dari mahasiswa sampai karyawan kantor.\n\nKami menyiapkan konser ini sejak Juli bersama konduktor, empat solois, dan sebelas pemusik. Terima kasih sudah datang."
+  },
+  "conductors": [
+    {
+      "name": "Stefanus Hadi Nugroho",
+      "role": "Konduktor",
+      "photo": "",
+      "bio": "Stefanus memimpin Harmoni Choir sejak latihan pertama. Ia belajar direksi paduan suara di Yogyakarta dan juga mengajar vokal untuk anak-anak."
+    }
+  ],
+  "soloists": [
+    {
+      "name": "Angelina Wijaya",
+      "role": "Sopran",
+      "photo": "",
+      "bio": "Angelina bernyanyi sejak kecil di paduan suara gereja dan kini aktif di resital klasik."
+    },
+    {
+      "name": "Daniel Setiawan",
+      "role": "Bass",
+      "photo": "",
+      "bio": "Daniel menyanyikan The people that walked in darkness malam ini."
+    }
+  ],
+  "members": [
+    {
+      "group": "Sopran",
+      "people": [
+        {
+          "name": "Clara Anindita",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Felicia Putri",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Grace Natalia",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Jessica Halim",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Monica Sari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Theresia Ayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vania Lestari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yulia Kartika",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Alto",
+      "people": [
+        {
+          "name": "Bernadeta Wulan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Christine Dewi",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Elisabeth Rahayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Helena Purnama",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Lidya Kusuma",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Novita Andriani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ruth Oktaviani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Sisilia Margareta",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Tenor",
+      "people": [
+        {
+          "name": "Antonius Bima",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Benediktus Arya",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Gabriel Santoso",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Kevin Gunawan",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Michael Tanoto",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Samuel Wibowo",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Timotius Adi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Bass",
+      "people": [
+        {
+          "name": "Andreas Kurniawan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Bonifasius Raka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Fransiskus Dimas",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ignatius Bayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Leonardus Eka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Paulus Hendra",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vincentius Ardi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "accompanists": [
+    {
+      "group": "Violin I",
+      "people": [
+        {
+          "name": "Albertus Yoga",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Cecilia Indah",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Dominika Sekar",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Violin II",
+      "people": [
+        {
+          "name": "Agnes Pramesti",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Kristoforus Ian",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Laurensia Nita",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Viola & Cello",
+      "people": [
+        {
+          "name": "Martinus Galih",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Veronika Ratna",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yosef Krisna",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Piano & Organ",
+      "people": [
+        {
+          "name": "Katarina Melati",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Robertus Aditya",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "greeting": "Selamat Paskah 2027. Kristus telah bangkit.",
+    "copyright": "© 2027 Sanggar Harmoni",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "YouTube",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "@sanggarharmoni",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      },
+      {
+        "label": "Email",
+        "value": "halo@example.com",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kedai Senja",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  }
+}

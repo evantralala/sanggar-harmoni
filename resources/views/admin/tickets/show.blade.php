@@ -1,0 +1,216 @@
+@extends('admin.layout')
+@section('title', 'Tiket ' . $concert->label())
+
+@push('head')
+  <script defer src="{{ asset('assets/admin/lib/alpine-3.14.1.min.js') }}"></script>
+@endpush
+
+@php
+  $layout = $config['layout'];
+  $cats = $layout ? collect($layout['categories'])->keyBy('key')->all() : [];
+  $takenMap = array_flip($taken);
+  $totalSold = array_sum(array_column($summary['rows'], 'sold'));
+  $totalCap = array_sum(array_column($summary['rows'], 'capacity'));
+  $totalAmount = array_sum(array_column($summary['rows'], 'amount'));
+  $totalInside = array_sum(array_column($summary['rows'], 'inside'));
+@endphp
+
+@section('body')
+@include('admin.partials.topnav')
+<main class="page">
+  @include('admin.partials.alerts')
+
+  <div class="page-head">
+    <div>
+      <a class="back" href="{{ route('admin.events') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{{ $concert->label() }}</span>
+      </a>
+      <h1 class="page-title"><em>Tiket</em></h1>
+    </div>
+    <div class="head-actions">
+      @if ($config['enabled'])<a class="btn ghost" href="{{ route('admin.checkin', $concert) }}">Check-in</a>@endif
+      <a class="btn ghost" href="{{ route('admin.tickets.export', $concert) }}">Unduh CSV</a>
+    </div>
+  </div>
+
+  <div class="ticket-layout">
+    <div>
+      <section class="card">
+        <h3 class="tight">Denah</h3>
+        @if ($layout)
+          <p class="muted small">Dipakai: <b>{{ $config['venueName'] ?: 'Denah' }}</b>, {{ $totalCap }} kursi.</p>
+        @else
+          <p class="muted small">Belum ada denah untuk event ini.</p>
+        @endif
+        @if ($venues->isEmpty())
+          <a class="btn small add" href="{{ route('admin.venues') }}">+ Buat denah dulu</a>
+        @elseif ($hasOrders)
+          <p class="muted small">Denah dikunci karena sudah ada pesanan aktif.</p>
+        @else
+          <form method="POST" action="{{ route('admin.tickets.venue', $concert) }}" class="inline-form">
+            @csrf
+            <select name="venue_id" required>
+              <option value="">Pilih denah</option>
+              @foreach ($venues as $v)<option value="{{ $v->id }}" @selected($config['venueId'] === $v->id)>{{ $v->name }}</option>@endforeach
+            </select>
+            <button class="btn small" type="submit">{{ $layout ? 'Ganti' : 'Pakai' }}</button>
+          </form>
+          @if ($layout)<p class="muted small">Denah disalin ke event ini. Perubahan denah di menu Denah baru berlaku setelah dipilih lagi di sini.</p>@endif
+        @endif
+      </section>
+
+      <form method="POST" action="{{ route('admin.tickets.update', $concert) }}" class="card" x-data="{ mode: @js($config['mode']) }">
+        @csrf
+        <h3 class="tight">Pengaturan</h3>
+        <label class="switch"><input type="checkbox" name="enabled" value="1" @checked($config['enabled'])><span></span> Fitur tiket aktif</label>
+        <label class="switch"><input type="checkbox" name="open" value="1" @checked($config['open'])><span></span> Pemesanan dibuka</label>
+
+        <div class="radio-row">
+          <label><input type="radio" name="mode" value="free" x-model="mode"> Gratis</label>
+          <label><input type="radio" name="mode" value="paid" x-model="mode"> Berbayar</label>
+        </div>
+
+        <div x-show="mode === 'paid'" x-cloak>
+          @if (!$gatewayReady)
+            <p class="alert error small-alert">Kunci Midtrans belum diisi di .env, pemesanan berbayar belum bisa dibuka.</p>
+          @elseif (!$production)
+            <p class="alert warn small-alert">Midtrans mode Sandbox (uji coba). Pembayaran tidak sungguhan.</p>
+          @endif
+          @if ($layout)
+            <div class="price-list">
+              @foreach ($layout['categories'] as $c)
+                <label class="field price-field">
+                  <span><i class="dot" style="--c: {{ $c['color'] }}"></i>{{ $c['label'] }}</span>
+                  <div class="rp"><em>Rp</em><input name="prices[{{ $c['key'] }}]" inputmode="numeric" value="{{ $config['prices'][$c['key']] ?? 0 }}"></div>
+                </label>
+              @endforeach
+            </div>
+          @endif
+        </div>
+
+        <div class="grid">
+          <label class="field"><span>Maks kursi per pesanan</span><input type="number" name="maxPerOrder" min="1" max="{{ \App\Support\Ticketing::MAX_PER_ORDER }}" value="{{ $config['maxPerOrder'] }}"></label>
+          <label class="field"><span>Teks tombol</span><input name="buttonLabel" maxlength="30" value="{{ $config['buttonLabel'] }}" :placeholder="mode === 'paid' ? 'Beli tiket' : 'Pesan tiket'"></label>
+        </div>
+        <label class="field"><span>Catatan untuk pemesan</span><textarea name="note" rows="3" maxlength="2000">{{ $config['note'] }}</textarea></label>
+        <div class="form-actions"><button class="btn primary" type="submit">Simpan</button></div>
+      </form>
+    </div>
+
+    <div>
+      <section class="card">
+        <h3 class="tight">Ringkasan</h3>
+        <div class="stat-row">
+          <div><strong>{{ $totalSold }}</strong><span>dari {{ $totalCap }} kursi</span></div>
+          <div><strong>{{ $totalInside }}</strong><span>sudah masuk</span></div>
+          @if ($config['mode'] === 'paid' || $totalAmount > 0)<div class="wide"><strong>{{ \App\Support\Ticketing::rupiah($totalAmount) }}</strong><span>pendapatan</span></div>@endif
+        </div>
+        @if ($summary['rows'])
+          <table class="mini-table">
+            <tbody>
+              @foreach ($summary['rows'] as $r)
+                <tr>
+                  <td><i class="dot" style="--c: {{ $r['color'] }}"></i>{{ $r['label'] }}</td>
+                  <td>{{ $r['sold'] }}/{{ $r['capacity'] }}</td>
+                  @if ($config['mode'] === 'paid' || $totalAmount > 0)<td>{{ \App\Support\Ticketing::rupiah($r['amount']) }}</td>@endif
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        @endif
+        @if ($summary['pending'])<p class="muted small">{{ $summary['pending'] }} kursi sedang ditahan menunggu pembayaran.</p>@endif
+      </section>
+
+      @if ($layout)
+        <section class="card">
+          <h3 class="tight">Kursi terisi</h3>
+          <div class="admin-seatmap">
+            <div class="venue-stage">{{ $layout['stage'] ?: 'Panggung' }}</div>
+            <div class="venue-scroll">
+              <div class="venue-grid small-grid" style="--cols: {{ $layout['cols'] }}">
+                @foreach ($grid as $row)
+                  <div class="vrow">
+                    <span class="row-label">{{ $row['label'] }}</span>
+                    @foreach ($row['seats'] as $seat)
+                      @if ($seat === null)
+                        <span class="vcell void"></span>
+                      @else
+                        <span class="vcell {{ isset($takenMap[$seat['id']]) ? 'taken' : '' }}" style="background: {{ $cats[$seat['category']]['color'] ?? '#888' }}" title="{{ $seat['id'] }}"></span>
+                      @endif
+                    @endforeach
+                  </div>
+                @endforeach
+              </div>
+            </div>
+          </div>
+        </section>
+      @endif
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="orders-head">
+      <h3 class="tight">Pesanan</h3>
+      <form method="GET" class="inline-form">
+        <select name="status" onchange="this.form.submit()">
+          <option value="">Semua status</option>
+          @foreach (\App\Support\Ticketing::STATUS_LABELS as $k => $label)<option value="{{ $k }}" @selected($status === $k)>{{ $label }}</option>@endforeach
+        </select>
+        <input name="q" value="{{ $search }}" placeholder="Cari kode, nama, email, HP">
+        <button class="btn small" type="submit">Cari</button>
+      </form>
+    </div>
+
+    <div class="orders">
+      @forelse ($orders as $o)
+        <article class="order-row">
+          <div class="order-main">
+            <div class="order-title"><strong>{{ $o->name }}</strong><span class="status-chip s-{{ $o->status }}">{{ $o->statusLabel() }}</span></div>
+            <p class="order-meta">
+              <span>{{ $o->code }}</span>
+              <span>Kursi {{ $o->seatList() }}</span>
+              @if ($o->total > 0)<span>{{ \App\Support\Ticketing::rupiah($o->total) }}</span>@endif
+            </p>
+            <p class="order-meta faint">
+              <span>{{ $o->email }}</span>
+              <span>{{ $o->phone }}</span>
+              <span>{{ $o->created_at->timezone(config('app.timezone'))->format('d/m H.i') }}</span>
+            </p>
+          </div>
+          <details class="more">
+            <summary class="btn small ghost" aria-label="Lainnya">•••</summary>
+            <div class="more-menu">
+              <a href="{{ $o->url() }}" target="_blank" rel="noopener">Lihat e-tiket</a>
+              @if ($o->isValid())
+                <form method="POST" action="{{ route('admin.orders.resend', $o) }}">@csrf<button type="submit">Kirim ulang e-tiket</button></form>
+              @endif
+              @if (in_array($o->status, ['pending', 'paid', 'confirmed'], true))
+                <form method="POST" action="{{ route('admin.orders.cancel', $o) }}" onsubmit="return confirm('Batalkan pesanan {{ $o->code }}? Kursi akan dilepas.{{ $o->status === 'paid' ? ' Pengembalian dana dilakukan manual.' : '' }}')">
+                  @csrf<button type="submit" class="danger">Batalkan</button>
+                </form>
+              @endif
+            </div>
+          </details>
+        </article>
+      @empty
+        <p class="empty">Belum ada pesanan.</p>
+      @endforelse
+    </div>
+
+    @if ($orders->hasPages())
+      <nav class="pager">
+        @if ($orders->previousPageUrl())<a class="btn small ghost" href="{{ $orders->previousPageUrl() }}">Sebelumnya</a>@endif
+        <span class="muted small">Halaman {{ $orders->currentPage() }} dari {{ $orders->lastPage() }}</span>
+        @if ($orders->nextPageUrl())<a class="btn small ghost" href="{{ $orders->nextPageUrl() }}">Berikutnya</a>@endif
+      </nav>
+    @endif
+  </section>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    });
+  </script>
+</main>
+@endsection

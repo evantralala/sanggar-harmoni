@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Models;
+
+use App\Support\Ticketing;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Order extends Model
+{
+    protected $fillable = [
+        'concert_id', 'code', 'access_token', 'name', 'email', 'phone', 'mode', 'status', 'total',
+        'seats', 'expires_at', 'paid_at', 'payment_type', 'snap_token', 'gateway_status',
+    ];
+
+    protected $hidden = ['access_token', 'snap_token'];
+
+    protected $casts = [
+        'seats' => 'array',
+        'expires_at' => 'datetime',
+        'paid_at' => 'datetime',
+        'total' => 'integer',
+    ];
+
+    public function concert(): BelongsTo
+    {
+        return $this->belongsTo(Concert::class);
+    }
+
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(OrderSeat::class)->orderBy('id');
+    }
+
+    public function isValid(): bool
+    {
+        return in_array($this->status, ['paid', 'confirmed'], true);
+    }
+
+    public function statusLabel(): string
+    {
+        return Ticketing::STATUS_LABELS[$this->status] ?? $this->status;
+    }
+
+    public function seatList(): string
+    {
+        return implode(', ', array_column($this->seats ?? [], 'seat'));
+    }
+
+    public function url(): string
+    {
+        return route('tickets.order', ['code' => $this->code, 't' => $this->access_token]);
+    }
+}

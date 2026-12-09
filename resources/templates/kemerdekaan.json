@@ -1,0 +1,709 @@
+{
+  "theme": {
+    "preset": "merdeka",
+    "bg": "#fbfaf7",
+    "bgSoft": "#f3eee8",
+    "card": "#ffffff",
+    "ink": "#1c1515",
+    "accent": "#ce1126",
+    "headingFont": "Oswald",
+    "bodyFont": "DM Sans",
+    "accentFont": "Playfair Display",
+    "ornament": "merdeka",
+    "sparkles": false,
+    "grain": false,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#fbfaf7",
+    "iconColor": "#ce1126"
+  },
+  "meta": {
+    "brandName": "Sanggar Harmoni",
+    "logo": "",
+    "presenter": "Sanggar Harmoni mempersembahkan",
+    "title": "Untukmu,",
+    "titleAccent": "Indonesia",
+    "subtitle": "Konser Kemerdekaan ke-82 RI",
+    "date": "Selasa, 17 Agustus 2027",
+    "time": "19.00 WIB",
+    "doorsOpen": "Open gate 18.15 WIB",
+    "startAt": "2027-08-17T19:00",
+    "durationMinutes": 100,
+    "venue": "Gedung Serbaguna Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "none",
+    "video": "",
+    "youtubeUrl": "",
+    "poster": "",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Tata Tertib",
+      "eyebrow": "Mohon diperhatikan",
+      "title": "Tata Tertib",
+      "titleAccent": "Penonton",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Program",
+      "eyebrow": "",
+      "title": "Program",
+      "titleAccent": "Konser",
+      "options": {
+        "showComposer": true,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Tentang Konser",
+      "eyebrow": "Catatan dari kami",
+      "title": "Lagu-lagu",
+      "titleAccent": "yang menyatukan",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Lagu & Makna",
+      "eyebrow": "",
+      "title": "Lagu &",
+      "titleAccent": "Makna",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": false,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": true,
+      "navLabel": "Pencipta Lagu",
+      "eyebrow": "Mengenang",
+      "title": "Para",
+      "titleAccent": "Pencipta Lagu",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Choir",
+      "eyebrow": "Tentang kami",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": true,
+      "navLabel": "Konduktor",
+      "eyebrow": "Konduktor",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Solois",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Solois",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": true,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "Anggota",
+      "titleAccent": "Choir",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": true,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "Para",
+      "titleAccent": "Pengiring",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Berdiri saat Indonesia Raya",
+      "text": "Kami membuka konser dengan Indonesia Raya. Mohon berdiri dan ikut bernyanyi."
+    },
+    {
+      "title": "Ponsel dalam mode senyap",
+      "text": "Matikan nada dering dan getar selama konser."
+    },
+    {
+      "title": "Tanpa flash",
+      "text": "Silakan memotret atau merekam, asal tanpa lampu kilat."
+    },
+    {
+      "title": "Datang terlambat",
+      "text": "Panitia akan mengantar Anda masuk saat jeda antarlagu."
+    },
+    {
+      "title": "Busana merah putih",
+      "text": "Tamu dipersilakan memakai busana bernuansa merah putih."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Lahirnya Sebuah Bangsa",
+      "time": "19.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "Indonesia Raya",
+          "composer": "W. R. Supratman",
+          "performer": "Harmoni Choir & seluruh penonton"
+        },
+        {
+          "no": "2",
+          "title": "Bagimu Negeri",
+          "composer": "Kusbini",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "3",
+          "title": "Rayuan Pulau Kelapa",
+          "composer": "Ismail Marzuki",
+          "performer": "Angelina Wijaya (Sopran)"
+        },
+        {
+          "no": "4",
+          "title": "Tanah Airku",
+          "composer": "Ibu Sud",
+          "performer": "Harmoni Choir"
+        }
+      ]
+    },
+    {
+      "type": "intermission",
+      "title": "Istirahat",
+      "time": "15 menit",
+      "showTime": true
+    },
+    {
+      "type": "session",
+      "title": "Semangat Merdeka",
+      "time": "19.50 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "5",
+          "title": "Maju Tak Gentar",
+          "composer": "Cornel Simanjuntak",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "6",
+          "title": "Gugur Bunga",
+          "composer": "Ismail Marzuki",
+          "performer": "Yohanes Pratama (Tenor)"
+        },
+        {
+          "no": "7",
+          "title": "Hari Merdeka",
+          "composer": "H. Mutahar",
+          "performer": "Harmoni Choir & penonton"
+        },
+        {
+          "no": "8",
+          "title": "Indonesia Pusaka",
+          "composer": "Ismail Marzuki",
+          "performer": "Harmoni Choir & orkestra"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Delapan puluh dua tahun lalu, kemerdekaan diproklamasikan di Jakarta. Lagu-lagu malam ini lahir dari masa-masa itu, ketika orang menulis musik untuk menguatkan satu sama lain.\n\nBagian pertama berisi lagu-lagu tentang tanah air. Bagian kedua lebih bersemangat, lalu ditutup dengan Indonesia Pusaka.\n\nDirgahayu Republik Indonesia. Terima kasih sudah merayakannya bersama kami."
+  },
+  "songs": [
+    {
+      "session": "Bagian I: Lahirnya Sebuah Bangsa",
+      "items": [
+        {
+          "no": "1",
+          "type": "",
+          "voice": "",
+          "title": "Indonesia Raya",
+          "lyrics": "Indonesia tanah airku,\nTanah tumpah darahku,\nDi sanalah aku berdiri,\nJadi pandu ibuku.\nIndonesia kebangsaanku,\nBangsa dan tanah airku,\nMarilah kita berseru,\nIndonesia bersatu.\n\nHiduplah tanahku,\nHiduplah negeriku,\nBangsaku, rakyatku, semuanya.\nBangunlah jiwanya,\nBangunlah badannya,\nUntuk Indonesia Raya.\n\nIndonesia Raya, merdeka, merdeka,\nTanahku, negeriku yang kucinta.\nIndonesia Raya, merdeka, merdeka,\nHiduplah Indonesia Raya.",
+          "translation": "",
+          "scripture": "Ciptaan W. R. Supratman",
+          "notes": "Lagu kebangsaan Indonesia. W. R. Supratman memperdengarkannya pertama kali dengan biola pada Kongres Pemuda II, 28 Oktober 1928."
+        },
+        {
+          "no": "2",
+          "type": "",
+          "voice": "",
+          "title": "Bagimu Negeri",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan Kusbini",
+          "notes": "Lagu singkat yang berisi janji untuk mengabdi dan berbakti kepada negeri."
+        },
+        {
+          "no": "3",
+          "type": "Solo",
+          "voice": "Sopran",
+          "title": "Rayuan Pulau Kelapa",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan Ismail Marzuki",
+          "notes": "Lagu tentang keindahan alam Indonesia, dari pantai sampai nyiur yang melambai."
+        },
+        {
+          "no": "4",
+          "type": "",
+          "voice": "",
+          "title": "Tanah Airku",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan Ibu Sud",
+          "notes": "Tentang rasa rindu kepada tanah air yang tidak tergantikan, ke mana pun seseorang pergi."
+        }
+      ]
+    },
+    {
+      "session": "Bagian II: Semangat Merdeka",
+      "items": [
+        {
+          "no": "5",
+          "type": "",
+          "voice": "",
+          "title": "Maju Tak Gentar",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan Cornel Simanjuntak",
+          "notes": "Lagu perjuangan yang menyerukan keberanian untuk maju bersama."
+        },
+        {
+          "no": "6",
+          "type": "Solo",
+          "voice": "Tenor",
+          "title": "Gugur Bunga",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan Ismail Marzuki",
+          "notes": "Lagu duka untuk para pejuang yang gugur membela negeri."
+        },
+        {
+          "no": "7",
+          "type": "",
+          "voice": "",
+          "title": "Hari Merdeka",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan H. Mutahar",
+          "notes": "Lagu yang hampir selalu terdengar setiap 17 Agustus. Silakan ikut bernyanyi."
+        },
+        {
+          "no": "8",
+          "type": "",
+          "voice": "",
+          "title": "Indonesia Pusaka",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Ciptaan Ismail Marzuki",
+          "notes": "Penutup konser, tentang Indonesia sebagai tempat lahir, tempat berlindung, dan tempat kembali."
+        }
+      ]
+    }
+  ],
+  "composers": [
+    {
+      "name": "W. R. Supratman",
+      "role": "Pencipta Indonesia Raya",
+      "years": "1903 – 1938",
+      "photo": "",
+      "bio": "Wartawan dan pemain biola. Ia memperdengarkan Indonesia Raya untuk pertama kalinya pada Kongres Pemuda II, 28 Oktober 1928."
+    },
+    {
+      "name": "Ismail Marzuki",
+      "role": "Komponis",
+      "years": "1914 – 1958",
+      "photo": "",
+      "bio": "Komponis asal Betawi yang menulis banyak lagu bertema perjuangan dan cinta tanah air. Namanya diabadikan sebagai Taman Ismail Marzuki di Jakarta."
+    },
+    {
+      "name": "Ibu Sud",
+      "role": "Pencipta lagu",
+      "years": "1908 – 1993",
+      "photo": "",
+      "bio": "Saridjah Niung, dikenal sebagai Ibu Sud, menulis banyak lagu anak-anak yang masih dinyanyikan sampai sekarang, termasuk Tanah Airku."
+    }
+  ],
+  "choir": {
+    "name": "Harmoni Choir",
+    "photo": "",
+    "bio": "Harmoni Choir mulai berlatih pada 2019 sebagai kelompok kecil yang bertemu setiap Sabtu sore. Sekarang anggota kami tiga puluh orang, dari mahasiswa sampai karyawan kantor.\n\nKami menyiapkan konser ini sejak Juli bersama konduktor, empat solois, dan sebelas pemusik. Terima kasih sudah datang."
+  },
+  "conductors": [
+    {
+      "name": "Stefanus Hadi Nugroho",
+      "role": "Konduktor",
+      "photo": "",
+      "bio": "Stefanus memimpin Harmoni Choir sejak latihan pertama. Ia belajar direksi paduan suara di Yogyakarta dan juga mengajar vokal untuk anak-anak."
+    }
+  ],
+  "soloists": [
+    {
+      "name": "Angelina Wijaya",
+      "role": "Sopran",
+      "photo": "",
+      "bio": "Angelina bernyanyi sejak kecil di paduan suara gereja dan kini aktif di resital klasik."
+    },
+    {
+      "name": "Yohanes Pratama",
+      "role": "Tenor",
+      "photo": "",
+      "bio": "Yohanes menyanyikan Comfort ye dan O Holy Night malam ini."
+    }
+  ],
+  "members": [
+    {
+      "group": "Sopran",
+      "people": [
+        {
+          "name": "Clara Anindita",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Felicia Putri",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Grace Natalia",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Jessica Halim",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Monica Sari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Theresia Ayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vania Lestari",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yulia Kartika",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Alto",
+      "people": [
+        {
+          "name": "Bernadeta Wulan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Christine Dewi",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Elisabeth Rahayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Helena Purnama",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Lidya Kusuma",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Novita Andriani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ruth Oktaviani",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Sisilia Margareta",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Tenor",
+      "people": [
+        {
+          "name": "Antonius Bima",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Benediktus Arya",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Gabriel Santoso",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Kevin Gunawan",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Michael Tanoto",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Samuel Wibowo",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Timotius Adi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Bass",
+      "people": [
+        {
+          "name": "Andreas Kurniawan",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Bonifasius Raka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Fransiskus Dimas",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Ignatius Bayu",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Leonardus Eka",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Paulus Hendra",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Vincentius Ardi",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "accompanists": [
+    {
+      "group": "Violin I",
+      "people": [
+        {
+          "name": "Albertus Yoga",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Cecilia Indah",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Dominika Sekar",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Violin II",
+      "people": [
+        {
+          "name": "Agnes Pramesti",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Kristoforus Ian",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Laurensia Nita",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Viola & Cello",
+      "people": [
+        {
+          "name": "Martinus Galih",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Veronika Ratna",
+          "photo": "",
+          "leader": false
+        },
+        {
+          "name": "Yosef Krisna",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    },
+    {
+      "group": "Piano & Organ",
+      "people": [
+        {
+          "name": "Katarina Melati",
+          "photo": "",
+          "leader": true
+        },
+        {
+          "name": "Robertus Aditya",
+          "photo": "",
+          "leader": false
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "greeting": "Dirgahayu Republik Indonesia ke-82. Merdeka!",
+    "copyright": "© 2027 Sanggar Harmoni",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "YouTube",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "@sanggarharmoni",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      },
+      {
+        "label": "Email",
+        "value": "halo@example.com",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kedai Senja",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  }
+}
