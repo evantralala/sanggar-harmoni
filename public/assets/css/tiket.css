@@ -98,3 +98,8 @@ a { color: inherit; }
 .tk-empty { min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; font-family: var(--font); }
 .tk-empty em { font: italic 400 clamp(34px, 9vw, 56px)/1.1 var(--serif); color: var(--gold); }
 .tk-empty p { margin: 0 0 10px; color: var(--muted); }
+.tk-top { justify-content: space-between; }
+.lang-switch { display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line-strong); font: 600 11px/1 var(--font); letter-spacing: .04em; }
+.lang-switch a { color: var(--ink); text-decoration: none; padding: 6px 9px; border-radius: 999px; opacity: .65; }
+.lang-switch a.on { opacity: 1; background: var(--gold); color: var(--on-gold); }
+.lang-switch a:hover { opacity: 1; }

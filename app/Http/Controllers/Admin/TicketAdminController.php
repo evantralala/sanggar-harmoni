@@ -61,7 +61,7 @@ class TicketAdminController extends Controller
             'note' => ['nullable', 'string', 'max:2000'],
             'prices' => ['nullable', 'array'],
         ], [
-            'maxPerOrder.max' => 'Maksimal ' . Ticketing::MAX_PER_ORDER . ' kursi per pesanan.',
+            'maxPerOrder.max' => __('Maksimal :n kursi per pesanan.', ['n' => Ticketing::MAX_PER_ORDER]),
         ]);
 
         $next = array_merge($config, [
@@ -76,15 +76,15 @@ class TicketAdminController extends Controller
 
         $concert->forceFill(['tickets' => Ticketing::config($next)])->save();
 
-        return back()->with('status', 'Pengaturan tiket tersimpan.');
+        return back()->with('status', __('Pengaturan tiket tersimpan.'));
     }
 
     public function applyVenue(Request $request, Concert $concert)
     {
-        $data = $request->validate(['venue_id' => ['required', 'integer', 'exists:venues,id']], ['venue_id.required' => 'Pilih denah.']);
+        $data = $request->validate(['venue_id' => ['required', 'integer', 'exists:venues,id']], ['venue_id.required' => __('Pilih denah.')]);
 
         if ($this->hasActiveOrders($concert)) {
-            return back()->withErrors(['venue_id' => 'Denah tidak bisa diganti karena sudah ada pesanan aktif.']);
+            return back()->withErrors(['venue_id' => __('Denah tidak bisa diganti karena sudah ada pesanan aktif.')]);
         }
 
         $venue = Venue::query()->findOrFail($data['venue_id']);
@@ -94,29 +94,29 @@ class TicketAdminController extends Controller
         $config['layout'] = $venue->grid();
         $concert->forceFill(['tickets' => Ticketing::config($config)])->save();
 
-        return back()->with('status', 'Denah "' . $venue->name . '" dipakai untuk event ini.');
+        return back()->with('status', __('Denah ":name" dipakai untuk event ini.', ['name' => $venue->name]));
     }
 
     public function cancel(Order $order)
     {
         if (!in_array($order->status, ['pending', 'paid', 'confirmed'], true)) {
-            return back()->withErrors(['order' => 'Pesanan ini sudah tidak aktif.']);
+            return back()->withErrors(['order' => __('Pesanan ini sudah tidak aktif.')]);
         }
         $wasPaid = $order->status === 'paid';
         Ticketing::release($order, 'cancelled');
 
-        return back()->with('status', 'Pesanan ' . $order->code . ' dibatalkan, kursi dilepas.' . ($wasPaid ? ' Pengembalian dana dilakukan manual.' : ''));
+        return back()->with('status', __('Pesanan :code dibatalkan, kursi dilepas.', ['code' => $order->code]) . ($wasPaid ? ' ' . __('Pengembalian dana dilakukan manual.') : ''));
     }
 
     public function resend(Order $order)
     {
         if (!$order->isValid()) {
-            return back()->withErrors(['order' => 'E-tiket hanya bisa dikirim untuk pesanan lunas atau terkonfirmasi.']);
+            return back()->withErrors(['order' => __('E-tiket hanya bisa dikirim untuk pesanan lunas atau terkonfirmasi.')]);
         }
 
         return Ticketing::sendTicket($order)
-            ? back()->with('status', 'E-tiket ' . $order->code . ' dikirim ulang ke ' . $order->email . '.')
-            : back()->withErrors(['order' => 'Email gagal dikirim.']);
+            ? back()->with('status', __('E-tiket :code dikirim ulang ke :email.', ['code' => $order->code, 'email' => $order->email]))
+            : back()->withErrors(['order' => __('Email gagal dikirim.')]);
     }
 
     public function export(Concert $concert)
@@ -133,11 +133,11 @@ class TicketAdminController extends Controller
         $layout = $concert->ticketConfig()['layout'];
         $out = fopen('php://temp', 'r+');
         fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, ['Kode pesanan', 'Nama', 'Email', 'HP', 'Status', 'Kursi', 'Kategori', 'Harga', 'Kode tiket', 'Waktu bayar', 'Check-in']);
+        fputcsv($out, array_map(fn ($h) => __($h), ['Kode pesanan', 'Nama', 'Email', 'HP', 'Status', 'Kursi', 'Kategori', 'Harga', 'Kode tiket', 'Waktu bayar', 'Check-in']));
         foreach ($rows as $r) {
             $cat = $layout ? Seating::category($layout, $r->category) : null;
             fputcsv($out, [
-                $r->code, $r->name, $r->email, "'" . $r->phone, Ticketing::STATUS_LABELS[$r->status] ?? $r->status,
+                $r->code, $r->name, $r->email, "'" . $r->phone, __(Ticketing::STATUS_LABELS[$r->status] ?? $r->status),
                 $r->seat, $cat['label'] ?? $r->category, $r->price, $r->ticket_code,
                 $r->paid_at ? \Illuminate\Support\Carbon::parse($r->paid_at)->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
                 $r->checked_in_at ? \Illuminate\Support\Carbon::parse($r->checked_in_at)->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
@@ -174,7 +174,7 @@ class TicketAdminController extends Controller
             ->first();
 
         if (!$ticket || !$ticket->order || !$ticket->order->isValid()) {
-            return response()->json(['ok' => false, 'title' => 'Tiket tidak valid', 'detail' => $code ?: 'Kode kosong']);
+            return response()->json(['ok' => false, 'title' => __('Tiket tidak valid'), 'detail' => $code ?: __('Kode kosong')]);
         }
 
         $layout = $concert->ticketConfig()['layout'];
@@ -189,14 +189,14 @@ class TicketAdminController extends Controller
         if ($ticket->checked_in_at) {
             return response()->json($base + [
                 'ok' => false,
-                'title' => 'Sudah masuk',
-                'detail' => 'Dipakai pukul ' . $ticket->checked_in_at->timezone(config('app.timezone'))->format('H.i'),
+                'title' => __('Sudah masuk'),
+                'detail' => __('Dipakai pukul :time', ['time' => $ticket->checked_in_at->timezone(config('app.timezone'))->format('H.i')]),
             ]);
         }
 
         $ticket->forceFill(['checked_in_at' => now()])->save();
 
-        return response()->json($base + ['ok' => true, 'title' => 'Silakan masuk', 'detail' => '']);
+        return response()->json($base + ['ok' => true, 'title' => __('Silakan masuk'), 'detail' => '']);
     }
 
     private function hasActiveOrders(Concert $concert): bool

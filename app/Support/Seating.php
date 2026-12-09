@@ -24,10 +24,10 @@ class Seating
         return self::normalize([
             'rows' => $rows,
             'cols' => $cols,
-            'stage' => 'Panggung',
+            'stage' => __('Panggung'),
             'categories' => [
                 ['key' => 'vip', 'label' => 'VIP', 'color' => self::PALETTE[0]],
-                ['key' => 'reguler', 'label' => 'Reguler', 'color' => self::PALETTE[1]],
+                ['key' => 'reguler', 'label' => __('Reguler'), 'color' => self::PALETTE[1]],
             ],
             'cells' => $cells,
         ]);
@@ -61,7 +61,7 @@ class Seating
             $categories[] = ['key' => $key, 'label' => $label, 'color' => strtolower($color)];
         }
         if (!$categories) {
-            $categories = [['key' => 'reguler', 'label' => 'Reguler', 'color' => self::PALETTE[1]]];
+            $categories = [['key' => 'reguler', 'label' => __('Reguler'), 'color' => self::PALETTE[1]]];
             $used = ['reguler' => true];
         }
 

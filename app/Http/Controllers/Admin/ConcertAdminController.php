@@ -26,7 +26,7 @@ class ConcertAdminController extends Controller
             'data' => $data,
             'theme' => $data['theme'],
             'favicon' => $data['meta']['favicon'],
-            'presets' => ConcertDefaults::THEME_PRESETS,
+            'presets' => array_map(fn ($p) => ['label' => __($p['label'])] + $p, ConcertDefaults::THEME_PRESETS),
             'customThemes' => ConcertDefaults::normalizeCustomThemes(Setting::get('themes', [])),
             'ornaments' => ConcertDefaults::ORNAMENTS,
             'fonts' => array_keys(ConcertDefaults::FONTS),
@@ -39,7 +39,7 @@ class ConcertAdminController extends Controller
     {
         $payload = $request->json()->all();
         if (!is_array($payload['data'] ?? null)) {
-            return response()->json(['message' => 'Data tidak valid.'], 422);
+            return response()->json(['message' => __('Data tidak valid.')], 422);
         }
 
         $clean = ConcertDefaults::normalize($payload['data']);
@@ -52,7 +52,7 @@ class ConcertAdminController extends Controller
         $concert->refresh();
 
         return response()->json([
-            'message' => 'Tersimpan',
+            'message' => __('Tersimpan'),
             'savedAt' => $concert->updated_at->timezone(config('app.timezone'))->format('H.i'),
             'live' => $concert->is_live,
             'unpublished' => $concert->hasUnpublished(),
@@ -75,12 +75,12 @@ class ConcertAdminController extends Controller
         $label = trim((string) $request->input('label'));
         $theme = $request->input('theme');
         if ($label === '' || !is_array($theme)) {
-            return response()->json(['message' => 'Nama tema wajib diisi.'], 422);
+            return response()->json(['message' => __('Nama tema wajib diisi.')], 422);
         }
 
         $list = ConcertDefaults::normalizeCustomThemes(Setting::get('themes', []));
         if (count($list) >= 40) {
-            return response()->json(['message' => 'Maksimal 40 tema. Hapus yang tidak dipakai dulu.'], 422);
+            return response()->json(['message' => __('Maksimal 40 tema. Hapus yang tidak dipakai dulu.')], 422);
         }
 
         $id = 'my-' . Str::lower(Str::random(8));
@@ -107,7 +107,7 @@ class ConcertAdminController extends Controller
         $kind = $request->input('kind') === 'video' ? 'video' : 'image';
 
         if (!extension_loaded('fileinfo')) {
-            return response()->json(['message' => 'Extension PHP "fileinfo" belum aktif. Aktifkan di php.ini lalu restart server.'], 500);
+            return response()->json(['message' => __('Extension PHP "fileinfo" belum aktif. Aktifkan di php.ini lalu restart server.')], 500);
         }
 
         $request->validate([
@@ -115,11 +115,11 @@ class ConcertAdminController extends Controller
                 ? ['required', 'file', 'mimetypes:video/mp4,application/mp4', 'max:51200']
                 : ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ], [
-            'file.required' => 'Pilih file dulu.',
-            'file.uploaded' => 'Upload gagal. Ukuran file mungkin melebihi batas server (upload_max_filesize di pengaturan PHP).',
-            'file.mimetypes' => 'Video harus berformat MP4.',
-            'file.mimes' => 'Foto harus JPG, PNG, atau WebP.',
-            'file.max' => $kind === 'video' ? 'Video maksimal 50 MB.' : 'Foto maksimal 10 MB.',
+            'file.required' => __('Pilih file dulu.'),
+            'file.uploaded' => __('Upload gagal. Ukuran file mungkin melebihi batas server (upload_max_filesize di pengaturan PHP).'),
+            'file.mimetypes' => __('Video harus berformat MP4.'),
+            'file.mimes' => __('Foto harus JPG, PNG, atau WebP.'),
+            'file.max' => $kind === 'video' ? __('Video maksimal 50 MB.') : __('Foto maksimal 10 MB.'),
         ]);
 
         $file = $request->file('file');
@@ -127,7 +127,7 @@ class ConcertAdminController extends Controller
         $absDir = public_path($dir);
 
         if (!is_dir($absDir) && !@mkdir($absDir, 0755, true) && !is_dir($absDir)) {
-            return response()->json(['message' => 'Folder public/uploads tidak bisa ditulis. Cek izin folder di server.'], 500);
+            return response()->json(['message' => __('Folder public/uploads tidak bisa ditulis. Cek izin folder di server.')], 500);
         }
 
         $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'file';
@@ -146,7 +146,7 @@ class ConcertAdminController extends Controller
             }
         } catch (\Throwable $e) {
             report($e);
-            return response()->json(['message' => 'File gagal disimpan di server. Coba lagi atau cek izin folder public/uploads.'], 500);
+            return response()->json(['message' => __('File gagal disimpan di server. Coba lagi atau cek izin folder public/uploads.')], 500);
         }
 
         $size = filesize($absDir . '/' . $name);
@@ -155,7 +155,7 @@ class ConcertAdminController extends Controller
             'url' => '/' . $dir . '/' . $name,
             'size' => $size,
             'warning' => $kind === 'video' && $size > 8 * 1024 * 1024
-                ? 'Video lebih dari 8 MB, bisa lambat dibuka di HP. Sebaiknya dikompres dulu.'
+                ? __('Video lebih dari 8 MB, bisa lambat dibuka di HP. Sebaiknya dikompres dulu.')
                 : null,
         ]);
     }
@@ -167,7 +167,7 @@ class ConcertAdminController extends Controller
         $this->saveWithRevision($concert, ConcertDefaults::normalize($revision->data ?? []), 'Sebelum memulihkan versi lama');
 
         return redirect()->route('admin.edit', $concert)
-            ->with('status', 'Versi ' . $revision->created_at->timezone(config('app.timezone'))->format('d/m H.i') . ' dipulihkan ke draft.');
+            ->with('status', __('Versi :time dipulihkan ke draft.', ['time' => $revision->created_at->timezone(config('app.timezone'))->format('d/m H.i')]));
     }
 
     private function saveWithRevision(Concert $concert, array $data, string $note): void

@@ -15,6 +15,7 @@ Route::get('/', [ConcertController::class, 'show'])->name('home');
 Route::get('/icon.svg', [ConcertController::class, 'icon'])->name('icon');
 
 Route::get('/favicon.ico', [ConcertController::class, 'favicon']);
+Route::get('/bahasa/{lang}', [ConcertController::class, 'language'])->whereIn('lang', ['id', 'en'])->name('language');
 
 Route::get('/tiket', [TicketController::class, 'show'])->name('tickets.show');
 Route::post('/tiket', [TicketController::class, 'store'])->name('tickets.store')->middleware('throttle:10,1');

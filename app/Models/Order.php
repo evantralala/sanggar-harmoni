@@ -40,7 +40,7 @@ class Order extends Model
 
     public function statusLabel(): string
     {
-        return Ticketing::STATUS_LABELS[$this->status] ?? $this->status;
+        return __(Ticketing::STATUS_LABELS[$this->status] ?? $this->status);
     }
 
     public function seatList(): string

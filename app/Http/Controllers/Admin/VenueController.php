@@ -20,7 +20,7 @@ class VenueController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:120']], ['name.required' => 'Isi nama denah.']);
+        $data = $request->validate(['name' => ['required', 'string', 'max:120']], ['name.required' => __('Isi nama denah.')]);
         $venue = Venue::query()->create(['name' => trim($data['name']), 'layout' => Seating::blank()]);
 
         return redirect()->route('admin.venues.edit', $venue);
@@ -44,13 +44,13 @@ class VenueController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'layout' => ['required', 'array'],
-        ], ['name.required' => 'Isi nama denah.']);
+        ], ['name.required' => __('Isi nama denah.')]);
 
         $layout = Seating::normalize($data['layout']);
         $venue->forceFill(['name' => trim($data['name']), 'layout' => $layout])->save();
 
         return response()->json([
-            'message' => 'Tersimpan',
+            'message' => __('Tersimpan'),
             'layout' => $layout,
             'seats' => count(Seating::seats($layout)),
         ]);
@@ -63,7 +63,7 @@ class VenueController extends Controller
             'layout' => $venue->grid(),
         ]);
 
-        return redirect()->route('admin.venues.edit', $copy)->with('status', 'Denah diduplikat.');
+        return redirect()->route('admin.venues.edit', $copy)->with('status', __('Denah diduplikat.'));
     }
 
     public function destroy(Venue $venue)
@@ -71,6 +71,6 @@ class VenueController extends Controller
         $name = $venue->name;
         $venue->delete();
 
-        return redirect()->route('admin.venues')->with('status', 'Denah "' . $name . '" dihapus.');
+        return redirect()->route('admin.venues')->with('status', __('Denah ":name" dihapus.', ['name' => $name]));
     }
 }

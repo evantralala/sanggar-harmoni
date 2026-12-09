@@ -1,1 +1,1 @@
-@include('errors.layout', ['code' => 500, 'title' => 'Ada gangguan', 'message' => 'Coba muat ulang beberapa saat lagi.'])
+@include('errors.layout', ['code' => 500, 'title' => __('Ada gangguan'), 'message' => __('Coba muat ulang beberapa saat lagi.')])

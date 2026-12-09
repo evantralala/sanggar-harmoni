@@ -1,5 +1,5 @@
 @extends('admin.layout')
-@section('title', 'Check-in ' . $concert->label())
+@section('title', __('Check-in') . ' ' . $concert->label())
 
 @section('body')
 @include('admin.partials.topnav')
@@ -8,9 +8,9 @@
     <div>
       <a class="back" href="{{ route('admin.tickets', $concert) }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Tiket</span>
+        <span>{{ __('Tiket') }}</span>
       </a>
-      <h1 class="page-title"><em>Check-in</em></h1>
+      <h1 class="page-title"><em>{{ __('Check-in') }}</em></h1>
     </div>
   </div>
 
@@ -18,13 +18,13 @@
     <div class="scanner" id="scanner">
       <video id="cam" playsinline muted></video>
       <div class="scan-frame" aria-hidden="true"></div>
-      <button class="btn primary" type="button" id="camBtn">Buka kamera</button>
+      <button class="btn primary" type="button" id="camBtn">{{ __('Buka kamera') }}</button>
     </div>
-    <p class="muted small" id="camNote" hidden>Kamera tidak bisa membaca QR di browser ini. Ketik kode tiket di bawah.</p>
+    <p class="muted small" id="camNote" hidden>{{ __('Kamera tidak bisa membaca QR di browser ini. Ketik kode tiket di bawah.') }}</p>
 
     <form id="manual" class="inline-form">
-      <input id="code" name="code" placeholder="Kode tiket" autocomplete="off" autocapitalize="characters" spellcheck="false">
-      <button class="btn" type="submit">Cek</button>
+      <input id="code" name="code" placeholder="{{ __('Kode tiket') }}" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn" type="submit">{{ __('Cek') }}</button>
     </form>
 
     <div class="result" id="result" hidden>
@@ -68,7 +68,7 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf },
         body: JSON.stringify({ code: code })
       }).then(function (r) { return r.json(); }).then(show)
-        .catch(function () { show({ ok: false, title: 'Gagal terhubung', detail: 'Coba lagi' }); })
+        .catch(function () { show({ ok: false, title: t('Gagal terhubung'), detail: t('Coba lagi') }); })
         .finally(function () { busy = false; });
     }
 
@@ -103,7 +103,7 @@
         loop();
       }).catch(function () {
         document.getElementById('camNote').hidden = false;
-        document.getElementById('camNote').textContent = 'Izin kamera ditolak. Ketik kode tiket di bawah.';
+        document.getElementById('camNote').textContent = t('Izin kamera ditolak. Ketik kode tiket di bawah.');
       });
     });
   })();

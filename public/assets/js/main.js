@@ -1,6 +1,8 @@
 {
   const $ = (id) => document.getElementById(id);
   const data = JSON.parse($("concert-data").textContent || "{}");
+  const T = window.I18N || {};
+  const t = (key, rep = {}) => String(T[key] || key).replace(/:(\w+)/g, (m, k) => (k in rep ? rep[k] : m));
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const esc = (v) => String(v ?? "")
@@ -10,7 +12,7 @@
   const paras = (text) => String(text || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
     .map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
   const link = (url, inner) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : inner;
-  const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")}, dan ${a[a.length - 1]}`;
+  const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")}, ${t("dan")} ${a[a.length - 1]}`;
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; return el; };
 
   const SVG = {
@@ -25,7 +27,7 @@
     link: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`
   };
   const photo = (src, name, kind = "person", extra = "") =>
-    `<div class="photo ${extra}">${src ? `<img src="${esc(src)}" alt="Foto ${esc(name)}" loading="lazy" decoding="async">` : SVG[kind]}</div>`;
+    `<div class="photo ${extra}">${src ? `<img src="${esc(src)}" alt="${esc(t("Foto :name", { name }))}" loading="lazy" decoding="async">` : SVG[kind]}</div>`;
   const count = (arr, fn) => (arr || []).reduce((n, x) => n + fn(x), 0);
 
   const opt = (key, name) => {
@@ -36,10 +38,10 @@
   function autoEyebrows() {
     const people = (groups) => count(groups, (g) => (g.people || []).length);
     const auto = {
-      songs: (data.songs || []).length ? `${count(data.songs, (g) => (g.items || []).length)} lagu dalam ${data.songs.length} sesi` : "",
+      songs: (data.songs || []).length ? t(":n lagu dalam :m sesi", { n: count(data.songs, (g) => (g.items || []).length), m: data.songs.length }) : "",
       soloists: list((data.soloists || []).map((s) => s.role).filter(Boolean)),
-      members: (data.members || []).length && opt("members", "showCount") ? `${people(data.members)} penyanyi dalam ${data.members.length} kelompok suara` : "",
-      accompanists: (data.accompanists || []).length && opt("accompanists", "showCount") ? `${people(data.accompanists)} pemusik` : "",
+      members: (data.members || []).length && opt("members", "showCount") ? t(":n penyanyi dalam :m kelompok suara", { n: people(data.members), m: data.members.length }) : "",
+      accompanists: (data.accompanists || []).length && opt("accompanists", "showCount") ? t(":n pemusik", { n: people(data.accompanists) }) : "",
     };
     document.querySelectorAll(".eyebrow[data-auto]").forEach((el) => {
       const key = el.dataset.auto;
@@ -60,7 +62,7 @@
     if (yt && !reduceMotion && !saveData) {
       const id = encodeURIComponent(yt.dataset.id);
       const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
-      yt.innerHTML = `<iframe src="${src}" title="Video bumper" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe>`;
+      yt.innerHTML = `<iframe src="${src}" title="${esc(t("Video bumper"))}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe>`;
 
       yt.querySelector("iframe").addEventListener("load", () => setTimeout(() => yt.classList.add("ready"), 2200));
     }
@@ -85,8 +87,8 @@
       const now = new Date();
       const days = Math.round((new Date(start.toDateString()) - new Date(now.toDateString())) / 86400000);
       const mins = Math.floor((start - now) / 60000);
-      if (now < start) el.textContent = days > 1 ? `${days} hari lagi` : days === 1 ? "Besok" : mins >= 60 ? `Hari ini, ${Math.floor(mins / 60)} jam lagi` : `${mins} menit lagi`;
-      else if (now < end) el.textContent = "Konser sedang berlangsung";
+      if (now < start) el.textContent = days > 1 ? t(":n hari lagi", { n: days }) : days === 1 ? t("Besok") : mins >= 60 ? t("Hari ini, :n jam lagi", { n: Math.floor(mins / 60) }) : t(":n menit lagi", { n: mins });
+      else if (now < end) el.textContent = t("Konser sedang berlangsung");
       else el.textContent = "";
       el.hidden = !el.textContent;
     };
@@ -104,7 +106,7 @@
     const showComposer = opt("program", "showComposer"), showPerformer = opt("program", "showPerformer");
     set("programList", (data.program || []).map((b) => {
       if (b.type === "intermission") {
-        return `<div class="prog-break">${esc(b.title || "Istirahat")}${b.time && b.showTime !== false ? ` <small>${esc(b.time)}</small>` : ""}</div>`;
+        return `<div class="prog-break">${esc(b.title || t("Istirahat"))}${b.time && b.showTime !== false ? ` <small>${esc(b.time)}</small>` : ""}</div>`;
       }
       n += 1;
       return `
@@ -112,7 +114,7 @@
           <div class="prog-head">
             <span class="prog-num" aria-hidden="true">${roman(n)}</span>
             <h3 class="prog-title">${esc(b.title)}</h3>
-            ${b.time && b.showTime !== false ? `<p class="prog-time">mulai ${esc(b.time)}</p>` : ""}
+            ${b.time && b.showTime !== false ? `<p class="prog-time">${esc(t("mulai :time", { time: b.time }))}</p>` : ""}
           </div>
           <ol class="prog-items">
             ${(b.items || []).map((it) => `
@@ -146,8 +148,8 @@
             </summary>
             <div class="song-body">
               <div class="song-cols">
-                ${s.lyrics ? `<div><h4>Lirik</h4><p class="lyric">${esc(s.lyrics)}</p></div>` : ""}
-                ${s.translation && o.tr ? `<div><h4>Terjemahan</h4><p class="lyric tr">${esc(s.translation)}</p></div>` : ""}
+                ${s.lyrics ? `<div><h4>${esc(t("Lirik"))}</h4><p class="lyric">${esc(s.lyrics)}</p></div>` : ""}
+                ${s.translation && o.tr ? `<div><h4>${esc(t("Terjemahan"))}</h4><p class="lyric tr">${esc(s.translation)}</p></div>` : ""}
               </div>
               ${s.scripture && o.ref ? `<p class="song-ref">${esc(s.scripture)}</p>` : ""}
               ${s.notes && o.note ? `<p class="song-note">${esc(s.notes)}</p>` : ""}
@@ -160,7 +162,7 @@
       const all = [...el.querySelectorAll("details")];
       const openAll = all.some((d) => !d.open);
       all.forEach((d) => (d.open = openAll));
-      btn.textContent = openAll ? "Tutup semua" : "Buka semua";
+      btn.textContent = openAll ? t("Tutup semua") : t("Buka semua");
     });
   }
 
@@ -221,7 +223,7 @@
           ${p.bio && bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
         </div>
       </article>`).join(""));
-    if (el && (data.soloists || []).length > 1) el.insertAdjacentHTML("afterend", `<p class="swipe-hint">Geser untuk melihat solois lainnya</p>`);
+    if (el && (data.soloists || []).length > 1) el.insertAdjacentHTML("afterend", `<p class="swipe-hint">${esc(t("Geser untuk melihat solois lainnya"))}</p>`);
   }
 
   const initials = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
@@ -230,20 +232,20 @@
     if (!showPhotos) {
       return `
         <div class="m-group plain-names">
-          <h3>${esc(g.group)} <small>${people.length} orang</small></h3>
-          <ul class="plain">${people.map((p) => `<li>${esc(p.name)}${p.leader ? ' <span class="star" aria-label="pemimpin">*</span>' : ""}</li>`).join("")}</ul>
+          <h3>${esc(g.group)} <small>${esc(t(":n orang", { n: people.length }))}</small></h3>
+          <ul class="plain">${people.map((p) => `<li>${esc(p.name)}${p.leader ? ` <span class="star" aria-label="${esc(t("pemimpin"))}">*</span>` : ""}</li>`).join("")}</ul>
         </div>`;
     }
     return `
       <div class="m-group">
-        <h3>${esc(g.group)} <small>${people.length} orang</small></h3>
+        <h3>${esc(g.group)} <small>${esc(t(":n orang", { n: people.length }))}</small></h3>
         <ul class="m-grid">
           ${people.map((p) => `
             <li class="m-card${p.leader ? " is-lead" : ""}">
               <div class="m-photo">${p.photo
-                ? `<img src="${esc(p.photo)}" alt="Foto ${esc(p.name)}" loading="lazy" decoding="async">`
+                ? `<img src="${esc(p.photo)}" alt="${esc(t("Foto :name", { name: p.name }))}" loading="lazy" decoding="async">`
                 : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
-              <p class="m-name">${esc(p.name)}${p.leader ? ' <span class="star" aria-label="pemimpin suara">*</span>' : ""}</p>
+              <p class="m-name">${esc(p.name)}${p.leader ? ` <span class="star" aria-label="${esc(t("pemimpin suara"))}">*</span>` : ""}</p>
             </li>`).join("")}
         </ul>
       </div>`;

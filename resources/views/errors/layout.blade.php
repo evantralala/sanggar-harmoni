@@ -3,7 +3,7 @@
   $light = \App\Support\ConcertDefaults::isLight($t['bg']);
 @endphp
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +37,7 @@
     <p class="code">{{ $code }}</p>
     <h1>{{ $title }}</h1>
     <p>{{ $message }}</p>
-    <a href="{{ $href ?? url('/') }}">{{ $button ?? 'Ke beranda' }}</a>
+    <a href="{{ $href ?? url('/') }}">{{ $button ?? __('Ke beranda') }}</a>
   </main>
 </body>
 </html>

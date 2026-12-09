@@ -24,8 +24,8 @@ class AuthController extends Controller
             'username' => ['required', 'string', 'max:50'],
             'password' => ['required', 'string'],
         ], [
-            'username.required' => 'Username wajib diisi.',
-            'password.required' => 'Password wajib diisi.',
+            'username.required' => __('Username wajib diisi.'),
+            'password.required' => __('Password wajib diisi.'),
         ]);
 
         $ok = Auth::attempt([
@@ -34,7 +34,7 @@ class AuthController extends Controller
         ], $request->boolean('remember'));
 
         if (!$ok) {
-            throw ValidationException::withMessages(['username' => 'Username atau password salah.']);
+            throw ValidationException::withMessages(['username' => __('Username atau password salah.')]);
         }
 
         $request->session()->regenerate();

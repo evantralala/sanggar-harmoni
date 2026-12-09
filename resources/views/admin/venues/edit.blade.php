@@ -98,14 +98,14 @@
           const color = palette.find((p) => !used.includes(p)) || palette[0];
           let i = this.layout.categories.length + 1, key;
           do { key = 'kategori-' + i++; } while (this.catOf(key));
-          this.layout.categories.push({ key, label: 'Kategori ' + (this.layout.categories.length + 1), color });
+          this.layout.categories.push({ key, label: t('Kategori :n', { n: this.layout.categories.length + 1 }), color });
           this.brush = key;
           this.touch();
         },
         removeCategory(key) {
           if (this.layout.categories.length <= 1) return;
           const n = this.counts()[key] || 0;
-          if (n && !confirm(n + ' kursi kategori ini akan dihapus dari denah. Lanjut?')) return;
+          if (n && !confirm(t(':n kursi kategori ini akan dihapus dari denah. Lanjut?', { n: n }))) return;
           this.layout.categories = this.layout.categories.filter((c) => c.key !== key);
           this.layout.cells = this.layout.cells.map((row) => row.map((v) => (v === key ? '' : v)));
           if (this.brush === key) this.brush = this.layout.categories[0].key;
@@ -114,7 +114,7 @@
         async save() {
           if (this.saving) return;
           this.saving = true;
-          this.status = 'Menyimpan';
+          this.status = t('Menyimpan');
           this.statusType = '';
           try {
             const res = await fetch(@json(route('admin.venues.update', $venue)), {
@@ -123,13 +123,13 @@
               body: JSON.stringify({ name: this.name, layout: this.layout }),
             });
             const body = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(body.message || 'Gagal menyimpan');
+            if (!res.ok) throw new Error(body.message || t('Gagal menyimpan'));
             this.layout = body.layout;
             this.rowsInput = body.layout.rows;
             this.colsInput = body.layout.cols;
             if (!this.catOf(this.brush)) this.brush = body.layout.categories[0].key;
             this.dirty = false;
-            this.status = 'Tersimpan';
+            this.status = t('Tersimpan');
             this.statusType = 'ok';
           } catch (err) {
             this.status = err.message;
@@ -148,14 +148,15 @@
 <div x-data="venueEditor(@js(['name' => $venue->name, 'layout' => $layout]))" x-cloak>
   <header class="top">
     <div class="top-left">
-      <a class="back" href="{{ route('admin.venues') }}" title="Semua denah">
+      <a class="back" href="{{ route('admin.venues') }}" title="{{ __('Semua denah') }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Denah</span>
+        <span>{{ __('Denah') }}</span>
       </a>
       <strong class="ev-name" x-text="name"></strong>
     </div>
     <div class="top-actions">
-      <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn small ghost" type="submit">Keluar</button></form>
+      @include('partials.lang-switch')
+      <form class="hide-sm" method="POST" action="{{ route('logout') }}">@csrf<button class="btn small ghost" type="submit">{{ __('Keluar') }}</button></form>
     </div>
   </header>
 
@@ -164,28 +165,28 @@
 
     <section class="card venue-settings">
       <div class="venue-fields">
-        <label class="field wide"><span>Nama denah</span><input x-model="name" @input="touch()" maxlength="120"></label>
-        <label class="field"><span>Baris</span><input type="number" min="1" max="{{ $maxRows }}" x-model="rowsInput" @change="resize()"></label>
-        <label class="field"><span>Kursi per baris</span><input type="number" min="1" max="{{ $maxCols }}" x-model="colsInput" @change="resize()"></label>
-        <label class="field wide"><span>Tulisan panggung</span><input x-model="layout.stage" @input="touch()" maxlength="40"></label>
+        <label class="field wide"><span>{{ __('Nama denah') }}</span><input x-model="name" @input="touch()" maxlength="120"></label>
+        <label class="field"><span>{{ __('Baris') }}</span><input type="number" min="1" max="{{ $maxRows }}" x-model="rowsInput" @change="resize()"></label>
+        <label class="field"><span>{{ __('Kursi per baris') }}</span><input type="number" min="1" max="{{ $maxCols }}" x-model="colsInput" @change="resize()"></label>
+        <label class="field wide"><span>{{ __('Tulisan panggung') }}</span><input x-model="layout.stage" @input="touch()" maxlength="40"></label>
       </div>
     </section>
 
     <section class="card">
-      <h3 class="tight">Kategori</h3>
+      <h3 class="tight">{{ __('Kategori') }}</h3>
       <div class="cat-list">
         <template x-for="cat in layout.categories" :key="cat.key">
           <div class="cat-row">
-            <input type="color" x-model="cat.color" @input="touch()" aria-label="Warna">
-            <input x-model="cat.label" @input="touch()" maxlength="40" aria-label="Nama kategori">
-            <span class="cat-count" x-text="(counts()[cat.key] || 0) + ' kursi'"></span>
-            <button type="button" class="icon danger" @click="removeCategory(cat.key)" :disabled="layout.categories.length <= 1" aria-label="Hapus kategori">
+            <input type="color" x-model="cat.color" @input="touch()" aria-label="{{ __('Warna') }}">
+            <input x-model="cat.label" @input="touch()" maxlength="40" aria-label="{{ __('Nama kategori') }}">
+            <span class="cat-count" x-text="t(':n kursi', { n: counts()[cat.key] || 0 })"></span>
+            <button type="button" class="icon danger" @click="removeCategory(cat.key)" :disabled="layout.categories.length <= 1" aria-label="{{ __('Hapus kategori') }}">
               <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
           </div>
         </template>
       </div>
-      <button type="button" class="btn small add" @click="addCategory()" x-show="layout.categories.length < {{ $maxCats }}">+ Tambah kategori</button>
+      <button type="button" class="btn small add" @click="addCategory()" x-show="layout.categories.length < {{ $maxCats }}">{{ __('+ Tambah kategori') }}</button>
     </section>
 
     <section class="card">
@@ -195,15 +196,15 @@
             <i :style="'background:' + cat.color"></i><span x-text="cat.label"></span>
           </button>
         </template>
-        <button type="button" class="brush" :class="brush === '' && 'on'" @click="brush = ''"><i class="erase"></i><span>Lorong</span></button>
+        <button type="button" class="brush" :class="brush === '' && 'on'" @click="brush = ''"><i class="erase"></i><span>{{ __('Lorong') }}</span></button>
         <span class="brush-tools">
-          <button type="button" class="btn small ghost" @click="fillAll()">Isi semua</button>
+          <button type="button" class="btn small ghost" @click="fillAll()">{{ __('Isi semua') }}</button>
         </span>
       </div>
-      <p class="muted small venue-tip">Klik atau seret di kursi. Klik huruf baris atau nomor kolom untuk mengisi satu baris atau kolom.</p>
+      <p class="muted small venue-tip">{{ __('Klik atau seret di kursi. Klik huruf baris atau nomor kolom untuk mengisi satu baris atau kolom.') }}</p>
 
       <div class="venue-map">
-        <div class="venue-stage" x-text="layout.stage || 'Panggung'"></div>
+        <div class="venue-stage" x-text="layout.stage || t('Panggung')"></div>
         <div class="venue-scroll">
           <div class="venue-grid" :style="'--cols:' + layout.cols" @pointermove="move($event)">
             <div class="vrow head">
@@ -218,7 +219,7 @@
                 <template x-for="(v, c) in row" :key="r + '-' + c">
                   <span class="vcell" :class="!v && 'void'" :data-r="r" :data-c="c"
                         :style="v ? 'background:' + color(v) : ''"
-                        :title="v ? rowLabel(r) + seatNo(r, c) + ' ' + (catOf(v) ? catOf(v).label : '') : 'Lorong'"
+                        :title="v ? rowLabel(r) + seatNo(r, c) + ' ' + (catOf(v) ? catOf(v).label : '') : t('Lorong')"
                         @pointerdown="down($event, r, c)" x-text="v ? seatNo(r, c) : ''"></span>
                 </template>
               </div>
@@ -230,9 +231,9 @@
   </main>
 
   <footer class="savebar">
-    <span class="save-status" :class="dirty ? 'dirty' : statusType" x-text="dirty ? 'Belum disimpan' : (status || 'Tersimpan')"></span>
-    <span class="muted small" x-text="total() + ' kursi'"></span>
-    <button type="button" class="btn primary" @click="save()" :disabled="saving">Simpan</button>
+    <span class="save-status" :class="dirty ? 'dirty' : statusType" x-text="dirty ? t('Belum disimpan') : (status || t('Tersimpan'))"></span>
+    <span class="muted small" x-text="t(':n kursi', { n: total() })"></span>
+    <button type="button" class="btn primary" @click="save()" :disabled="saving">{{ __('Simpan') }}</button>
   </footer>
 </div>
 @endsection

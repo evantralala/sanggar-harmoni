@@ -62,21 +62,21 @@ class TicketController extends Controller
             'email' => ['required', 'email', 'max:190'],
             'phone' => ['required', 'regex:/^\+?\d{8,15}$/'],
         ], [
-            'seats.required' => 'Pilih kursi dulu.',
-            'seats.min' => 'Pilih kursi dulu.',
-            'seats.max' => 'Maksimal ' . $config['maxPerOrder'] . ' kursi per pesanan.',
-            'seats.*.in' => 'Ada kursi yang tidak tersedia.',
-            'name.required' => 'Isi nama.',
-            'email.required' => 'Isi email.',
-            'email.email' => 'Format email tidak valid.',
-            'phone.required' => 'Isi nomor HP.',
-            'phone.regex' => 'Nomor HP tidak valid.',
+            'seats.required' => __('Pilih kursi dulu.'),
+            'seats.min' => __('Pilih kursi dulu.'),
+            'seats.max' => __('Maksimal :n kursi per pesanan.', ['n' => $config['maxPerOrder']]),
+            'seats.*.in' => __('Ada kursi yang tidak tersedia.'),
+            'name.required' => __('Isi nama.'),
+            'email.required' => __('Isi email.'),
+            'email.email' => __('Format email tidak valid.'),
+            'phone.required' => __('Isi nomor HP.'),
+            'phone.regex' => __('Nomor HP tidak valid.'),
         ]);
 
         try {
             $order = Ticketing::createOrder($concert, $data['seats'], $data);
         } catch (QueryException $e) {
-            throw ValidationException::withMessages(['seats' => 'Ada kursi yang baru saja dipesan orang lain. Pilih kursi lain.']);
+            throw ValidationException::withMessages(['seats' => __('Ada kursi yang baru saja dipesan orang lain. Pilih kursi lain.')]);
         }
 
         if ($order->status === 'confirmed') {
@@ -91,7 +91,7 @@ class TicketController extends Controller
         } catch (\Throwable $e) {
             report($e);
             Ticketing::release($order, 'cancelled');
-            throw ValidationException::withMessages(['seats' => 'Pembayaran sedang bermasalah. Coba lagi beberapa saat lagi.']);
+            throw ValidationException::withMessages(['seats' => __('Pembayaran sedang bermasalah. Coba lagi beberapa saat lagi.')]);
         }
 
         return redirect($order->url());

@@ -1,1 +1,1 @@
-@include('errors.layout', ['code' => 419, 'title' => 'Sesi sudah habis', 'message' => 'Halaman terlalu lama dibiarkan. Muat ulang, lalu coba lagi.', 'href' => url()->previous(), 'button' => 'Muat ulang'])
+@include('errors.layout', ['code' => 419, 'title' => __('Sesi sudah habis'), 'message' => __('Halaman terlalu lama dibiarkan. Muat ulang, lalu coba lagi.'), 'href' => url()->previous(), 'button' => __('Muat ulang')])

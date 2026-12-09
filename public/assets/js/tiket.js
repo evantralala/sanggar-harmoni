@@ -3,6 +3,10 @@
   var map = document.getElementById('seatMap');
   var form = document.getElementById('orderForm');
   if (!cfg || !map || !form) return;
+  var T = window.I18N || {};
+  var t = function (key, rep) {
+    return String(T[key] || key).replace(/:(\w+)/g, function (m, k) { return rep && k in rep ? rep[k] : m; });
+  };
 
   var inputs = document.getElementById('seatInputs');
   var barSeats = document.getElementById('barSeats');
@@ -37,11 +41,11 @@
       el.setAttribute('aria-pressed', 'true');
     });
     if (selected.length) {
-      barSeats.textContent = selected.length + ' kursi: ' + selected.join(', ');
-      barTotal.textContent = cfg.paid ? rupiah(total) : 'Gratis';
+      barSeats.textContent = t(':n kursi: :seats', { n: selected.length, seats: selected.join(', ') });
+      barTotal.textContent = cfg.paid ? rupiah(total) : t('Gratis');
     } else {
-      barSeats.textContent = 'Belum ada kursi';
-      barTotal.textContent = 'Maksimal ' + cfg.max + ' kursi';
+      barSeats.textContent = t('Belum ada kursi');
+      barTotal.textContent = t('Maksimal :n kursi', { n: cfg.max });
     }
     submit.disabled = selected.length === 0;
     bar.classList.toggle('has', selected.length > 0);
@@ -62,7 +66,7 @@
     if (at >= 0) {
       selected.splice(at, 1);
     } else {
-      if (selected.length >= cfg.max) { flash('Maksimal ' + cfg.max + ' kursi'); return; }
+      if (selected.length >= cfg.max) { flash(t('Maksimal :n kursi', { n: cfg.max })); return; }
       selected.push(id);
     }
     render();
@@ -78,7 +82,7 @@
       return;
     }
     submit.disabled = true;
-    submit.textContent = 'Memproses';
+    submit.textContent = t('Memproses');
   });
 
   (cfg.selected || []).forEach(function (id) {

@@ -1,5 +1,5 @@
 <div class="seatmap" @isset($mapId) id="{{ $mapId }}" @endisset>
-  <div class="stage">{{ $layout['stage'] ?: 'Panggung' }}</div>
+  <div class="stage">{{ $layout['stage'] ?: __('Panggung') }}</div>
   <div class="seat-scroll">
     <div class="seat-grid" style="--cols: {{ $layout['cols'] }}">
       @foreach ($grid as $row)
@@ -16,7 +16,7 @@
               <button type="button" class="seat {{ $isTaken ? 'taken' : '' }}" style="--c: {{ $cat['color'] }}"
                       data-seat="{{ $seat['id'] }}" data-cat="{{ $seat['category'] }}"
                       @if ($isTaken || !empty($readonly)) disabled @endif
-                      aria-label="Kursi {{ $seat['id'] }}, {{ $cat['label'] }}{{ $isTaken ? ', sudah dipesan' : '' }}">
+                      aria-label="{{ __('Kursi :seat', ['seat' => $seat['id']]) }}, {{ $cat['label'] }}{{ $isTaken ? ', ' . __('sudah dipesan') : '' }}">
                 <span>{{ preg_replace('/^[A-Z]+/', '', $seat['id']) }}</span>
               </button>
             @endif

@@ -28,16 +28,16 @@ class PasswordResetController extends Controller
 
     public function sendCode(Request $request)
     {
-        $request->validate(['login' => ['required', 'string', 'max:190']], ['login.required' => 'Isi username atau email.']);
+        $request->validate(['login' => ['required', 'string', 'max:190']], ['login.required' => __('Isi username atau email.')]);
 
         $login = strtolower(trim($request->input('login')));
         $user = User::query()->where('username', $login)->orWhere('email', $login)->first();
 
         if (!$user) {
-            throw ValidationException::withMessages(['login' => 'Username atau email tidak ditemukan.']);
+            throw ValidationException::withMessages(['login' => __('Username atau email tidak ditemukan.')]);
         }
         if (!self::hasRealEmail($user)) {
-            throw ValidationException::withMessages(['login' => 'Akun ini belum punya email. Hubungi pengelola website.']);
+            throw ValidationException::withMessages(['login' => __('Akun ini belum punya email. Hubungi pengelola website.')]);
         }
 
         $request->session()->put('reset_user_id', $user->id);
@@ -46,7 +46,7 @@ class PasswordResetController extends Controller
         }
         $this->deliver($user);
 
-        return redirect()->route('forgot.code')->with('status', 'Kode sudah dikirim ke ' . self::mask($user->email) . '.');
+        return redirect()->route('forgot.code')->with('status', __('Kode sudah dikirim ke :email.', ['email' => self::mask($user->email)]));
     }
 
     public function showCode(Request $request)
@@ -76,7 +76,7 @@ class PasswordResetController extends Controller
         }
 
         $this->deliver($user);
-        return back()->with('status', 'Kode baru sudah dikirim.');
+        return back()->with('status', __('Kode baru sudah dikirim.'));
     }
 
     public function reset(Request $request)
@@ -91,11 +91,11 @@ class PasswordResetController extends Controller
             'code' => ['required', 'digits:6'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ], [
-            'code.required' => 'Isi kode dari email.',
-            'code.digits' => 'Kode terdiri dari 6 angka.',
-            'password.required' => 'Isi password baru.',
-            'password.confirmed' => 'Ulangi password tidak sama.',
-            'password.min' => 'Password minimal 8 karakter.',
+            'code.required' => __('Isi kode dari email.'),
+            'code.digits' => __('Kode terdiri dari 6 angka.'),
+            'password.required' => __('Isi password baru.'),
+            'password.confirmed' => __('Ulangi password tidak sama.'),
+            'password.min' => __('Password minimal 8 karakter.'),
         ]);
 
         $row = DB::table('password_reset_tokens')->where('email', $user->email)->first();
@@ -104,7 +104,7 @@ class PasswordResetController extends Controller
             && Hash::check($request->input('code'), $row->token);
 
         if (!$valid) {
-            throw ValidationException::withMessages(['code' => 'Kode salah atau sudah kedaluwarsa.']);
+            throw ValidationException::withMessages(['code' => __('Kode salah atau sudah kedaluwarsa.')]);
         }
 
         $user->forceFill(['password' => Hash::make($request->input('password'))])->save();
@@ -114,7 +114,7 @@ class PasswordResetController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('admin.events')->with('status', 'Password sudah diganti.');
+        return redirect()->route('admin.events')->with('status', __('Password sudah diganti.'));
     }
 
     private function deliver(User $user): void
@@ -131,7 +131,7 @@ class PasswordResetController extends Controller
         } catch (\Throwable $e) {
             report($e);
             DB::table('password_reset_tokens')->where('email', $user->email)->delete();
-            throw ValidationException::withMessages(['login' => 'Email gagal dikirim. Hubungi pengelola website.']);
+            throw ValidationException::withMessages(['login' => __('Email gagal dikirim. Hubungi pengelola website.')]);
         }
     }
 

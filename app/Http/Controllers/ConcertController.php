@@ -43,4 +43,14 @@ class ConcertController extends Controller
     {
         return redirect()->route('icon', ConcertDefaults::iconParams(Concert::adminTheme()));
     }
+
+    public function language(Request $request, string $lang)
+    {
+        $back = url()->previous();
+        if (!$back || !str_starts_with($back, url('/')) || str_contains($back, '/bahasa/')) {
+            $back = url('/');
+        }
+
+        return redirect($back)->withCookie(cookie('lang', $lang, 60 * 24 * 365, null, null, null, false));
+    }
 }

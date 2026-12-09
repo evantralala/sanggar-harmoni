@@ -15,7 +15,7 @@ class ResetCodeMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Kode reset password ' . config('app.name') . ': ' . $this->code);
+        return new Envelope(subject: __('Kode reset password :app: :code', ['app' => config('app.name'), 'code' => $this->code]));
     }
 
     public function content(): Content

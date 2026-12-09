@@ -8,6 +8,7 @@
     'komposer' => 'Komposer', 'choir' => 'Profil choir', 'konduktor' => 'Konduktor', 'solois' => 'Solois',
     'anggota' => 'Anggota choir', 'pengiring' => 'Pengiring', 'footer' => 'Footer & sponsor', 'riwayat' => 'Riwayat',
   ];
+  $tabs = array_map(fn ($l) => __($l), $tabs);
   $glyphs = [];
   foreach (array_keys($ornaments) as $k) {
     $glyphs[$k] = view('partials.ornament', ['key' => $k, 'place' => 'glyph'])->render();
@@ -47,21 +48,22 @@
 
   <header class="top">
     <div class="top-left">
-      <a class="back" href="{{ route('admin.events') }}" title="Semua event">
+      <a class="back" href="{{ route('admin.events') }}" title="{{ __('Semua event') }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Event</span>
+        <span>{{ __('Event') }}</span>
       </a>
       <strong class="ev-name" x-text="name"></strong>
-      <span class="badge" :class="live && 'live'" x-text="live ? 'Tayang' : 'Draft'"></span>
+      <span class="badge" :class="live && 'live'" x-text="live ? t('Tayang') : t('Draft')"></span>
     </div>
     <div class="top-actions">
-      <a class="btn small ghost" href="{{ route('admin.tickets', $concert) }}">Tiket</a>
-      <a class="btn small ghost hide-sm" href="{{ route('home') }}" target="_blank" rel="noopener">Lihat website</a>
-      <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn small ghost" type="submit">Keluar</button></form>
+      <a class="btn small ghost" href="{{ route('admin.tickets', $concert) }}">{{ __('Tiket') }}</a>
+      <a class="btn small ghost hide-sm" href="{{ route('home') }}" target="_blank" rel="noopener">{{ __('Lihat website') }}</a>
+      @include('partials.lang-switch')
+      <form class="hide-sm" method="POST" action="{{ route('logout') }}">@csrf<button class="btn small ghost" type="submit">{{ __('Keluar') }}</button></form>
     </div>
   </header>
 
-  <nav class="tabs" aria-label="Bagian yang diedit">
+  <nav class="tabs" aria-label="{{ __('Bagian yang diedit') }}">
     @foreach ($tabs as $id => $label)
       <button type="button" :class="tab === '{{ $id }}' && 'on'" @click="tab = '{{ $id }}'">{{ $label }}</button>
     @endforeach
@@ -76,32 +78,32 @@
     @endif
 
     <section x-show="tab === 'acara'">
-      <h2>Info <em>acara</em></h2>
-      <label class="field"><span>Nama event <i class="opt">(hanya di admin)</i></span><input x-model="name" maxlength="120"></label>
+      <h2>{!! __('Info <em>acara</em>') !!}</h2>
+      <label class="field"><span>{{ __('Nama event') }} <i class="opt">{{ __('(hanya di admin)') }}</i></span><input x-model="name" maxlength="120"></label>
       <div class="grid">
-        <label class="field"><span>Nama di header</span><input x-model="data.meta.brandName"></label>
-        <label class="field"><span>Teks di atas judul <i class="opt">(opsional)</i></span><input x-model="data.meta.presenter" placeholder="mis. Sanggar Harmoni mempersembahkan"></label>
-        <label class="field"><span>Judul</span><input x-model="data.meta.title" placeholder="mis. Malam Kudus,"></label>
-        <label class="field"><span>Kata penekanan <i class="opt">(miring berwarna)</i></span><input x-model="data.meta.titleAccent" placeholder="mis. Gloria"></label>
-        <label class="field full"><span>Subjudul <i class="opt">(opsional)</i></span><input x-model="data.meta.subtitle"></label>
-        <label class="field"><span>Tanggal</span><input x-model="data.meta.date" placeholder="mis. Sabtu, 19 Desember 2026"></label>
-        <label class="field"><span>Jam</span><input x-model="data.meta.time" placeholder="mis. 19.00 WIB"></label>
-        <label class="field"><span>Open gate <i class="opt">(opsional)</i></span><input x-model="data.meta.doorsOpen"></label>
-        <label class="field"><span>Waktu mulai <i class="opt">(untuk hitung mundur)</i></span><input type="datetime-local" x-model="data.meta.startAt"></label>
-        <label class="field"><span>Durasi (menit)</span><input type="number" min="10" max="600" x-model.number="data.meta.durationMinutes"></label>
-        <label class="field"><span>Venue</span><input x-model="data.meta.venue"></label>
-        <label class="field"><span>Alamat <i class="opt">(opsional)</i></span><input x-model="data.meta.venueAddress"></label>
-        <label class="field"><span>Link Google Maps <i class="opt">(opsional)</i></span><input type="url" x-model="data.meta.mapsUrl" placeholder="https://maps.app.goo.gl/..."></label>
+        <label class="field"><span>{{ __('Nama di header') }}</span><input x-model="data.meta.brandName"></label>
+        <label class="field"><span>{{ __('Teks di atas judul') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="data.meta.presenter" placeholder="{{ __('mis. Sanggar Harmoni mempersembahkan') }}"></label>
+        <label class="field"><span>{{ __('Judul') }}</span><input x-model="data.meta.title" placeholder="{{ __('mis. Malam Kudus,') }}"></label>
+        <label class="field"><span>{{ __('Kata penekanan') }} <i class="opt">{{ __('(miring berwarna)') }}</i></span><input x-model="data.meta.titleAccent" placeholder="{{ __('mis. Gloria') }}"></label>
+        <label class="field full"><span>{{ __('Subjudul') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="data.meta.subtitle"></label>
+        <label class="field"><span>{{ __('Tanggal') }}</span><input x-model="data.meta.date" placeholder="{{ __('mis. Sabtu, 19 Desember 2026') }}"></label>
+        <label class="field"><span>{{ __('Jam') }}</span><input x-model="data.meta.time" placeholder="{{ __('mis. 19.00 WIB') }}"></label>
+        <label class="field"><span>{{ __('Open gate') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="data.meta.doorsOpen"></label>
+        <label class="field"><span>{{ __('Waktu mulai') }} <i class="opt">{{ __('(untuk hitung mundur)') }}</i></span><input type="datetime-local" x-model="data.meta.startAt"></label>
+        <label class="field"><span>{{ __('Durasi (menit)') }}</span><input type="number" min="10" max="600" x-model.number="data.meta.durationMinutes"></label>
+        <label class="field"><span>{{ __('Venue') }}</span><input x-model="data.meta.venue"></label>
+        <label class="field"><span>{{ __('Alamat') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="data.meta.venueAddress"></label>
+        <label class="field"><span>{{ __('Link Google Maps') }} <i class="opt">{{ __('(opsional)') }}</i></span><input type="url" x-model="data.meta.mapsUrl" placeholder="https://maps.app.goo.gl/..."></label>
       </div>
 
-      <h3>Logo <i class="opt">(menggantikan nama di header)</i></h3>
+      <h3>{{ __('Logo') }} <i class="opt">{{ __('(menggantikan nama di header)') }}</i></h3>
       @include('admin.partials.image', ['obj' => 'data.meta', 'field' => 'logo', 'label' => 'logo', 'shape' => 'logo', 'max' => 600])
     </section>
 
     <section x-show="tab === 'tampilan'">
-      <h2>Tema &amp; <em>warna</em></h2>
+      <h2>{!! __('Tema & <em>warna</em>') !!}</h2>
 
-      <h3>Tema bawaan</h3>
+      <h3>{{ __('Tema bawaan') }}</h3>
       <div class="presets">
         <template x-for="(p, id) in presets" :key="id">
           <button type="button" class="preset" :class="data.theme.preset === id && 'on'" @click="applyPreset(p, id)">
@@ -111,46 +113,46 @@
         </template>
       </div>
 
-      <h3>Tema saya</h3>
+      <h3>{{ __('Tema saya') }}</h3>
       <div class="presets">
         <template x-for="p in customThemes" :key="p.id">
           <div class="preset" :class="data.theme.preset === p.id && 'on'" role="button" tabindex="0" @click="applyPreset(p, p.id)" @keydown.enter="applyPreset(p, p.id)">
             <span class="swatch" :style="`background:${p.bg};color:${p.accent}`"><b :style="`color:${p.ink};font-family:'${p.headingFont}'`">Aa</b><span class="sw-glyph" x-html="p.ornament === 'custom' ? '' : (glyphs[p.ornament] || '')"></span></span>
-            <span class="preset-foot"><span x-text="p.label"></span><button type="button" class="icon danger" title="Hapus tema" @click.stop="deleteTheme(p)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></span>
+            <span class="preset-foot"><span x-text="p.label"></span><button type="button" class="icon danger" title="{{ __('Hapus tema') }}" @click.stop="deleteTheme(p)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></span>
           </div>
         </template>
-        <button type="button" class="preset add-theme" @click="saveTheme()">+ Simpan tampilan ini</button>
+        <button type="button" class="preset add-theme" @click="saveTheme()">{{ __('+ Simpan tampilan ini') }}</button>
       </div>
 
       <div class="theme-preview" :style="`background:${data.theme.bg};color:${data.theme.ink}`">
         <span class="tp-glyph" :style="`color:${data.theme.accent}`" x-html="data.theme.ornament === 'custom' ? (data.theme.ornamentImage ? `<img src='${data.theme.ornamentImage}' alt=''>` : '') : (glyphs[data.theme.ornament] || '')"></span>
-        <p :style="`font-family:'${data.theme.bodyFont}';color:${data.theme.accent};font-style:italic`">Label kecil</p>
-        <p class="tp-title" :style="`font-family:'${data.theme.headingFont}'`">Judul <span :style="`font-family:'${data.theme.accentFont}';color:${data.theme.accent};font-style:italic`">Penekanan</span></p>
-        <p :style="`font-family:'${data.theme.bodyFont}';font-size:18px`">Contoh teks isi.</p>
-        <span class="tp-btn" :style="`background:${data.theme.accent};color:${isLight(data.theme.accent) ? '#14110a' : '#fff'}`">Tombol</span>
-        <div class="tp-card" :style="`background:${data.theme.card};border-color:${data.theme.ink}22`">Kartu</div>
+        <p :style="`font-family:'${data.theme.bodyFont}';color:${data.theme.accent};font-style:italic`">{{ __('Label kecil') }}</p>
+        <p class="tp-title" :style="`font-family:'${data.theme.headingFont}'`">{{ __('Judul') }} <span :style="`font-family:'${data.theme.accentFont}';color:${data.theme.accent};font-style:italic`">{{ __('Penekanan') }}</span></p>
+        <p :style="`font-family:'${data.theme.bodyFont}';font-size:18px`">{{ __('Contoh teks isi.') }}</p>
+        <span class="tp-btn" :style="`background:${data.theme.accent};color:${isLight(data.theme.accent) ? '#14110a' : '#fff'}`">{{ __('Tombol') }}</span>
+        <div class="tp-card" :style="`background:${data.theme.card};border-color:${data.theme.ink}22`">{{ __('Kartu') }}</div>
       </div>
 
-      <h3>Ornamen</h3>
+      <h3>{{ __('Ornamen') }}</h3>
       <div class="orn-pick">
         @foreach ($ornaments as $key => $label)
           <label :class="data.theme.ornament === '{{ $key }}' && 'on'">
             <input type="radio" value="{{ $key }}" x-model="data.theme.ornament" @change="markCustom()">
             <span class="op-glyph" :style="`color:${data.theme.accent}`">@if ($key === 'none')<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 17.5l11-11" stroke="currentColor" stroke-width="1.4"/></svg>@elseif ($key === 'custom')<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M5 17l5-5 4 4 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>@else{!! $glyphs[$key] !!}@endif</span>
-            <span>{{ $label }}</span>
+            <span>{{ __($label) }}</span>
           </label>
         @endforeach
       </div>
       <div x-show="data.theme.ornament === 'custom'" class="box">
         @include('admin.partials.image', ['obj' => 'data.theme', 'field' => 'ornamentImage', 'label' => 'gambar', 'shape' => 'square', 'max' => 900, 'png' => true])
-        <p class="hint">PNG transparan. Tampil di pojok kanan atas dan di footer.</p>
+        <p class="hint">{{ __('PNG transparan. Tampil di pojok kanan atas dan di footer.') }}</p>
       </div>
       <label class="field range" x-show="data.theme.ornament !== 'none'">
-        <span>Kekuatan <b x-text="`${data.theme.ornamentStrength}%`"></b></span>
+        <span>{{ __('Kekuatan') }} <b x-text="`${data.theme.ornamentStrength}%`"></b></span>
         <input type="range" min="0" max="100" step="5" x-model.number="data.theme.ornamentStrength" @input="markCustom()">
       </label>
 
-      <h3>Ikon tab</h3>
+      <h3>{{ __('Ikon tab') }}</h3>
       <div class="icon-row" x-show="!data.meta.favicon">
         <span class="icon-prev" :style="`background:${iconBg()};color:${iconFg()};border-color:${iconFg()}73`" x-html="glyphs[iconGlyph()] || ''"></span>
         <div class="orn-pick icon-pick">
@@ -158,42 +160,42 @@
             <label :class="data.theme.icon === '{{ $key }}' && 'on'">
               <input type="radio" value="{{ $key }}" x-model="data.theme.icon" @change="markCustom()">
               <span class="op-glyph" :style="`color:${data.theme.accent}`">@if ($key === 'auto')<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>@else{!! $glyphs[$key === 'star' ? 'none' : $key] !!}@endif</span>
-              <span>{{ $label }}</span>
+              <span>{{ __($label) }}</span>
             </label>
           @endforeach
         </div>
       </div>
       <div x-show="!data.meta.favicon">
-        <label class="switch"><input type="checkbox" x-model="data.theme.iconOwnColor" @change="if ($event.target.checked) { data.theme.iconBg = data.theme.bg; data.theme.iconColor = data.theme.accent } markCustom()"><span></span> Warna ikon sendiri</label>
+        <label class="switch"><input type="checkbox" x-model="data.theme.iconOwnColor" @change="if ($event.target.checked) { data.theme.iconBg = data.theme.bg; data.theme.iconColor = data.theme.accent } markCustom()"><span></span> {{ __('Warna ikon sendiri') }}</label>
         <div class="grid colors" x-show="data.theme.iconOwnColor">
           @foreach (['iconBg' => 'Latar ikon', 'iconColor' => 'Warna ikon'] as $k => $label)
             <label class="field color">
-              <span>{{ $label }}</span>
+              <span>{{ __($label) }}</span>
               <div><input type="color" x-model="data.theme.{{ $k }}" @input="markCustom()"><input x-model="data.theme.{{ $k }}" @input="markCustom()" maxlength="7" :class="!isHex(data.theme.{{ $k }}) && 'bad'"></div>
             </label>
           @endforeach
         </div>
       </div>
       <div class="box">
-        <p class="hint" style="margin-top:0">Atau pakai gambar sendiri (persegi, min. 192 px).</p>
+        <p class="hint" style="margin-top:0">{{ __('Atau pakai gambar sendiri (persegi, min. 192 px).') }}</p>
         @include('admin.partials.image', ['obj' => 'data.meta', 'field' => 'favicon', 'label' => 'ikon', 'shape' => 'square', 'max' => 512])
       </div>
 
-      <h3>Warna</h3>
+      <h3>{{ __('Warna') }}</h3>
       <div class="grid colors">
         @foreach (['bg' => 'Latar utama', 'bgSoft' => 'Latar selang-seling', 'card' => 'Latar kartu', 'ink' => 'Teks', 'accent' => 'Aksen'] as $k => $label)
           <label class="field color">
-            <span>{{ $label }}</span>
+            <span>{{ __($label) }}</span>
             <div><input type="color" x-model="data.theme.{{ $k }}" @input="markCustom()"><input x-model="data.theme.{{ $k }}" @input="markCustom()" maxlength="7" :class="!isHex(data.theme.{{ $k }}) && 'bad'"></div>
           </label>
         @endforeach
       </div>
 
-      <h3>Font</h3>
+      <h3>{{ __('Font') }}</h3>
       <div class="grid">
         @foreach (['headingFont' => 'Judul & tombol', 'bodyFont' => 'Teks isi', 'accentFont' => 'Kata penekanan'] as $k => $label)
           <label class="field">
-            <span>{{ $label }}</span>
+            <span>{{ __($label) }}</span>
             <select x-model="data.theme.{{ $k }}" @change="markCustom(); loadFont(data.theme.{{ $k }})">
               <template x-for="f in fonts" :key="f"><option :value="f" x-text="f" :selected="f === data.theme.{{ $k }}"></option></template>
             </select>
@@ -201,51 +203,51 @@
         @endforeach
       </div>
 
-      <h3>Efek</h3>
-      <label class="switch"><input type="checkbox" x-model="data.theme.sparkles" @change="markCustom()"><span></span> Kilau melayang</label>
-      <label class="switch"><input type="checkbox" x-model="data.theme.grain" @change="markCustom()"><span></span> Tekstur butiran</label>
+      <h3>{{ __('Efek') }}</h3>
+      <label class="switch"><input type="checkbox" x-model="data.theme.sparkles" @change="markCustom()"><span></span> {{ __('Kilau melayang') }}</label>
+      <label class="switch"><input type="checkbox" x-model="data.theme.grain" @change="markCustom()"><span></span> {{ __('Tekstur butiran') }}</label>
     </section>
 
     <section x-show="tab === 'hero'">
-      <h2>Video &amp; <em>poster</em></h2>
+      <h2>{!! __('Video & <em>poster</em>') !!}</h2>
 
       <div class="radio-row">
-        <label><input type="radio" value="none" x-model="data.hero.videoType"> Tanpa video</label>
-        <label><input type="radio" value="mp4" x-model="data.hero.videoType"> Upload MP4</label>
-        <label><input type="radio" value="youtube" x-model="data.hero.videoType"> Link YouTube</label>
+        <label><input type="radio" value="none" x-model="data.hero.videoType"> {{ __('Tanpa video') }}</label>
+        <label><input type="radio" value="mp4" x-model="data.hero.videoType"> {{ __('Upload MP4') }}</label>
+        <label><input type="radio" value="youtube" x-model="data.hero.videoType"> {{ __('Link YouTube') }}</label>
       </div>
 
       <div x-show="data.hero.videoType === 'mp4'" class="box">
-        <p class="hint">Maks. 8 MB biar ringan di HP.</p>
+        <p class="hint">{{ __('Maks. 8 MB biar ringan di HP.') }}</p>
         <video x-show="data.hero.video" :src="data.hero.video" class="video-prev" muted loop playsinline controls></video>
         <div class="img-actions">
           <label class="btn small">
-            <span x-text="busy(data.hero, 'video') ? `Mengupload ${pct(data.hero, 'video')}%` : (data.hero.video ? 'Ganti video' : 'Upload video MP4')"></span>
+            <span x-text="busy(data.hero, 'video') ? t('Mengupload :n%', { n: pct(data.hero, 'video') }) : (data.hero.video ? t('Ganti video') : t('Upload video MP4'))"></span>
             <input type="file" accept="video/mp4" hidden @change="upload($event, data.hero, 'video', 'video')">
           </label>
-          <button type="button" class="btn small ghost" x-show="data.hero.video" @click="data.hero.video = ''">Hapus</button>
+          <button type="button" class="btn small ghost" x-show="data.hero.video" @click="data.hero.video = ''">{{ __('Hapus') }}</button>
         </div>
       </div>
 
       <div x-show="data.hero.videoType === 'youtube'" class="box">
-        <label class="field full"><span>Link YouTube</span><input x-model="data.hero.youtubeUrl" placeholder="https://www.youtube.com/watch?v=..."></label>
-        <p class="hint" x-show="data.hero.youtubeUrl && !ytId(data.hero.youtubeUrl)" style="color:var(--danger)">Link belum dikenali. Salin link dari tombol Share di YouTube.</p>
+        <label class="field full"><span>{{ __('Link YouTube') }}</span><input x-model="data.hero.youtubeUrl" placeholder="https://www.youtube.com/watch?v=..."></label>
+        <p class="hint" x-show="data.hero.youtubeUrl && !ytId(data.hero.youtubeUrl)" style="color:var(--danger)">{{ __('Link belum dikenali. Salin link dari tombol Share di YouTube.') }}</p>
         <img x-show="ytId(data.hero.youtubeUrl)" :src="`https://i.ytimg.com/vi/${ytId(data.hero.youtubeUrl)}/hqdefault.jpg`" class="yt-thumb" alt="">
       </div>
 
-      <h3>Yang tampil di hero</h3>
-      <label class="switch"><input type="checkbox" x-model="data.hero.showFacts"><span></span> Tanggal, jam, venue</label>
-      <label class="switch"><input type="checkbox" x-model="data.hero.showCountdown"><span></span> Hitung mundur <i class="opt">(butuh Waktu mulai)</i></label>
-      <label class="switch"><input type="checkbox" x-model="data.hero.showButtons"><span></span> Tombol program &amp; lirik</label>
+      <h3>{{ __('Yang tampil di hero') }}</h3>
+      <label class="switch"><input type="checkbox" x-model="data.hero.showFacts"><span></span> {{ __('Tanggal, jam, venue') }}</label>
+      <label class="switch"><input type="checkbox" x-model="data.hero.showCountdown"><span></span> {{ __('Hitung mundur') }} <i class="opt">{{ __('(butuh Waktu mulai)') }}</i></label>
+      <label class="switch"><input type="checkbox" x-model="data.hero.showButtons"><span></span> {{ __('Tombol program & lirik') }}</label>
 
-      <h3>Poster</h3>
+      <h3>{{ __('Poster') }}</h3>
       @include('admin.partials.image', ['obj' => 'data.hero', 'field' => 'poster', 'label' => 'poster', 'shape' => 'wide', 'max' => 1920])
     </section>
 
     <section x-show="tab === 'urutan'">
-      <h2>Urutan &amp; <em>tampilan</em></h2>
+      <h2>{!! __('Urutan & <em>tampilan</em>') !!}</h2>
 
-      <div class="fixed-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Hero</div>
+      <div class="fixed-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{{ __('Hero') }}</div>
       <div class="sort-list" x-sortable="data.sections">
         <template x-for="(s, i) in data.sections" :key="s._k">
           <div class="sec-row sort-item" :class="!s.visible && 'off'">
@@ -253,16 +255,16 @@
               @include('admin.partials.drag')
               <span class="sec-num" x-text="i + 1"></span>
               <strong x-text="sectionName(s.key)"></strong>
-              <label class="switch inline"><input type="checkbox" x-model="s.visible"><span></span><em x-text="s.visible ? 'Tampil' : 'Disembunyikan'"></em></label>
+              <label class="switch inline"><input type="checkbox" x-model="s.visible"><span></span><em x-text="s.visible ? t('Tampil') : t('Disembunyikan')"></em></label>
             </div>
             <div class="grid" x-show="s.visible">
-              <label class="field"><span>Nama di navigasi kanan</span><input x-model="s.navLabel"></label>
-              <label class="field"><span>Label kecil di atas judul <i class="opt">(opsional)</i></span><input x-model="s.eyebrow" :placeholder="autoEyebrow(s.key) ? '(otomatis)' : ''"></label>
+              <label class="field"><span>{{ __('Nama di navigasi kanan') }}</span><input x-model="s.navLabel"></label>
+              <label class="field"><span>{{ __('Label kecil di atas judul') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="s.eyebrow" :placeholder="autoEyebrow(s.key) ? t('(otomatis)') : ''"></label>
               <template x-if="!nameTitled(s.key)">
-                <label class="field"><span>Judul</span><input x-model="s.title"></label>
+                <label class="field"><span>{{ __('Judul') }}</span><input x-model="s.title"></label>
               </template>
               <template x-if="!nameTitled(s.key)">
-                <label class="field"><span>Kata penekanan <i class="opt">(opsional)</i></span><input x-model="s.titleAccent"></label>
+                <label class="field"><span>{{ __('Kata penekanan') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="s.titleAccent"></label>
               </template>
             </div>
             <div class="opts" x-show="s.visible && optKeys(s).length">
@@ -273,108 +275,108 @@
           </div>
         </template>
       </div>
-      <div class="fixed-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Footer</div>
+      <div class="fixed-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{{ __('Footer') }}</div>
     </section>
 
     <section x-show="tab === 'tertib'">
-      <h2>Tata <em>tertib</em></h2>
-      <p class="empty" x-show="!data.houseRules.length">Belum ada aturan.</p>
+      <h2>{!! __('Tata <em>tertib</em>') !!}</h2>
+      <p class="empty" x-show="!data.houseRules.length">{{ __('Belum ada aturan.') }}</p>
       <div class="sort-list" x-sortable="data.houseRules">
         <template x-for="(r, i) in data.houseRules" :key="r._k">
           <div class="card sort-item">
-            <div class="card-head"><strong x-text="`${i + 1}. ${r.title || 'Aturan baru'}`"></strong>@include('admin.partials.tools', ['list' => 'data.houseRules', 'i' => 'i', 'what' => 'aturan ini'])</div>
-            <label class="field"><span>Judul</span><input x-model="r.title"></label>
-            <label class="field"><span>Penjelasan <i class="opt">(opsional)</i></span><textarea rows="2" x-model="r.text"></textarea></label>
+            <div class="card-head"><strong x-text="`${i + 1}. ${r.title || t('Aturan baru')}`"></strong>@include('admin.partials.tools', ['list' => 'data.houseRules', 'i' => 'i', 'what' => 'aturan ini'])</div>
+            <label class="field"><span>{{ __('Judul') }}</span><input x-model="r.title"></label>
+            <label class="field"><span>{{ __('Penjelasan') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="2" x-model="r.text"></textarea></label>
           </div>
         </template>
       </div>
-      <button type="button" class="btn add" @click="add(data.houseRules, { title: '', text: '' })">+ Tambah aturan</button>
+      <button type="button" class="btn add" @click="add(data.houseRules, { title: '', text: '' })">{{ __('+ Tambah aturan') }}</button>
     </section>
 
     <section x-show="tab === 'program'">
-      <h2>Program <em>konser</em></h2>
-      <p class="empty" x-show="!data.program.length">Belum ada sesi.</p>
+      <h2>{!! __('Program <em>konser</em>') !!}</h2>
+      <p class="empty" x-show="!data.program.length">{{ __('Belum ada sesi.') }}</p>
       <div class="sort-list" x-sortable="data.program">
         <template x-for="(b, bi) in data.program" :key="b._k">
           <div class="card sort-item" :class="b.type === 'intermission' && 'card-break'">
             <div class="card-head">
-              <strong x-text="b.type === 'intermission' ? (b.title || 'Istirahat') : `Sesi: ${b.title || '(tanpa judul)'}`"></strong>
+              <strong x-text="b.type === 'intermission' ? (b.title || t('Istirahat')) : t('Sesi: :title', { title: b.title || t('(tanpa judul)') })"></strong>
               @include('admin.partials.tools', ['list' => 'data.program', 'i' => 'bi', 'what' => 'blok ini'])
             </div>
             <div class="grid">
-              <label class="field"><span x-text="b.type === 'intermission' ? 'Teks istirahat' : 'Judul sesi'"></span><input x-model="b.title"></label>
-              <label class="field"><span x-text="b.type === 'intermission' ? 'Durasi (opsional)' : 'Jam mulai (opsional)'"></span><input x-model="b.time" :disabled="!b.showTime" :placeholder="b.type === 'intermission' ? 'mis. 15 menit' : 'mis. 19.00 WIB'"></label>
+              <label class="field"><span x-text="b.type === 'intermission' ? t('Teks istirahat') : t('Judul sesi')"></span><input x-model="b.title"></label>
+              <label class="field"><span x-text="b.type === 'intermission' ? t('Durasi (opsional)') : t('Jam mulai (opsional)')"></span><input x-model="b.time" :disabled="!b.showTime" :placeholder="b.type === 'intermission' ? t('mis. 15 menit') : t('mis. 19.00 WIB')"></label>
             </div>
-            <label class="switch small"><input type="checkbox" x-model="b.showTime"><span></span><em x-text="b.type === 'intermission' ? 'Tampilkan durasi istirahat' : 'Tampilkan jam mulai'"></em></label>
+            <label class="switch small"><input type="checkbox" x-model="b.showTime"><span></span><em x-text="b.type === 'intermission' ? t('Tampilkan durasi istirahat') : t('Tampilkan jam mulai')"></em></label>
             <template x-if="b.type === 'session'">
               <div class="sub-list" x-sortable="b.items">
                 <template x-for="(it, ii) in b.items" :key="it._k">
                   <div class="sub-item sort-item">
                     <div class="grid four">
-                      <label class="field"><span>No.</span><input x-model="it.no"></label>
-                      <label class="field"><span>Judul karya</span><input x-model="it.title"></label>
-                      <label class="field"><span>Komposer <i class="opt">(opsional)</i></span><input x-model="it.composer"></label>
-                      <label class="field"><span>Pengisi <i class="opt">(opsional)</i></span><input x-model="it.performer"></label>
+                      <label class="field"><span>{{ __('No.') }}</span><input x-model="it.no"></label>
+                      <label class="field"><span>{{ __('Judul karya') }}</span><input x-model="it.title"></label>
+                      <label class="field"><span>{{ __('Komposer') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="it.composer"></label>
+                      <label class="field"><span>{{ __('Pengisi') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="it.performer"></label>
                     </div>
                     @include('admin.partials.tools', ['list' => 'b.items', 'i' => 'ii', 'what' => 'karya ini'])
                   </div>
                 </template>
-                <button type="button" class="btn small add" @click="add(b.items, { no: String(b.items.length + 1), title: '', composer: '', performer: '' })">+ Tambah karya</button>
+                <button type="button" class="btn small add" @click="add(b.items, { no: String(b.items.length + 1), title: '', composer: '', performer: '' })">{{ __('+ Tambah karya') }}</button>
               </div>
             </template>
           </div>
         </template>
       </div>
       <div class="add-row">
-        <button type="button" class="btn add" @click="add(data.program, { type: 'session', title: '', time: '', showTime: true, items: [] })">+ Tambah sesi</button>
-        <button type="button" class="btn add" @click="add(data.program, { type: 'intermission', title: 'Istirahat', time: '', showTime: true, items: [] })">+ Tambah istirahat</button>
+        <button type="button" class="btn add" @click="add(data.program, { type: 'session', title: '', time: '', showTime: true, items: [] })">{{ __('+ Tambah sesi') }}</button>
+        <button type="button" class="btn add" @click="add(data.program, { type: 'intermission', title: 'Istirahat', time: '', showTime: true, items: [] })">{{ __('+ Tambah istirahat') }}</button>
       </div>
     </section>
 
     <section x-show="tab === 'tentang'">
-      <h2>Tentang <em>karya</em></h2>
-      <p class="hint">Pisahkan paragraf dengan baris kosong.</p>
-      <label class="field"><span>Isi</span><textarea rows="14" x-model="data.about.body"></textarea></label>
+      <h2>{!! __('Tentang <em>karya</em>') !!}</h2>
+      <p class="hint">{{ __('Pisahkan paragraf dengan baris kosong.') }}</p>
+      <label class="field"><span>{{ __('Isi') }}</span><textarea rows="14" x-model="data.about.body"></textarea></label>
     </section>
 
     <section x-show="tab === 'lagu'">
-      <h2>Lagu &amp; <em>makna</em></h2>
-      <p class="empty" x-show="!data.songs.length">Belum ada lagu.</p>
+      <h2>{!! __('Lagu & <em>makna</em>') !!}</h2>
+      <p class="empty" x-show="!data.songs.length">{{ __('Belum ada lagu.') }}</p>
       <div class="sort-list" x-sortable="data.songs">
         <template x-for="(g, gi) in data.songs" :key="g._k">
           <div class="card sort-item">
-            <div class="card-head"><strong x-text="`${g.session || 'Kelompok lagu'} (${g.items.length} lagu)`"></strong>@include('admin.partials.tools', ['list' => 'data.songs', 'i' => 'gi', 'what' => 'kelompok lagu ini beserta isinya'])</div>
-            <label class="field"><span>Nama kelompok <i class="opt">(opsional, mis. Sesi I)</i></span><input x-model="g.session"></label>
+            <div class="card-head"><strong x-text="`${g.session || t('Kelompok lagu')} (${t(':n lagu', { n: g.items.length })})`"></strong>@include('admin.partials.tools', ['list' => 'data.songs', 'i' => 'gi', 'what' => 'kelompok lagu ini beserta isinya'])</div>
+            <label class="field"><span>{{ __('Nama kelompok') }} <i class="opt">{{ __('(opsional, mis. Sesi I)') }}</i></span><input x-model="g.session"></label>
             <div class="sub-list" x-sortable="g.items">
               <template x-for="(s, si) in g.items" :key="s._k">
                 <details class="sub-item song-edit sort-item">
                   <summary>
-                    <span class="t" x-text="`${s.no ? s.no + '. ' : ''}${s.title || 'Lagu baru'}`"></span>
+                    <span class="t" x-text="`${s.no ? s.no + '. ' : ''}${s.title || t('Lagu baru')}`"></span>
                     <small x-text="[s.type, s.voice].filter(Boolean).join(', ')"></small>
                     <span @click.prevent.stop>@include('admin.partials.tools', ['list' => 'g.items', 'i' => 'si', 'what' => 'lagu ini', 'dup' => true])</span>
                   </summary>
                   <div class="song-body-edit">
                     <div class="grid four">
-                      <label class="field"><span>No. <i class="opt">(ops.)</i></span><input x-model="s.no"></label>
-                      <label class="field"><span>Judul</span><input x-model="s.title"></label>
-                      <label class="field"><span>Jenis <i class="opt">(opsional)</i></span><input x-model="s.type" placeholder="mis. Chorus, Solo, Duet"></label>
-                      <label class="field"><span>Suara / penyanyi <i class="opt">(opsional)</i></span><input x-model="s.voice" placeholder="mis. SATB, Sopran"></label>
+                      <label class="field"><span>{{ __('No.') }} <i class="opt">{{ __('(ops.)') }}</i></span><input x-model="s.no"></label>
+                      <label class="field"><span>{{ __('Judul') }}</span><input x-model="s.title"></label>
+                      <label class="field"><span>{{ __('Jenis') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="s.type" placeholder="{{ __('mis. Chorus, Solo, Duet') }}"></label>
+                      <label class="field"><span>{{ __('Suara / penyanyi') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="s.voice" placeholder="{{ __('mis. SATB, Sopran') }}"></label>
                     </div>
                     <div class="grid">
-                      <label class="field"><span>Lirik <i class="opt">(opsional)</i></span><textarea rows="8" x-model="s.lyrics"></textarea></label>
-                      <label class="field"><span>Terjemahan <i class="opt">(opsional)</i></span><textarea rows="8" x-model="s.translation"></textarea></label>
+                      <label class="field"><span>{{ __('Lirik') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="8" x-model="s.lyrics"></textarea></label>
+                      <label class="field"><span>{{ __('Terjemahan') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="8" x-model="s.translation"></textarea></label>
                     </div>
-                    <label class="field"><span>Sumber / keterangan <i class="opt">(opsional)</i></span><input x-model="s.scripture" placeholder="mis. Lukas 2:14, Lagu daerah Jawa Tengah, Ciptaan Opick"></label>
-                    <label class="field"><span>Catatan makna <i class="opt">(opsional)</i></span><textarea rows="3" x-model="s.notes"></textarea></label>
+                    <label class="field"><span>{{ __('Sumber / keterangan') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="s.scripture" placeholder="{{ __('mis. Lukas 2:14, Lagu daerah Jawa Tengah, Ciptaan Opick') }}"></label>
+                    <label class="field"><span>{{ __('Catatan makna') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="3" x-model="s.notes"></textarea></label>
                   </div>
                 </details>
               </template>
-              <button type="button" class="btn small add" @click="add(g.items, { no: String(g.items.length + 1), type: '', voice: '', title: '', lyrics: '', translation: '', scripture: '', notes: '' })">+ Tambah lagu</button>
+              <button type="button" class="btn small add" @click="add(g.items, { no: String(g.items.length + 1), type: '', voice: '', title: '', lyrics: '', translation: '', scripture: '', notes: '' })">{{ __('+ Tambah lagu') }}</button>
             </div>
           </div>
         </template>
       </div>
-      <button type="button" class="btn add" @click="add(data.songs, { session: '', items: [] })">+ Tambah kelompok lagu</button>
+      <button type="button" class="btn add" @click="add(data.songs, { session: '', items: [] })">{{ __('+ Tambah kelompok lagu') }}</button>
     </section>
 
     @foreach ([
@@ -383,35 +385,35 @@
       'solois' => ['list' => 'data.soloists', 'title' => 'Solois', 'role' => 'Suara (mis. Sopran)', 'years' => false],
     ] as $tabId => $cfg)
       <section x-show="tab === '{{ $tabId }}'">
-        <h2><em>{{ $cfg['title'] }}</em></h2>
-        <p class="empty" x-show="!{{ $cfg['list'] }}.length">Belum ada data.</p>
+        <h2><em>{{ __($cfg['title']) }}</em></h2>
+        <p class="empty" x-show="!{{ $cfg['list'] }}.length">{{ __('Belum ada data.') }}</p>
         <div class="sort-list" x-sortable="{{ $cfg['list'] }}">
           <template x-for="(p, i) in {{ $cfg['list'] }}" :key="p._k">
             <div class="card sort-item">
-              <div class="card-head"><strong x-text="p.name || 'Nama belum diisi'"></strong>@include('admin.partials.tools', ['list' => $cfg['list'], 'i' => 'i', 'what' => 'orang ini'])</div>
+              <div class="card-head"><strong x-text="p.name || t('Nama belum diisi')"></strong>@include('admin.partials.tools', ['list' => $cfg['list'], 'i' => 'i', 'what' => 'orang ini'])</div>
               <div class="person-grid">
                 @include('admin.partials.image', ['obj' => 'p', 'field' => 'photo', 'shape' => 'portrait', 'max' => 1000])
                 <div>
-                  <label class="field"><span>Nama</span><input x-model="p.name"></label>
-                  @if ($cfg['role'])<label class="field"><span>{{ $cfg['role'] }} <i class="opt">(opsional)</i></span><input x-model="p.role"></label>@endif
-                  @if ($cfg['years'])<label class="field"><span>Tahun hidup <i class="opt">(opsional)</i></span><input x-model="p.years" placeholder="mis. 1685 – 1759"></label>@endif
-                  <label class="field"><span>Bio <i class="opt">(opsional)</i></span><textarea rows="5" x-model="p.bio"></textarea></label>
+                  <label class="field"><span>{{ __('Nama') }}</span><input x-model="p.name"></label>
+                  @if ($cfg['role'])<label class="field"><span>{{ __($cfg['role']) }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="p.role"></label>@endif
+                  @if ($cfg['years'])<label class="field"><span>{{ __('Tahun hidup') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="p.years" placeholder="{{ __('mis. 1685 – 1759') }}"></label>@endif
+                  <label class="field"><span>{{ __('Bio') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="5" x-model="p.bio"></textarea></label>
                 </div>
               </div>
             </div>
           </template>
         </div>
-        <button type="button" class="btn add" @click="add({{ $cfg['list'] }}, { name: '', role: '', years: '', photo: '', bio: '' })">+ Tambah {{ strtolower($cfg['title']) }}</button>
+        <button type="button" class="btn add" @click="add({{ $cfg['list'] }}, { name: '', role: '', years: '', photo: '', bio: '' })">{{ __('+ Tambah :item', ['item' => strtolower(__($cfg['title']))]) }}</button>
       </section>
     @endforeach
 
     <section x-show="tab === 'choir'">
-      <h2>Profil <em>choir</em></h2>
+      <h2>{!! __('Profil <em>choir</em>') !!}</h2>
       <div class="person-grid">
         @include('admin.partials.image', ['obj' => 'data.choir', 'field' => 'photo', 'shape' => 'wide', 'max' => 1800])
         <div>
-          <label class="field"><span>Nama</span><input x-model="data.choir.name"></label>
-          <label class="field"><span>Profil <i class="opt">(pisahkan paragraf dengan baris kosong)</i></span><textarea rows="8" x-model="data.choir.bio"></textarea></label>
+          <label class="field"><span>{{ __('Nama') }}</span><input x-model="data.choir.name"></label>
+          <label class="field"><span>{{ __('Profil') }} <i class="opt">{{ __('(pisahkan paragraf dengan baris kosong)') }}</i></span><textarea rows="8" x-model="data.choir.bio"></textarea></label>
         </div>
       </div>
     </section>
@@ -421,129 +423,129 @@
       'pengiring' => ['data.accompanists', 'Pengiring', 'Instrumen (mis. Violin I)', 'leader / concert master', 'pemusik'],
     ] as $tabId => [$list, $title, $groupLabel, $starLabel, $person])
       <section x-show="tab === '{{ $tabId }}'">
-        <h2><em>{{ $title }}</em></h2>
-        <p class="hint">★ = {{ $starLabel }}</p>
-        <p class="empty" x-show="!{{ $list }}.length">Belum ada kelompok.</p>
+        <h2><em>{{ __($title) }}</em></h2>
+        <p class="hint">★ = {{ __($starLabel) }}</p>
+        <p class="empty" x-show="!{{ $list }}.length">{{ __('Belum ada kelompok.') }}</p>
         <div class="sort-list" x-sortable="{{ $list }}">
           <template x-for="(g, gi) in {{ $list }}" :key="g._k">
             <div class="card sort-item">
               <div class="card-head">
-                <strong x-text="`${g.group || 'Kelompok baru'} (${g.people.length} orang)`"></strong>
+                <strong x-text="`${g.group || t('Kelompok baru')} (${t(':n orang', { n: g.people.length })})`"></strong>
                 @include('admin.partials.tools', ['list' => $list, 'i' => 'gi', 'what' => 'kelompok ini beserta semua orangnya'])
               </div>
-              <label class="field"><span>{{ $groupLabel }}</span><input x-model="g.group"></label>
+              <label class="field"><span>{{ __($groupLabel) }}</span><input x-model="g.group"></label>
 
               <div class="member-grid" x-sortable="g.people">
                 <template x-for="(p, pi) in g.people" :key="p._k">
                   <div class="member sort-item" :class="p.leader && 'lead'">
                     @include('admin.partials.drag')
                     <label class="m-thumb" :style="p.photo ? `background-image:url('${p.photo}')` : ''" :title="p.photo ? 'Ganti foto' : 'Upload foto'">
-                      <span x-show="!p.photo && !busy(p, 'photo')">+ Foto</span>
+                      <span x-show="!p.photo && !busy(p, 'photo')">{{ __('+ Foto') }}</span>
                       <span x-show="busy(p, 'photo')" x-text="`${pct(p, 'photo')}%`"></span>
                       <input type="file" accept="image/jpeg,image/png,image/webp" hidden @change="upload($event, p, 'photo', 'image', 500)">
                     </label>
-                    <input class="m-name-input" x-model="p.name" placeholder="Nama">
+                    <input class="m-name-input" x-model="p.name" placeholder="{{ __('Nama') }}">
                     <div class="m-tools">
-                      <label class="m-lead" title="{{ $starLabel }}"><input type="checkbox" x-model="p.leader"> ★</label>
-                      <button type="button" class="icon" title="Hapus foto" x-show="p.photo" @click="p.photo = ''">
+                      <label class="m-lead" title="{{ __($starLabel) }}"><input type="checkbox" x-model="p.leader"> ★</label>
+                      <button type="button" class="icon" title="{{ __('Hapus foto') }}" x-show="p.photo" @click="p.photo = ''">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9l8 6M16 9l-8 6" stroke="currentColor" stroke-width="1.6"/></svg>
                       </button>
-                      <button type="button" class="icon danger" title="Hapus orang ini" @click="remove(g.people, pi, p.name || 'orang ini')">
+                      <button type="button" class="icon danger" title="{{ __('Hapus orang ini') }}" @click="remove(g.people, pi, p.name || t('orang ini'))">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                       </button>
                     </div>
                   </div>
                 </template>
-                <button type="button" class="add-member" @click="add(g.people, { name: '', photo: '', leader: false })">+ Tambah {{ $person }}</button>
+                <button type="button" class="add-member" @click="add(g.people, { name: '', photo: '', leader: false })">{{ __('+ Tambah :item', ['item' => __($person)]) }}</button>
               </div>
 
               <details class="bulk">
-                <summary>Tambah banyak nama sekaligus</summary>
-                <p class="hint">Satu nama per baris, akhiri dengan * untuk {{ $starLabel }}.</p>
-                <textarea rows="5" x-model="g._bulk" placeholder="Nama Pertama *&#10;Nama Kedua"></textarea>
-                <button type="button" class="btn small" @click="bulkAdd(g)">Tambahkan</button>
+                <summary>{{ __('Tambah banyak nama sekaligus') }}</summary>
+                <p class="hint">{{ __('Satu nama per baris, akhiri dengan * untuk :label.', ['label' => __($starLabel)]) }}</p>
+                <textarea rows="5" x-model="g._bulk" placeholder="{{ __('Nama Pertama') }} *&#10;{{ __('Nama Kedua') }}"></textarea>
+                <button type="button" class="btn small" @click="bulkAdd(g)">{{ __('Tambahkan') }}</button>
               </details>
             </div>
           </template>
         </div>
-        <button type="button" class="btn add" @click="add({{ $list }}, { group: '', people: [] })">+ Tambah kelompok</button>
+        <button type="button" class="btn add" @click="add({{ $list }}, { group: '', people: [] })">{{ __('+ Tambah kelompok') }}</button>
       </section>
     @endforeach
 
     <section x-show="tab === 'footer'">
-      <h2>Footer &amp; <em>sponsor</em></h2>
+      <h2>{!! __('Footer & <em>sponsor</em>') !!}</h2>
       <div class="grid">
-        <label class="field"><span>Ucapan penutup <i class="opt">(opsional)</i></span><input x-model="data.footer.greeting" placeholder="mis. Selamat Natal 2026"></label>
-        <label class="field"><span>Teks hak cipta <i class="opt">(opsional)</i></span><input x-model="data.footer.copyright" placeholder="mis. © 2026 Sanggar Harmoni"></label>
+        <label class="field"><span>{{ __('Ucapan penutup') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="data.footer.greeting" placeholder="{{ __('mis. Selamat Natal 2026') }}"></label>
+        <label class="field"><span>{{ __('Teks hak cipta') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="data.footer.copyright" placeholder="{{ __('mis. © 2026 Sanggar Harmoni') }}"></label>
       </div>
 
-      <h3>Yang tampil di footer</h3>
+      <h3>{{ __('Yang tampil di footer') }}</h3>
       <div class="opts">
-        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showGreeting"><span></span><em>Ucapan penutup</em></label>
-        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showSocials"><span></span><em>Ikon media sosial</em></label>
-        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showContacts"><span></span><em>Kontak</em></label>
-        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showSponsors"><span></span><em>Sponsor</em></label>
+        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showGreeting"><span></span><em>{{ __('Ucapan penutup') }}</em></label>
+        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showSocials"><span></span><em>{{ __('Ikon media sosial') }}</em></label>
+        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showContacts"><span></span><em>{{ __('Kontak') }}</em></label>
+        <label class="switch inline small"><input type="checkbox" x-model="data.footer.showSponsors"><span></span><em>{{ __('Sponsor') }}</em></label>
       </div>
 
-      <h3>Sponsor</h3>
+      <h3>{{ __('Sponsor') }}</h3>
       <div class="sort-list" x-sortable="data.footer.sponsors">
         <template x-for="(s, i) in data.footer.sponsors" :key="s._k">
           <div class="card sort-item" :class="!s.visible && 'off'">
             <div class="card-head">
-              <label class="switch inline"><input type="checkbox" x-model="s.visible"><span></span><strong x-text="s.name || 'Sponsor baru'"></strong></label>
+              <label class="switch inline"><input type="checkbox" x-model="s.visible"><span></span><strong x-text="s.name || t('Sponsor baru')"></strong></label>
               @include('admin.partials.tools', ['list' => 'data.footer.sponsors', 'i' => 'i', 'what' => 'sponsor ini'])
             </div>
             <div class="person-grid">
               @include('admin.partials.image', ['obj' => 's', 'field' => 'logo', 'label' => 'logo', 'shape' => 'logo', 'max' => 800])
               <div>
-                <label class="field"><span>Nama sponsor</span><input x-model="s.name"></label>
-                <label class="field"><span>Link <i class="opt">(opsional)</i></span><input type="url" x-model="s.url" placeholder="https://"></label>
+                <label class="field"><span>{{ __('Nama sponsor') }}</span><input x-model="s.name"></label>
+                <label class="field"><span>{{ __('Link') }} <i class="opt">{{ __('(opsional)') }}</i></span><input type="url" x-model="s.url" placeholder="https://"></label>
               </div>
             </div>
           </div>
         </template>
       </div>
-      <button type="button" class="btn add" @click="add(data.footer.sponsors, { name: '', logo: '', url: '', visible: true })">+ Tambah sponsor</button>
+      <button type="button" class="btn add" @click="add(data.footer.sponsors, { name: '', logo: '', url: '', visible: true })">{{ __('+ Tambah sponsor') }}</button>
 
-      <h3>Kontak</h3>
+      <h3>{{ __('Kontak') }}</h3>
       <div class="sort-list" x-sortable="data.footer.contacts">
         <template x-for="(c, i) in data.footer.contacts" :key="c._k">
           <div class="sub-item sort-item">
             <div class="grid three">
-              <label class="field"><span>Label</span><input x-model="c.label" placeholder="mis. WhatsApp"></label>
-              <label class="field"><span>Teks</span><input x-model="c.value" placeholder="mis. 0812-xxxx-xxxx"></label>
-              <label class="field"><span>Link <i class="opt">(opsional)</i></span><input x-model="c.url" placeholder="https://wa.me/62812… atau mailto:…"></label>
+              <label class="field"><span>{{ __('Label') }}</span><input x-model="c.label" placeholder="{{ __('mis. WhatsApp') }}"></label>
+              <label class="field"><span>{{ __('Teks') }}</span><input x-model="c.value" placeholder="{{ __('mis. 0812-xxxx-xxxx') }}"></label>
+              <label class="field"><span>{{ __('Link') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="c.url" placeholder="https://wa.me/62812… atau mailto:…"></label>
             </div>
             @include('admin.partials.tools', ['list' => 'data.footer.contacts', 'i' => 'i', 'what' => 'kontak ini'])
           </div>
         </template>
       </div>
-      <button type="button" class="btn small add" @click="add(data.footer.contacts, { label: '', value: '', url: '' })">+ Tambah kontak</button>
+      <button type="button" class="btn small add" @click="add(data.footer.contacts, { label: '', value: '', url: '' })">{{ __('+ Tambah kontak') }}</button>
 
-      <h3>Media sosial <i class="opt">(ikon bulat)</i></h3>
+      <h3>{{ __('Media sosial') }} <i class="opt">{{ __('(ikon bulat)') }}</i></h3>
       <div class="sort-list" x-sortable="data.footer.socials">
         <template x-for="(s, i) in data.footer.socials" :key="s._k">
           <div class="sub-item sort-item">
             <div class="grid">
-              <label class="field"><span>Nama</span>
+              <label class="field"><span>{{ __('Nama') }}</span>
                 <select x-model="s.name">
                   <template x-for="n in ['Instagram','YouTube','TikTok','Facebook','WhatsApp','Website']" :key="n"><option :value="n" x-text="n" :selected="n === s.name"></option></template>
                 </select>
               </label>
-              <label class="field"><span>Link</span><input type="url" x-model="s.url" placeholder="https://instagram.com/..."></label>
+              <label class="field"><span>{{ __('Link') }}</span><input type="url" x-model="s.url" placeholder="https://instagram.com/..."></label>
             </div>
             @include('admin.partials.tools', ['list' => 'data.footer.socials', 'i' => 'i', 'what' => 'media sosial ini'])
           </div>
         </template>
       </div>
-      <button type="button" class="btn small add" @click="add(data.footer.socials, { name: 'Instagram', url: '' })">+ Tambah media sosial</button>
+      <button type="button" class="btn small add" @click="add(data.footer.socials, { name: 'Instagram', url: '' })">{{ __('+ Tambah media sosial') }}</button>
     </section>
 
     <section x-show="tab === 'riwayat'">
-      <h2>Riwayat <em>simpan</em></h2>
-      <p class="hint">30 simpanan terakhir. Memulihkan mengembalikan isi ke draft.</p>
+      <h2>{!! __('Riwayat <em>simpan</em>') !!}</h2>
+      <p class="hint">{{ __('30 simpanan terakhir. Memulihkan mengembalikan isi ke draft.') }}</p>
       @if ($revisions->isEmpty())
-        <p class="empty">Belum ada riwayat.</p>
+        <p class="empty">{{ __('Belum ada riwayat.') }}</p>
       @else
         <ul class="revisions">
           @foreach ($revisions as $rev)
@@ -551,7 +553,7 @@
               <span><strong>{{ $rev->created_at->timezone(config('app.timezone'))->format('d M Y, H.i') }}</strong> <small class="muted">{{ $rev->note }}</small></span>
               <form method="POST" action="{{ route('admin.restore', [$concert, $rev]) }}" @submit="confirmSubmit($event, 'Pulihkan versi ini ke draft?')">
                 @csrf
-                <button class="btn small ghost" type="submit">Pulihkan</button>
+                <button class="btn small ghost" type="submit">{{ __('Pulihkan') }}</button>
               </form>
             </li>
           @endforeach
@@ -563,9 +565,9 @@
   <footer class="savebar">
     <p class="save-status" :class="statusClass()" x-text="statusText()"></p>
     <div class="save-actions">
-      <button type="button" class="btn ghost" @click="preview()">Pratinjau</button>
-      <button type="button" class="btn" @click="save()" :disabled="saving" x-text="saving ? 'Menyimpan…' : 'Simpan'"></button>
-      <button type="button" class="btn primary" @click="publish()" :disabled="publishing || saving || (live && !unpublished && !dirty)" x-text="publishing ? 'Menayangkan…' : 'Tayangkan'"></button>
+      <button type="button" class="btn ghost" @click="preview()">{{ __('Pratinjau') }}</button>
+      <button type="button" class="btn" @click="save()" :disabled="saving" x-text="saving ? t('Menyimpan…') : t('Simpan')"></button>
+      <button type="button" class="btn primary" @click="publish()" :disabled="publishing || saving || (live && !unpublished && !dirty)" x-text="publishing ? t('Menayangkan…') : t('Tayangkan')"></button>
     </div>
   </footer>
 </div>

@@ -1,5 +1,5 @@
 @extends('admin.layout')
-@section('title', 'Tiket ' . $concert->label())
+@section('title', __('Tiket') . ' ' . $concert->label())
 
 @push('head')
   <script defer src="{{ asset('assets/admin/lib/alpine-3.14.1.min.js') }}"></script>
@@ -26,56 +26,56 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>{{ $concert->label() }}</span>
       </a>
-      <h1 class="page-title"><em>Tiket</em></h1>
+      <h1 class="page-title"><em>{{ __('Tiket') }}</em></h1>
     </div>
     <div class="head-actions">
-      @if ($config['enabled'])<a class="btn ghost" href="{{ route('admin.checkin', $concert) }}">Check-in</a>@endif
-      <a class="btn ghost" href="{{ route('admin.tickets.export', $concert) }}">Unduh CSV</a>
+      @if ($config['enabled'])<a class="btn ghost" href="{{ route('admin.checkin', $concert) }}">{{ __('Check-in') }}</a>@endif
+      <a class="btn ghost" href="{{ route('admin.tickets.export', $concert) }}">{{ __('Unduh CSV') }}</a>
     </div>
   </div>
 
   <div class="ticket-layout">
     <div>
       <section class="card">
-        <h3 class="tight">Denah</h3>
+        <h3 class="tight">{{ __('Denah kursi') }}</h3>
         @if ($layout)
-          <p class="muted small">Dipakai: <b>{{ $config['venueName'] ?: 'Denah' }}</b>, {{ $totalCap }} kursi.</p>
+          <p class="muted small">{{ __('Dipakai:') }} <b>{{ $config['venueName'] ?: __('Denah kursi') }}</b>, {{ $totalCap }} {{ __('kursi.') }}</p>
         @else
-          <p class="muted small">Belum ada denah untuk event ini.</p>
+          <p class="muted small">{{ __('Belum ada denah untuk event ini.') }}</p>
         @endif
         @if ($venues->isEmpty())
-          <a class="btn small add" href="{{ route('admin.venues') }}">+ Buat denah dulu</a>
+          <a class="btn small add" href="{{ route('admin.venues') }}">{{ __('+ Buat denah dulu') }}</a>
         @elseif ($hasOrders)
-          <p class="muted small">Denah dikunci karena sudah ada pesanan aktif.</p>
+          <p class="muted small">{{ __('Denah dikunci karena sudah ada pesanan aktif.') }}</p>
         @else
           <form method="POST" action="{{ route('admin.tickets.venue', $concert) }}" class="inline-form">
             @csrf
             <select name="venue_id" required>
-              <option value="">Pilih denah</option>
+              <option value="">{{ __('Pilih denah') }}</option>
               @foreach ($venues as $v)<option value="{{ $v->id }}" @selected($config['venueId'] === $v->id)>{{ $v->name }}</option>@endforeach
             </select>
-            <button class="btn small" type="submit">{{ $layout ? 'Ganti' : 'Pakai' }}</button>
+            <button class="btn small" type="submit">{{ $layout ? __('Ganti') : __('Pakai') }}</button>
           </form>
-          @if ($layout)<p class="muted small">Denah disalin ke event ini. Perubahan denah di menu Denah baru berlaku setelah dipilih lagi di sini.</p>@endif
+          @if ($layout)<p class="muted small">{{ __('Denah disalin ke event ini. Perubahan denah di menu Denah baru berlaku setelah dipilih lagi di sini.') }}</p>@endif
         @endif
       </section>
 
       <form method="POST" action="{{ route('admin.tickets.update', $concert) }}" class="card" x-data="{ mode: @js($config['mode']) }">
         @csrf
-        <h3 class="tight">Pengaturan</h3>
-        <label class="switch"><input type="checkbox" name="enabled" value="1" @checked($config['enabled'])><span></span> Fitur tiket aktif</label>
-        <label class="switch"><input type="checkbox" name="open" value="1" @checked($config['open'])><span></span> Pemesanan dibuka</label>
+        <h3 class="tight">{{ __('Pengaturan') }}</h3>
+        <label class="switch"><input type="checkbox" name="enabled" value="1" @checked($config['enabled'])><span></span> {{ __('Fitur tiket aktif') }}</label>
+        <label class="switch"><input type="checkbox" name="open" value="1" @checked($config['open'])><span></span> {{ __('Pemesanan dibuka') }}</label>
 
         <div class="radio-row">
-          <label><input type="radio" name="mode" value="free" x-model="mode"> Gratis</label>
-          <label><input type="radio" name="mode" value="paid" x-model="mode"> Berbayar</label>
+          <label><input type="radio" name="mode" value="free" x-model="mode"> {{ __('Gratis') }}</label>
+          <label><input type="radio" name="mode" value="paid" x-model="mode"> {{ __('Berbayar') }}</label>
         </div>
 
         <div x-show="mode === 'paid'" x-cloak>
           @if (!$gatewayReady)
-            <p class="alert error small-alert">Kunci Midtrans belum diisi di .env, pemesanan berbayar belum bisa dibuka.</p>
+            <p class="alert error small-alert">{{ __('Kunci Midtrans belum diisi di .env, pemesanan berbayar belum bisa dibuka.') }}</p>
           @elseif (!$production)
-            <p class="alert warn small-alert">Midtrans mode Sandbox (uji coba). Pembayaran tidak sungguhan.</p>
+            <p class="alert warn small-alert">{{ __('Midtrans mode Sandbox (uji coba). Pembayaran tidak sungguhan.') }}</p>
           @endif
           @if ($layout)
             <div class="price-list">
@@ -90,21 +90,21 @@
         </div>
 
         <div class="grid">
-          <label class="field"><span>Maks kursi per pesanan</span><input type="number" name="maxPerOrder" min="1" max="{{ \App\Support\Ticketing::MAX_PER_ORDER }}" value="{{ $config['maxPerOrder'] }}"></label>
-          <label class="field"><span>Teks tombol</span><input name="buttonLabel" maxlength="30" value="{{ $config['buttonLabel'] }}" :placeholder="mode === 'paid' ? 'Beli tiket' : 'Pesan tiket'"></label>
+          <label class="field"><span>{{ __('Maks kursi per pesanan') }}</span><input type="number" name="maxPerOrder" min="1" max="{{ \App\Support\Ticketing::MAX_PER_ORDER }}" value="{{ $config['maxPerOrder'] }}"></label>
+          <label class="field"><span>{{ __('Teks tombol') }}</span><input name="buttonLabel" maxlength="30" value="{{ $config['buttonLabel'] }}" :placeholder="mode === 'paid' ? {{ Js::from(__('Beli tiket')) }} : {{ Js::from(__('Pesan tiket')) }}"></label>
         </div>
-        <label class="field"><span>Catatan untuk pemesan</span><textarea name="note" rows="3" maxlength="2000">{{ $config['note'] }}</textarea></label>
-        <div class="form-actions"><button class="btn primary" type="submit">Simpan</button></div>
+        <label class="field"><span>{{ __('Catatan untuk pemesan') }}</span><textarea name="note" rows="3" maxlength="2000">{{ $config['note'] }}</textarea></label>
+        <div class="form-actions"><button class="btn primary" type="submit">{{ __('Simpan') }}</button></div>
       </form>
     </div>
 
     <div>
       <section class="card">
-        <h3 class="tight">Ringkasan</h3>
+        <h3 class="tight">{{ __('Ringkasan') }}</h3>
         <div class="stat-row">
-          <div><strong>{{ $totalSold }}</strong><span>dari {{ $totalCap }} kursi</span></div>
-          <div><strong>{{ $totalInside }}</strong><span>sudah masuk</span></div>
-          @if ($config['mode'] === 'paid' || $totalAmount > 0)<div class="wide"><strong>{{ \App\Support\Ticketing::rupiah($totalAmount) }}</strong><span>pendapatan</span></div>@endif
+          <div><strong>{{ $totalSold }}</strong><span>{{ __('dari') }} {{ $totalCap }} {{ __('kursi') }}</span></div>
+          <div><strong>{{ $totalInside }}</strong><span>{{ __('sudah masuk') }}</span></div>
+          @if ($config['mode'] === 'paid' || $totalAmount > 0)<div class="wide"><strong>{{ \App\Support\Ticketing::rupiah($totalAmount) }}</strong><span>{{ __('pendapatan') }}</span></div>@endif
         </div>
         @if ($summary['rows'])
           <table class="mini-table">
@@ -119,14 +119,14 @@
             </tbody>
           </table>
         @endif
-        @if ($summary['pending'])<p class="muted small">{{ $summary['pending'] }} kursi sedang ditahan menunggu pembayaran.</p>@endif
+        @if ($summary['pending'])<p class="muted small">{{ $summary['pending'] }} {{ __('kursi sedang ditahan menunggu pembayaran.') }}</p>@endif
       </section>
 
       @if ($layout)
         <section class="card">
-          <h3 class="tight">Kursi terisi</h3>
+          <h3 class="tight">{{ __('Kursi terisi') }}</h3>
           <div class="admin-seatmap">
-            <div class="venue-stage">{{ $layout['stage'] ?: 'Panggung' }}</div>
+            <div class="venue-stage">{{ $layout['stage'] ?: __('Panggung') }}</div>
             <div class="venue-scroll">
               <div class="venue-grid small-grid" style="--cols: {{ $layout['cols'] }}">
                 @foreach ($grid as $row)
@@ -151,14 +151,14 @@
 
   <section class="card">
     <div class="orders-head">
-      <h3 class="tight">Pesanan</h3>
+      <h3 class="tight">{{ __('Pesanan') }}</h3>
       <form method="GET" class="inline-form">
         <select name="status" onchange="this.form.submit()">
-          <option value="">Semua status</option>
-          @foreach (\App\Support\Ticketing::STATUS_LABELS as $k => $label)<option value="{{ $k }}" @selected($status === $k)>{{ $label }}</option>@endforeach
+          <option value="">{{ __('Semua status') }}</option>
+          @foreach (\App\Support\Ticketing::STATUS_LABELS as $k => $label)<option value="{{ $k }}" @selected($status === $k)>{{ __($label) }}</option>@endforeach
         </select>
-        <input name="q" value="{{ $search }}" placeholder="Cari kode, nama, email, HP">
-        <button class="btn small" type="submit">Cari</button>
+        <input name="q" value="{{ $search }}" placeholder="{{ __('Cari kode, nama, email, HP') }}">
+        <button class="btn small" type="submit">{{ __('Cari') }}</button>
       </form>
     </div>
 
@@ -169,7 +169,7 @@
             <div class="order-title"><strong>{{ $o->name }}</strong><span class="status-chip s-{{ $o->status }}">{{ $o->statusLabel() }}</span></div>
             <p class="order-meta">
               <span>{{ $o->code }}</span>
-              <span>Kursi {{ $o->seatList() }}</span>
+              <span>{{ __('Kursi') }} {{ $o->seatList() }}</span>
               @if ($o->total > 0)<span>{{ \App\Support\Ticketing::rupiah($o->total) }}</span>@endif
             </p>
             <p class="order-meta faint">
@@ -179,30 +179,30 @@
             </p>
           </div>
           <details class="more">
-            <summary class="btn small ghost" aria-label="Lainnya">•••</summary>
+            <summary class="btn small ghost" aria-label="{{ __('Lainnya') }}">•••</summary>
             <div class="more-menu">
-              <a href="{{ $o->url() }}" target="_blank" rel="noopener">Lihat e-tiket</a>
+              <a href="{{ $o->url() }}" target="_blank" rel="noopener">{{ __('Lihat e-tiket') }}</a>
               @if ($o->isValid())
-                <form method="POST" action="{{ route('admin.orders.resend', $o) }}">@csrf<button type="submit">Kirim ulang e-tiket</button></form>
+                <form method="POST" action="{{ route('admin.orders.resend', $o) }}">@csrf<button type="submit">{{ __('Kirim ulang e-tiket') }}</button></form>
               @endif
               @if (in_array($o->status, ['pending', 'paid', 'confirmed'], true))
-                <form method="POST" action="{{ route('admin.orders.cancel', $o) }}" onsubmit="return confirm('Batalkan pesanan {{ $o->code }}? Kursi akan dilepas.{{ $o->status === 'paid' ? ' Pengembalian dana dilakukan manual.' : '' }}')">
-                  @csrf<button type="submit" class="danger">Batalkan</button>
+                <form method="POST" action="{{ route('admin.orders.cancel', $o) }}" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan :code? Kursi akan dilepas.', ['code' => $o->code]) . ($o->status === 'paid' ? ' ' . __('Pengembalian dana dilakukan manual.') : '')) }})">
+                  @csrf<button type="submit" class="danger">{{ __('Batalkan') }}</button>
                 </form>
               @endif
             </div>
           </details>
         </article>
       @empty
-        <p class="empty">Belum ada pesanan.</p>
+        <p class="empty">{{ __('Belum ada pesanan.') }}</p>
       @endforelse
     </div>
 
     @if ($orders->hasPages())
       <nav class="pager">
-        @if ($orders->previousPageUrl())<a class="btn small ghost" href="{{ $orders->previousPageUrl() }}">Sebelumnya</a>@endif
-        <span class="muted small">Halaman {{ $orders->currentPage() }} dari {{ $orders->lastPage() }}</span>
-        @if ($orders->nextPageUrl())<a class="btn small ghost" href="{{ $orders->nextPageUrl() }}">Berikutnya</a>@endif
+        @if ($orders->previousPageUrl())<a class="btn small ghost" href="{{ $orders->previousPageUrl() }}">{{ __('Sebelumnya') }}</a>@endif
+        <span class="muted small">{{ __('Halaman') }} {{ $orders->currentPage() }} {{ __('dari') }} {{ $orders->lastPage() }}</span>
+        @if ($orders->nextPageUrl())<a class="btn small ghost" href="{{ $orders->nextPageUrl() }}">{{ __('Berikutnya') }}</a>@endif
       </nav>
     @endif
   </section>

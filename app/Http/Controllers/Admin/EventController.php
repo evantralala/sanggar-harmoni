@@ -24,8 +24,8 @@ class EventController extends Controller
     public function store(Request $request)
     {
         $request->validate(['name' => ['required', 'string', 'max:120']], [
-            'name.required' => 'Nama event wajib diisi.',
-            'name.max' => 'Nama event maksimal 120 karakter.',
+            'name.required' => __('Nama event wajib diisi.'),
+            'name.max' => __('Nama event maksimal 120 karakter.'),
         ]);
 
         $from = $request->input('from', 'blank');
@@ -35,13 +35,13 @@ class EventController extends Controller
         } elseif (is_string($from) && str_starts_with($from, 'tpl:')) {
             $data = ConcertDefaults::template(substr($from, 4));
             if (!$data) {
-                return back()->withErrors(['from' => 'Template tidak ditemukan.'])->withInput();
+                return back()->withErrors(['from' => __('Template tidak ditemukan.')])->withInput();
             }
             $data = Concert::withIdentity($data);
         } else {
             $source = Concert::query()->find((int) $from);
             if (!$source) {
-                return back()->withErrors(['from' => 'Event sumber tidak ditemukan.']);
+                return back()->withErrors(['from' => __('Event sumber tidak ditemukan.')]);
             }
             $data = $source->content();
         }
@@ -52,7 +52,7 @@ class EventController extends Controller
             'is_live' => false,
         ]);
 
-        return redirect()->route('admin.edit', $event)->with('status', 'Event dibuat. Belum tayang sampai kamu tekan Tayangkan.');
+        return redirect()->route('admin.edit', $event)->with('status', __('Event dibuat. Belum tayang sampai kamu tekan Tayangkan.'));
     }
 
     public function publish(Request $request, Concert $concert)
@@ -67,16 +67,16 @@ class EventController extends Controller
         });
 
         if ($request->expectsJson()) {
-            return response()->json(['message' => 'Sudah tayang', 'live' => true, 'unpublished' => false]);
+            return response()->json(['message' => __('Sudah tayang'), 'live' => true, 'unpublished' => false]);
         }
-        return back()->with('status', '"' . $concert->label() . '" sekarang tayang.');
+        return back()->with('status', __('":name" sekarang tayang.', ['name' => $concert->label()]));
     }
 
     public function unpublish(Concert $concert)
     {
         $concert->forceFill(['is_live' => false])->save();
 
-        return back()->with('status', '"' . $concert->label() . '" tidak lagi tayang. Website menampilkan Segera hadir.');
+        return back()->with('status', __('":name" tidak lagi tayang. Website menampilkan Segera hadir.', ['name' => $concert->label()]));
     }
 
     public function qr(Request $request, string $format)
@@ -123,14 +123,14 @@ class EventController extends Controller
     public function destroy(Concert $concert)
     {
         if ($concert->is_live) {
-            return back()->withErrors(['event' => 'Event yang sedang tayang tidak bisa dihapus. Hentikan tayang dulu.']);
+            return back()->withErrors(['event' => __('Event yang sedang tayang tidak bisa dihapus. Hentikan tayang dulu.')]);
         }
         if ($concert->orders()->whereIn('status', ['paid', 'confirmed'])->exists()) {
-            return back()->withErrors(['event' => 'Event ini punya pesanan tiket. Batalkan semua pesanan dulu.']);
+            return back()->withErrors(['event' => __('Event ini punya pesanan tiket. Batalkan semua pesanan dulu.')]);
         }
         $name = $concert->label();
         $concert->delete();
 
-        return redirect()->route('admin.events')->with('status', '"' . $name . '" dihapus.');
+        return redirect()->route('admin.events')->with('status', __('":name" dihapus.', ['name' => $name]));
     }
 }

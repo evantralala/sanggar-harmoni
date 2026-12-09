@@ -3,7 +3,7 @@
   $light = \App\Support\ConcertDefaults::isLight($t['bg']);
 @endphp
 <!DOCTYPE html>
-<html lang="id" style="color-scheme: {{ $light ? 'light' : 'dark' }}">
+<html lang="{{ app()->getLocale() }}" style="color-scheme: {{ $light ? 'light' : 'dark' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,12 +36,13 @@
   <header class="tk-top">
     <a class="tk-brand" href="{{ route('home') }}">
       @if (!empty($meta['logo']))
-        <img src="{{ $meta['logo'] }}" alt="{{ $meta['brandName'] ?: 'Beranda' }}">
+        <img src="{{ $meta['logo'] }}" alt="{{ $meta['brandName'] ?: __('Beranda') }}">
       @else
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l1.9 7.1 7.1 1.9-7.1 1.9L12 19.5l-1.9-7.1-7.1-1.9 7.1-1.9z" fill="currentColor"/></svg>
         <span>{{ ($meta['brandName'] ?? '') ?: config('app.name') }}</span>
       @endif
     </a>
+    @include('partials.lang-switch')
   </header>
   <main class="tk-wrap">
     @yield('body')

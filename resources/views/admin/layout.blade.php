@@ -3,14 +3,14 @@
   $isLight = \App\Support\ConcertDefaults::isLight($t['bg']);
 @endphp
 <!DOCTYPE html>
-<html lang="id" style="color-scheme: {{ $isLight ? 'light' : 'dark' }}">
+<html lang="{{ app()->getLocale() }}" style="color-scheme: {{ $isLight ? 'light' : 'dark' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="{{ $t['bg'] }}">
-  <title>@yield('title', 'Admin') | {{ config('app.name') }}</title>
+  <title>@yield('title', __('Admin')) | {{ config('app.name') }}</title>
   @php
     $fav = $favicon ?? null;
     if ($fav === null) {
@@ -37,6 +37,12 @@
     }
   </style>
   <link rel="stylesheet" href="{{ asset('assets/admin/admin.css') }}?v={{ filemtime(public_path('assets/admin/admin.css')) }}">
+  <script>
+    window.I18N = @json(\App\Support\Lang::js('admin'));
+    window.t = function (key, rep) {
+      return String(window.I18N[key] || key).replace(/:(\w+)/g, function (m, k) { return rep && k in rep ? rep[k] : m; });
+    };
+  </script>
   @stack('head')
 </head>
 <body>

@@ -72,7 +72,7 @@ class Ticketing
     public static function buttonLabel(array $config): string
     {
         if ($config['buttonLabel'] !== '') return $config['buttonLabel'];
-        return $config['mode'] === 'paid' ? 'Beli tiket' : 'Pesan tiket';
+        return $config['mode'] === 'paid' ? __('Beli tiket') : __('Pesan tiket');
     }
 
     public static function rupiah(int $amount): string

@@ -1,9 +1,9 @@
 @extends('tickets.layout')
-@section('title', 'Tiket')
+@section('title', __('Tiket'))
 @section('body')
   <div class="tk-empty">
-    <em>Tiket belum tersedia</em>
-    <p>Pemesanan tiket sedang ditutup.</p>
-    <a class="tk-btn ghost" href="{{ route('home') }}">Kembali ke halaman acara</a>
+    <em>{{ __('Tiket belum tersedia') }}</em>
+    <p>{{ __('Pemesanan tiket sedang ditutup.') }}</p>
+    <a class="tk-btn ghost" href="{{ route('home') }}">{{ __('Kembali ke halaman acara') }}</a>
   </div>
 @endsection

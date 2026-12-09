@@ -489,3 +489,18 @@ h3.tight { margin: 0 0 10px; }
 .result.ok { background: color-mix(in srgb, var(--ok) 22%, transparent); border: 1px solid color-mix(in srgb, var(--ok) 60%, transparent); }
 .result.bad { background: color-mix(in srgb, var(--danger) 20%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 60%, transparent); }
 .result small { color: var(--muted); }
+.lang-switch { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line, color-mix(in srgb, var(--ink) 18%, transparent)); font: 600 11px/1 "Inter", sans-serif; letter-spacing: .04em; }
+.lang-switch a { color: inherit; text-decoration: none; padding: 7px 9px; border-radius: 999px; opacity: .6; }
+.lang-switch a.on { opacity: 1; background: var(--accent); color: var(--on-accent); }
+.lang-switch a:hover { opacity: 1; }
+.login-lang { position: fixed; top: 16px; right: 16px; z-index: 2; }
+.top-actions .btn { white-space: nowrap; }
+.top-actions .lang-switch { flex: none; }
+@media (max-width: 560px) {
+  .top-actions { gap: 6px; }
+  .top-actions .btn.small { padding: 0 9px; }
+  .top-actions .lang-switch a { padding: 7px 7px; }
+  .app-name svg { display: none; }
+}
+.top-actions { flex: none; }
+.top-left { min-width: 0; }

@@ -1,1 +1,1 @@
-@include('errors.layout', ['code' => $exception->getStatusCode(), 'title' => 'Permintaan tidak bisa diproses', 'message' => 'Coba kembali ke halaman sebelumnya.'])
+@include('errors.layout', ['code' => $exception->getStatusCode(), 'title' => __('Permintaan tidak bisa diproses'), 'message' => __('Coba kembali ke halaman sebelumnya.')])

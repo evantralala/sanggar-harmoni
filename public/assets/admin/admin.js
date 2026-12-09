@@ -87,30 +87,30 @@ window.concertAdmin = function () {
     },
 
     add(list, item) { list.push(keyify(JSON.parse(JSON.stringify(item)))); },
-    remove(list, i, what = "item ini") { if (confirm(`Hapus ${what}?`)) list.splice(i, 1); },
+    remove(list, i, what = t("item ini")) { if (confirm(t("Hapus :what?", { what }))) list.splice(i, 1); },
     duplicate(list, i) { list.splice(i + 1, 0, keyify(strip(JSON.parse(JSON.stringify(list[i]))))); },
 
     bulkAdd(g) {
       const lines = String(g._bulk || "").split("\n").map((l) => l.trim()).filter(Boolean);
       lines.forEach((l) => g.people.push(keyify({ name: l.replace(/\s*\*$/, ""), photo: "", leader: /\*$/.test(l), })));
       g._bulk = "";
-      if (lines.length) this.flash(`${lines.length} anggota ditambahkan. Jangan lupa Simpan.`, "ok");
+      if (lines.length) this.flash(t(":n anggota ditambahkan. Jangan lupa Simpan.", { n: lines.length }), "ok");
     },
 
     sectionName(k) {
       return {
-        rules: "Tata Tertib", program: "Program", about: "Tentang Karya", songs: "Lagu & Makna",
-        composer: "Komposer", choir: "Profil Choir", conductor: "Konduktor", soloists: "Solois",
-        members: "Anggota Choir", accompanists: "Pengiring",
+        rules: t("Tata Tertib"), program: t("Program"), about: t("Tentang Karya"), songs: t("Lagu & Makna"),
+        composer: t("Komposer"), choir: t("Profil Choir"), conductor: t("Konduktor"), soloists: t("Solois"),
+        members: t("Anggota Choir"), accompanists: t("Pengiring"),
       }[k] || k;
     },
     optKeys(s) { return Object.keys(s.options || {}).filter((k) => k !== "_k"); },
     optionLabel(name) {
       return {
-        showNumbers: "Nomor urut", showComposer: "Nama komposer", showPerformer: "Nama pengisi",
-        showNumber: "Nomor lagu", showKind: "Jenis & suara (Chorus, SATB)", showTranslation: "Terjemahan",
-        showScripture: "Sumber / keterangan", showNotes: "Catatan makna", showPhoto: "Foto", showYears: "Tahun hidup",
-        showBio: "Bio", showPhotos: "Foto", showCount: "Jumlah orang (label otomatis)",
+        showNumbers: t("Nomor urut"), showComposer: t("Nama komposer"), showPerformer: t("Nama pengisi"),
+        showNumber: t("Nomor lagu"), showKind: t("Jenis & suara (Chorus, SATB)"), showTranslation: t("Terjemahan"),
+        showScripture: t("Sumber / keterangan"), showNotes: t("Catatan makna"), showPhoto: t("Foto"), showYears: t("Tahun hidup"),
+        showBio: t("Bio"), showPhotos: t("Foto"), showCount: t("Jumlah orang (label otomatis)"),
       }[name] || name;
     },
     nameTitled(k) { return ["composer", "choir", "conductor"].includes(k); },
@@ -140,20 +140,20 @@ window.concertAdmin = function () {
     iconFg() { return this.data.theme.iconOwnColor ? this.data.theme.iconColor : this.data.theme.accent; },
 
     async saveTheme() {
-      const label = (prompt("Nama tema:", "") || "").trim();
+      const label = (prompt(t("Nama tema:"), "") || "").trim();
       if (!label) return;
       const res = await this.post(this.urls.themeSave, { label: label.slice(0, 40), theme: strip(this.data.theme) });
       if (res.ok) {
         this.customThemes = res.body.themes;
         this.data.theme.preset = res.body.id;
         this.flash(`Tema "${label}" tersimpan.`, "ok");
-      } else this.flash(res.body.message || "Tema gagal disimpan.", "error");
+      } else this.flash(res.body.message || t("Tema gagal disimpan."), "error");
     },
     async deleteTheme(p) {
-      if (!confirm(`Hapus tema "${p.label}"? Event yang sudah memakai tema ini tidak berubah.`)) return;
+      if (!confirm(t("Hapus tema \":name\"? Event yang sudah memakai tema ini tidak berubah.", { name: p.label }))) return;
       const res = await this.post(this.urls.themeDelete.replace("__ID__", p.id), {});
       if (res.ok) { this.customThemes = res.body.themes; if (this.data.theme.preset === p.id) this.markCustom(); }
-      else this.flash(res.body.message || "Gagal menghapus tema.", "error");
+      else this.flash(res.body.message || t("Gagal menghapus tema."), "error");
     },
     markCustom() { this.data.theme.preset = "custom"; },
     loadFont(name) {
@@ -213,13 +213,13 @@ window.concertAdmin = function () {
         try { res = JSON.parse(xhr.responseText); } catch (e) {}
         if (xhr.status >= 200 && xhr.status < 300 && res.url) {
           obj[field] = res.url;
-          this.flash(res.warning || "File terupload. Jangan lupa Simpan.", res.warning ? "warn" : "ok");
+          this.flash(res.warning || t("File terupload. Jangan lupa Simpan."), res.warning ? "warn" : "ok");
         } else {
-          const msg = (res.errors && Object.values(res.errors)[0][0]) || res.message || "Upload gagal.";
-          this.flash(xhr.status === 413 ? "File terlalu besar untuk server." : msg, "error");
+          const msg = (res.errors && Object.values(res.errors)[0][0]) || res.message || t("Upload gagal.");
+          this.flash(xhr.status === 413 ? t("File terlalu besar untuk server.") : msg, "error");
         }
       };
-      xhr.onerror = () => { delete this.progress[id]; this.flash("Upload gagal, cek koneksi.", "error"); };
+      xhr.onerror = () => { delete this.progress[id]; this.flash(t("Upload gagal, cek koneksi."), "error"); };
       xhr.send(fd);
     },
     busy(obj, field) { return this.progress[obj._k + field] !== undefined; },
@@ -234,11 +234,11 @@ window.concertAdmin = function () {
         });
         const out = await res.json().catch(() => ({}));
         if (res.status === 419 || res.status === 401) {
-          return { ok: false, body: { message: "Sesi login habis. Muat ulang halaman lalu login lagi (perubahan belum tersimpan)." } };
+          return { ok: false, body: { message: t("Sesi login habis. Muat ulang halaman lalu login lagi (perubahan belum tersimpan).") } };
         }
         return { ok: res.ok, body: out };
       } catch (e) {
-        return { ok: false, body: { message: "Gagal terhubung, cek koneksi internet." } };
+        return { ok: false, body: { message: t("Gagal terhubung, cek koneksi internet.") } };
       }
     },
 
@@ -247,11 +247,11 @@ window.concertAdmin = function () {
       this.saving = true;
       try {
         const res = await this.post(this.urls.save, { name: this.name, data: strip(this.data) });
-        if (!res.ok) { this.flash(res.body.message || "Gagal menyimpan.", "error"); return false; }
+        if (!res.ok) { this.flash(res.body.message || t("Gagal menyimpan."), "error"); return false; }
         this.live = res.body.live;
         this.unpublished = res.body.unpublished;
         this.$nextTick(() => { this.dirty = false; });
-        this.flash(`Tersimpan pukul ${res.body.savedAt}`, "ok");
+        this.flash(t("Tersimpan pukul :time", { time: res.body.savedAt }), "ok");
         return true;
       } finally {
         this.saving = false;
@@ -267,16 +267,16 @@ window.concertAdmin = function () {
 
     async publish() {
       if (this.publishing) return;
-      const q = this.live ? "Tayangkan perubahan ke penonton?" : "Tayangkan event ini? Event yang sedang tayang akan diganti.";
+      const q = this.live ? t("Tayangkan perubahan ke penonton?") : t("Tayangkan event ini? Event yang sedang tayang akan diganti.");
       if (!confirm(q)) return;
       if (this.dirty && !(await this.save())) return;
       this.publishing = true;
       try {
         const res = await this.post(this.urls.publish, {});
-        if (!res.ok) { this.flash(res.body.message || "Gagal menayangkan.", "error"); return; }
+        if (!res.ok) { this.flash(res.body.message || t("Gagal menayangkan."), "error"); return; }
         this.live = true;
         this.unpublished = false;
-        this.flash("Sudah tayang.", "ok");
+        this.flash(t("Sudah tayang."), "ok");
       } finally {
         this.publishing = false;
       }
@@ -284,9 +284,9 @@ window.concertAdmin = function () {
 
     statusText() {
       if (this.status) return this.status;
-      if (this.dirty) return "Belum disimpan";
-      if (!this.live) return "Draft, belum tayang";
-      return this.unpublished ? "Tersimpan, belum tayang" : "Sudah tayang";
+      if (this.dirty) return t("Belum disimpan");
+      if (!this.live) return t("Draft, belum tayang");
+      return this.unpublished ? t("Tersimpan, belum tayang") : t("Sudah tayang");
     },
     statusClass() {
       if (this.status) return this.statusType;
@@ -295,7 +295,7 @@ window.concertAdmin = function () {
     },
 
     confirmSubmit(e, question) {
-      const lose = this.dirty ? "\n\nPerubahan yang belum disimpan akan hilang." : "";
+      const lose = this.dirty ? "\n\n" + t("Perubahan yang belum disimpan akan hilang.") : "";
       if (!confirm(question + lose)) { e.preventDefault(); return; }
       this.dirty = false;
     },

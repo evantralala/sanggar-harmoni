@@ -18,7 +18,7 @@ class TicketMail extends Mailable
         $c = $this->order->concert->publishedContent();
         $title = trim($c['meta']['title'] . ' ' . $c['meta']['titleAccent']) ?: $this->order->concert->label();
 
-        return new Envelope(subject: 'E-tiket ' . $title . ' (' . $this->order->code . ')');
+        return new Envelope(subject: __('E-tiket :title (:code)', ['title' => $title, 'code' => $this->order->code]));
     }
 
     public function content(): Content

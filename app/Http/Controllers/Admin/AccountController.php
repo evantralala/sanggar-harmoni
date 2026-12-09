@@ -34,17 +34,17 @@ class AccountController extends Controller
             'current_password' => ['required', 'current_password'],
             'password' => ['nullable', 'confirmed', Password::min(8)],
         ], [
-            'username.required' => 'Username wajib diisi.',
-            'username.min' => 'Username minimal 3 karakter.',
-            'username.regex' => 'Username hanya boleh huruf kecil, angka, titik, dan garis bawah.',
-            'username.unique' => 'Username sudah dipakai.',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.unique' => 'Email sudah dipakai.',
-            'current_password.required' => 'Isi password sekarang.',
-            'current_password.current_password' => 'Password sekarang salah.',
-            'password.confirmed' => 'Ulangi password tidak sama.',
-            'password.min' => 'Password minimal 8 karakter.',
+            'username.required' => __('Username wajib diisi.'),
+            'username.min' => __('Username minimal 3 karakter.'),
+            'username.regex' => __('Username hanya boleh huruf kecil, angka, titik, dan garis bawah.'),
+            'username.unique' => __('Username sudah dipakai.'),
+            'email.required' => __('Email wajib diisi.'),
+            'email.email' => __('Format email tidak valid.'),
+            'email.unique' => __('Email sudah dipakai.'),
+            'current_password.required' => __('Isi password sekarang.'),
+            'current_password.current_password' => __('Password sekarang salah.'),
+            'password.confirmed' => __('Ulangi password tidak sama.'),
+            'password.min' => __('Password minimal 8 karakter.'),
         ]);
 
         $user->forceFill(['username' => $request->input('username'), 'email' => $request->input('email')]);
@@ -56,6 +56,6 @@ class AccountController extends Controller
         }
         $user->save();
 
-        return redirect()->route('admin.account')->with('status', 'Akun tersimpan.');
+        return redirect()->route('admin.account')->with('status', __('Akun tersimpan.'));
     }
 }
