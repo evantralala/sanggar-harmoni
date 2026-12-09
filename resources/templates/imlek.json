@@ -1,0 +1,384 @@
+{
+  "theme": {
+    "preset": "imlek-merah",
+    "bg": "#5e0b10",
+    "bgSoft": "#6a0d13",
+    "card": "#791119",
+    "ink": "#fff3dc",
+    "accent": "#f2c14e",
+    "headingFont": "Marcellus",
+    "bodyFont": "Lora",
+    "accentFont": "Cormorant Garamond",
+    "ornament": "imlek",
+    "sparkles": true,
+    "grain": true,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#5e0b10",
+    "iconColor": "#f2c14e"
+  },
+  "meta": {
+    "brandName": "Sanggar Harmoni",
+    "logo": "",
+    "presenter": "Sanggar Harmoni mempersembahkan",
+    "title": "Sambut Musim Semi,",
+    "titleAccent": "Penuh Berkah",
+    "subtitle": "Perayaan Imlek 2578 Kongzili",
+    "date": "Sabtu, 13 Februari 2027",
+    "time": "18.00 WIB",
+    "doorsOpen": "Open gate 17.30 WIB",
+    "startAt": "2027-02-13T18:00",
+    "durationMinutes": 180,
+    "venue": "Gedung Serbaguna Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "none",
+    "video": "",
+    "youtubeUrl": "",
+    "poster": "",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Tata Tertib",
+      "eyebrow": "Mohon diperhatikan",
+      "title": "Tata Tertib",
+      "titleAccent": "Tamu",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Susunan Acara",
+      "eyebrow": "",
+      "title": "Susunan",
+      "titleAccent": "Acara",
+      "options": {
+        "showComposer": false,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Tentang Acara",
+      "eyebrow": "Gong Xi Fa Cai",
+      "title": "Tahun baru,",
+      "titleAccent": "harapan baru",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Lagu",
+      "eyebrow": "",
+      "title": "Lagu",
+      "titleAccent": "Malam Ini",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": true,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": false,
+      "navLabel": "Komposer",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Tentang Kami",
+      "eyebrow": "Tentang",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": false,
+      "navLabel": "Konduktor",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Pengisi Acara",
+      "eyebrow": "",
+      "title": "Pengisi",
+      "titleAccent": "Acara",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": false,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": false,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Area barongsai",
+      "text": "Mohon beri ruang saat barongsai berkeliling dan dampingi anak-anak agar tidak terlalu dekat."
+    },
+    {
+      "title": "Angpao untuk anak-anak",
+      "text": "Angpao dibagikan di meja panitia setelah pertunjukan barongsai. Satu angpao untuk setiap anak."
+    },
+    {
+      "title": "Ponsel dalam mode senyap",
+      "text": "Terutama saat sambutan dan penampilan musik."
+    },
+    {
+      "title": "Area foto",
+      "text": "Silakan berfoto di photo booth lampion dekat pintu masuk."
+    },
+    {
+      "title": "Hidangan",
+      "text": "Makan malam bersama disajikan setelah sambutan. Ambil secukupnya agar semua kebagian."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Pembukaan",
+      "time": "18.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "Pertunjukan barongsai",
+          "composer": "",
+          "performer": "Grup Barongsai Naga Emas"
+        },
+        {
+          "no": "2",
+          "title": "Sambutan",
+          "composer": "",
+          "performer": "Perwakilan Sanggar Harmoni"
+        },
+        {
+          "no": "3",
+          "title": "Pembagian angpao untuk anak-anak",
+          "composer": "",
+          "performer": "Panitia"
+        }
+      ]
+    },
+    {
+      "type": "intermission",
+      "title": "Makan malam bersama",
+      "time": "45 menit",
+      "showTime": true
+    },
+    {
+      "type": "session",
+      "title": "Malam Musim Semi",
+      "time": "19.15 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "4",
+          "title": "Lagu-lagu Imlek",
+          "composer": "",
+          "performer": "Harmoni Choir"
+        },
+        {
+          "no": "5",
+          "title": "Permainan guzheng",
+          "composer": "",
+          "performer": "Melinda Tan (Guzheng)"
+        },
+        {
+          "no": "6",
+          "title": "Pengundian doorprize",
+          "composer": "",
+          "performer": "Dimas Pratama (Pembawa acara)"
+        },
+        {
+          "no": "7",
+          "title": "Foto bersama",
+          "composer": "",
+          "performer": "Seluruh tamu"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Imlek menandai datangnya musim semi dan tahun yang baru. Keluarga berkumpul, rumah dihias lampion merah, dan semua orang saling mendoakan kesehatan serta rezeki.\n\nMalam ini kami ingin merayakannya bersama Anda: barongsai, musik, makan malam, dan angpao untuk anak-anak.\n\nGong Xi Fa Cai. Semoga tahun yang baru membawa banyak kebaikan."
+  },
+  "songs": [
+    {
+      "session": "Lagu Malam Ini",
+      "items": [
+        {
+          "no": "1",
+          "type": "",
+          "voice": "",
+          "title": "Mo Li Hua (Bunga Melati)",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Lagu rakyat Tiongkok",
+          "notes": "Lagu rakyat tentang keharuman bunga melati. Salah satu lagu Tiongkok yang paling dikenal di dunia dan sering dibawakan di acara resmi."
+        },
+        {
+          "no": "2",
+          "type": "",
+          "voice": "",
+          "title": "Gong Xi Gong Xi",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Chen Gexin (1945)",
+          "notes": "Lagu ucapan selamat tahun baru yang hampir selalu terdengar saat Imlek. Aslinya ditulis untuk merayakan datangnya musim semi setelah masa sulit."
+        },
+        {
+          "no": "3",
+          "type": "",
+          "voice": "",
+          "title": "Yue Liang Dai Biao Wo De Xin",
+          "lyrics": "",
+          "translation": "",
+          "scripture": "Dipopulerkan Teresa Teng (1977)",
+          "notes": "Bulan Mewakili Hatiku. Lagu cinta yang lembut dan dikenal lintas generasi."
+        }
+      ]
+    }
+  ],
+  "composers": [],
+  "choir": {
+    "name": "Harmoni Choir",
+    "photo": "",
+    "bio": "Harmoni Choir mulai berlatih pada 2019 sebagai kelompok kecil yang bertemu setiap Sabtu sore. Sekarang anggota kami tiga puluh orang, dari mahasiswa sampai karyawan kantor.\n\nKami menyiapkan konser ini sejak Juli bersama konduktor, empat solois, dan sebelas pemusik. Terima kasih sudah datang."
+  },
+  "conductors": [],
+  "soloists": [
+    {
+      "name": "Grup Barongsai Naga Emas",
+      "role": "Barongsai",
+      "photo": "",
+      "bio": "Membuka acara dengan tarian barongsai diiringi tambur dan simbal."
+    },
+    {
+      "name": "Melinda Tan",
+      "role": "Guzheng",
+      "photo": "",
+      "bio": "Membawakan lagu-lagu Imlek dengan kecapi Tiongkok di bagian kedua acara."
+    },
+    {
+      "name": "Harmoni Choir",
+      "role": "Paduan suara",
+      "photo": "",
+      "bio": "Membawakan lagu-lagu Imlek di bagian kedua acara."
+    },
+    {
+      "name": "Dimas Pratama",
+      "role": "Pembawa acara",
+      "photo": "",
+      "bio": "Memandu acara dan pengundian doorprize."
+    }
+  ],
+  "members": [],
+  "accompanists": [],
+  "footer": {
+    "greeting": "Gong Xi Fa Cai. Semoga tahun yang baru membawa kesehatan dan rezeki.",
+    "copyright": "© 2027 Sanggar Harmoni",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "YouTube",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "@sanggarharmoni",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      },
+      {
+        "label": "Email",
+        "value": "halo@example.com",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Kedai Senja",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  }
+}

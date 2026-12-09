@@ -7,7 +7,7 @@ susunan acara, lagu beserta lirik dan maknanya, serta profil para pengisi acara.
 menyentuh kode. Tampilan dirancang untuk HP lebih dulu (mobile-first).
 
 > **English summary.** Sanggar Harmoni is a reusable, mobile-first one-page event site with its own admin CMS, built with
-> Laravel 12. One live event at a time with drafts, preview and publish, six seasonal themes with SVG ornaments,
+> Laravel 12. One live event at a time with drafts, preview and publish, seven seasonal themes with SVG ornaments,
 > custom themes and tab icons, event templates, revision history, a built-in QR code generator, email OTP password
 > reset, and optional ticketing: editable seat maps with categories and prices, free or paid orders through
 > Midtrans Snap, QR e-tickets, and camera check-in. No Node.js build step. 38 automated tests.
@@ -42,11 +42,11 @@ rekaan; identitas penyelenggara aslinya tidak disertakan.
 - **Isi halaman lengkap**: hero video (MP4 atau YouTube) dan poster, tata tertib, program per sesi, tentang acara,
   lagu dan makna (lirik bisa dibuka-tutup), komposer, choir, konduktor, solois, anggota per suara, pengiring,
   kontak, media sosial, dan sponsor. Section bisa diurutkan (seret) dan disembunyikan.
-- **6 tema bawaan** dengan ornamen SVG: Natal emas, Natal merah, Lebaran zamrud, Paskah terang, Anniversary Jepang,
-  Merdeka. Warna, font, ornamen, dan kekuatan ornamen bisa diubah lalu disimpan sebagai **Tema saya**.
-- **Ikon tab** mengikuti ornamen tema (bintang, ketupat, salib, lentera, bendera), atau pilih bentuk, warna, dan gambar sendiri.
-- **6 template event** siap pakai: Konser Natal Messiah, Konser Lagu Natal, Halalbihalal Lebaran, Konser Paskah,
-  Konser Kemerdekaan, Anniversary.
+- **7 tema bawaan** dengan ornamen SVG: Natal emas, Natal merah, Lebaran zamrud, Paskah terang, Anniversary Jepang,
+  Merdeka, Imlek merah. Warna, font, ornamen, dan kekuatan ornamen bisa diubah lalu disimpan sebagai **Tema saya**.
+- **Ikon tab** mengikuti ornamen tema (bintang, ketupat, salib, lentera, bendera, bunga mei), atau pilih bentuk, warna, dan gambar sendiri.
+- **7 template event** siap pakai: Konser Natal Messiah, Konser Lagu Natal, Halalbihalal Lebaran, Konser Paskah,
+  Konser Kemerdekaan, Anniversary, Perayaan Imlek.
 - **Riwayat**: 30 simpanan terakhir per event, bisa dipulihkan.
 - **Tiket dan pilih kursi** (bisa dinyalakan per event): denah grid yang bisa diedit, kategori dan harga, gratis atau
   berbayar lewat Midtrans, e-tiket ber-QR lewat email, daftar pesanan, unduh CSV, dan check-in dengan kamera.
@@ -127,7 +127,7 @@ app/Http/Controllers                     halaman penonton, tiket, dan admin (log
                                          event, editor, denah, tiket, check-in)
 app/Mail                                 email kode lupa password dan e-tiket
 app/Console/Commands                     admin:akun dan event:template
-resources/templates/*.json               6 template event
+resources/templates/*.json               7 template event
 resources/views                          halaman penonton, tiket, admin, email, error
 public/assets                            CSS, JS, video, poster
 tests                                    pengujian otomatis
@@ -169,7 +169,7 @@ php artisan serve
 ```
 
 Buka `http://127.0.0.1:8000` (menampilkan "Segera hadir") dan `http://127.0.0.1:8000/admin`. Seeder membuat akun admin
-dari `.env` dan menambahkan keenam template ke daftar Event sebagai draft. Tayangkan salah satunya untuk melihat
+dari `.env` dan menambahkan ketujuh template ke daftar Event sebagai draft. Tayangkan salah satunya untuk melihat
 halaman acara. Untuk mengulang dari bersih: `php artisan migrate:fresh --seed`.
 
 Kode lupa password di lokal (`MAIL_MAILER=log`) muncul di baris terakhir `storage/logs/laravel.log`.

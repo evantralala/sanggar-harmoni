@@ -39,6 +39,7 @@ class ConcertDefaults
         'paskah' => 'Konser Paskah',
         'kemerdekaan' => 'Konser Kemerdekaan',
         'anniversary' => 'Anniversary',
+        'imlek' => 'Perayaan Imlek',
     ];
 
     public static function template(string $key): ?array
@@ -57,11 +58,12 @@ class ConcertDefaults
         'paskah'  => 'Paskah',
         'jepang'  => 'Jepang',
         'merdeka' => 'Merdeka',
+        'imlek'   => 'Imlek',
         'custom'  => 'Gambar sendiri',
     ];
 
     public const ICONS = [
-        'auto' => 'Ikut ornamen', 'star' => 'Bintang', 'lebaran' => 'Ketupat', 'paskah' => 'Salib', 'jepang' => 'Lentera', 'merdeka' => 'Bendera',
+        'auto' => 'Ikut ornamen', 'star' => 'Bintang', 'lebaran' => 'Ketupat', 'paskah' => 'Salib', 'jepang' => 'Lentera', 'merdeka' => 'Bendera', 'imlek' => 'Bunga mei',
     ];
 
     public const ICON_GLYPHS = [
@@ -70,6 +72,7 @@ class ConcertDefaults
         'paskah' => '<path d="M10.8 3.5H13.2V20.5H10.8ZM6.5 7.8H17.5V10.2H6.5Z" fill="currentColor"/><path d="M18.5 13.7L20.8 14.6M14.7 17.5L15.6 19.8M9.3 17.5L8.4 19.8M5.5 13.7L3.2 14.6M5.5 8.3L3.2 7.4M9.3 4.5L8.4 2.2M14.7 4.5L15.6 2.2M18.5 8.3L20.8 7.4" stroke="currentColor" stroke-width=".9" stroke-linecap="round" opacity=".6"/>',
         'jepang' => '<path d="M12 1.5V3.5M12 21V23" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="8.5" y="3.5" width="7" height="2" rx=".6" fill="currentColor"/><rect x="8.5" y="19" width="7" height="2" rx=".6" fill="currentColor"/><path d="M8.5 5.5H15.5C19.6 7 20.6 10 20.6 12.25S19.6 17.5 15.5 19H8.5C4.4 17.5 3.4 14.5 3.4 12.25S4.4 7 8.5 5.5Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.7 9.3H18.3M5 12.25H19M5.7 15.2H18.3" stroke="currentColor" stroke-width=".8" opacity=".7"/>',
         'merdeka' => '<path d="M5 2.5V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.8 4C9 3 11 5 14.5 4.2C16.5 3.8 18 3.9 19.5 4.4V9.4C18 8.9 16.5 8.8 14.5 9.2C11 10 9 8 5.8 9Z" fill="currentColor"/><path d="M5.8 9C9 8 11 10 14.5 9.2C16.5 8.8 18 8.9 19.5 9.4V14.4C18 13.9 16.5 13.8 14.5 14.2C11 15 9 13 5.8 14Z" fill="#fff" stroke="currentColor" stroke-width=".8"/>',
+        'imlek' => '<g fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="6.2" r="3.9"/><circle cx="17.5" cy="10.2" r="3.9"/><circle cx="15.4" cy="16.7" r="3.9"/><circle cx="8.6" cy="16.7" r="3.9"/><circle cx="6.5" cy="10.2" r="3.9"/></g><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 12L14.1 9.1M12 12L15.4 13.1M12 12L12 15.6M12 12L8.6 13.1M12 12L9.9 9.1" stroke="currentColor" stroke-width=".7" opacity=".6"/>',
     ];
 
     public const THEME_PRESETS = [
@@ -108,6 +111,12 @@ class ConcertDefaults
             'bg' => '#fbfaf7', 'bgSoft' => '#f3eee8', 'card' => '#ffffff', 'ink' => '#1c1515', 'accent' => '#ce1126',
             'headingFont' => 'Oswald', 'bodyFont' => 'DM Sans', 'accentFont' => 'Playfair Display',
             'ornament' => 'merdeka', 'sparkles' => false, 'grain' => false,
+        ],
+        'imlek-merah' => [
+            'label' => 'Imlek Merah',
+            'bg' => '#5e0b10', 'bgSoft' => '#6a0d13', 'card' => '#791119', 'ink' => '#fff3dc', 'accent' => '#f2c14e',
+            'headingFont' => 'Marcellus', 'bodyFont' => 'Lora', 'accentFont' => 'Cormorant Garamond',
+            'ornament' => 'imlek', 'sparkles' => true, 'grain' => true,
         ],
     ];
 

@@ -8,7 +8,7 @@
     $preview = $preview ?? false;
     $orn = $theme['ornament'];
     $ornOn = $orn !== 'none' && $theme['ornamentStrength'] > 0;
-    $patterns = ['natal', 'lebaran', 'jepang', 'paskah'];
+    $patterns = ['natal', 'lebaran', 'jepang', 'paskah', 'imlek'];
     $bodyClass = trim((\App\Support\ConcertDefaults::isLight($theme['bg']) ? 'light ' : '') . ($theme['grain'] ? 'grain ' : '') . ($ornOn ? '' : 'no-orn ') . ($ornOn && in_array($orn, $patterns, true) ? 'pat-' . $orn : ''));
 @endphp
 <!DOCTYPE html>
