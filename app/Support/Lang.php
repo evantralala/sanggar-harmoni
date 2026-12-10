@@ -14,6 +14,8 @@ class Lang
         ],
         'ticket' => [
             'Belum ada kursi', 'Maksimal :n kursi', ':n kursi: :seats', 'Gratis', 'Memproses',
+            'Bayar :amount dengan :method', 'Pilih cara bayar', 'Pembayaran sedang bermasalah. Coba lagi beberapa saat lagi.',
+            'Gagal terhubung, cek koneksi internet.', 'Halaman sudah terlalu lama dibuka. Muat ulang halaman lalu coba lagi.',
         ],
         'admin' => [
             'item ini', 'Hapus :what?', ':n anggota ditambahkan. Jangan lupa Simpan.', 'Tata Tertib', 'Program',

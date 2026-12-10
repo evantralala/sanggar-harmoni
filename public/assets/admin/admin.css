@@ -555,3 +555,6 @@ h3.tight { margin: 0 0 10px; }
 .rte.short .ql-editor { min-height: 72px; }
 .rte.tall .ql-editor { min-height: 260px; }
 .rte:focus-within .ql-container.ql-snow, .rte:focus-within .ql-toolbar.ql-snow { border-color: var(--accent); }
+.check-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 4px 0 6px; }
+.check-row label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.check-row input { width: 18px; height: 18px; accent-color: var(--accent); }

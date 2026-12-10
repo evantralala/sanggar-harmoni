@@ -19,6 +19,20 @@ class Ticketing
 
     public const ACTIVE = ['pending', 'paid', 'confirmed'];
 
+    public const PAY_METHODS = [
+        'qris' => ['other_qris'],
+        'va' => ['bca_va', 'bni_va', 'bri_va', 'permata_va', 'echannel', 'cimb_va', 'other_va'],
+        'ewallet' => ['gopay', 'shopeepay'],
+        'card' => ['credit_card'],
+    ];
+
+    public const PAY_LABELS = [
+        'qris' => ['QRIS', 'QRIS', 'Scan dari aplikasi bank atau e-wallet apa saja'],
+        'va' => ['Transfer bank', 'transfer bank', 'Virtual account, bayar lewat m-banking atau ATM'],
+        'ewallet' => ['E-wallet', 'e-wallet', 'Langsung dibuka di aplikasi e-wallet di HP'],
+        'card' => ['Kartu kredit atau debit', 'kartu', 'Visa, Mastercard, JCB'],
+    ];
+
     public const STATUS_LABELS = [
         'pending' => 'Menunggu bayar',
         'paid' => 'Lunas',
@@ -52,7 +66,26 @@ class Ticketing
             'maxPerOrder' => max(1, min(self::MAX_PER_ORDER, (int) ($t['maxPerOrder'] ?? 5))),
             'buttonLabel' => trim(mb_substr(strip_tags((string) ($t['buttonLabel'] ?? '')), 0, 30)),
             'note' => trim(mb_substr(strip_tags((string) ($t['note'] ?? '')), 0, 2000)),
+            'methods' => self::methods($t['methods'] ?? null),
         ];
+    }
+
+    public static function methods($value): array
+    {
+        $all = array_keys(self::PAY_METHODS);
+        if (!is_array($value)) return $all;
+        $picked = array_values(array_intersect($all, array_map('strval', $value)));
+        return $picked ?: $all;
+    }
+
+    public static function gatewayRef(Order $order): string
+    {
+        return $order->gateway_ref ?: $order->code;
+    }
+
+    public static function codeFromRef(string $ref): string
+    {
+        return preg_replace('/-\d+$/', '', $ref);
     }
 
     public static function gatewayReady(): bool

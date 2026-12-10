@@ -32,7 +32,7 @@ class Midtrans
             ->timeout(15);
     }
 
-    public static function createSnapToken(Order $order, string $eventName): string
+    public static function createSnapToken(Order $order, string $eventName, ?string $ref = null, array $enabled = []): string
     {
         $minutes = max(1, (int) ceil(now()->diffInSeconds($order->expires_at, false) / 60));
 
@@ -46,8 +46,8 @@ class Midtrans
             ];
         }
 
-        $response = self::client()->post(self::appBase() . '/snap/v1/transactions', [
-            'transaction_details' => ['order_id' => $order->code, 'gross_amount' => (int) $order->total],
+        $body = [
+            'transaction_details' => ['order_id' => $ref ?? $order->code, 'gross_amount' => (int) $order->total],
             'item_details' => $items,
             'customer_details' => [
                 'first_name' => mb_substr($order->name, 0, 50),
@@ -57,7 +57,10 @@ class Midtrans
             'expiry' => ['unit' => 'minute', 'duration' => $minutes],
             'callbacks' => ['finish' => $order->url()],
             'custom_field1' => mb_substr($eventName, 0, 250),
-        ]);
+        ];
+        if ($enabled) $body['enabled_payments'] = array_values($enabled);
+
+        $response = self::client()->post(self::appBase() . '/snap/v1/transactions', $body);
 
         if (!$response->successful() || !$response->json('token')) {
             throw new \RuntimeException('Midtrans menolak transaksi: ' . $response->status() . ' ' . mb_substr($response->body(), 0, 300));

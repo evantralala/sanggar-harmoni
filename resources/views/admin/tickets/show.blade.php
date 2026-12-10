@@ -89,6 +89,16 @@
           @endif
         </div>
 
+        <div class="field" x-show="mode === 'paid'" x-cloak>
+          <span>{{ __('Cara bayar yang ditampilkan') }}</span>
+          <div class="check-row">
+            @foreach (\App\Support\Ticketing::PAY_LABELS as $key => [$label])
+              <label><input type="checkbox" name="methods[]" value="{{ $key }}" @checked(in_array($key, $config['methods'], true))> {{ __($label) }}</label>
+            @endforeach
+          </div>
+          <small class="muted">{{ __('Centang hanya yang sudah aktif di Snap Preferences Midtrans.') }}</small>
+        </div>
+
         <div class="grid">
           <label class="field"><span>{{ __('Maks kursi per pesanan') }}</span><input type="number" name="maxPerOrder" min="1" max="{{ \App\Support\Ticketing::MAX_PER_ORDER }}" value="{{ $config['maxPerOrder'] }}"></label>
           <label class="field"><span>{{ __('Teks tombol') }}</span><input name="buttonLabel" maxlength="30" value="{{ $config['buttonLabel'] }}" :placeholder="mode === 'paid' ? {{ Js::from(__('Beli tiket')) }} : {{ Js::from(__('Pesan tiket')) }}"></label>

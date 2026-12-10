@@ -60,9 +60,15 @@ class TicketAdminController extends Controller
             'buttonLabel' => ['nullable', 'string', 'max:30'],
             'note' => ['nullable', 'string', 'max:2000'],
             'prices' => ['nullable', 'array'],
+            'methods' => ['nullable', 'array'],
+            'methods.*' => ['string', 'in:' . implode(',', array_keys(Ticketing::PAY_METHODS))],
         ], [
             'maxPerOrder.max' => __('Maksimal :n kursi per pesanan.', ['n' => Ticketing::MAX_PER_ORDER]),
         ]);
+
+        if ($data['mode'] === 'paid' && empty($data['methods'])) {
+            return back()->withErrors(['methods' => __('Pilih minimal satu cara bayar.')])->withInput();
+        }
 
         $next = array_merge($config, [
             'enabled' => $request->boolean('enabled'),
@@ -72,6 +78,7 @@ class TicketAdminController extends Controller
             'buttonLabel' => (string) ($data['buttonLabel'] ?? ''),
             'note' => (string) ($data['note'] ?? ''),
             'prices' => array_merge($config['prices'], (array) ($data['prices'] ?? [])),
+            'methods' => $data['mode'] === 'paid' ? (array) $data['methods'] : $config['methods'],
         ]);
 
         $concert->forceFill(['tickets' => Ticketing::config($next)])->save();

@@ -1,100 +1,152 @@
 @extends('tickets.layout')
 @section('title', __('Pesanan :code', ['code' => $order->code]))
+@php
+  $paying = $order->status === 'pending' && $order->mode === 'paid';
+  $labels = \App\Support\Ticketing::PAY_LABELS;
+  $holdTotal = \App\Support\Ticketing::HOLD_MINUTES * 60;
+  $left = $order->expires_at ? max(0, (int) now()->diffInSeconds($order->expires_at, false)) : 0;
+  $current = in_array($order->pay_method, $methods, true) ? $order->pay_method : $methods[0];
+  $amount = \App\Support\Ticketing::rupiah($order->total);
+@endphp
 @section('body')
-  @include('tickets.partials.event-head')
-
+  <div data-order-status="{{ $order->status }}">
   @if ($errors->any())<p class="tk-alert">{{ $errors->first() }}</p>@endif
 
-  <section class="tk-card tk-order">
-    <div class="tk-order-head">
-      <div>
-        <span class="tk-muted small">{{ __('Kode pesanan') }}</span>
-        <strong class="tk-code">{{ $order->code }}</strong>
-      </div>
-      <span class="tk-status s-{{ $order->status }}">{{ $order->statusLabel() }}</span>
-    </div>
-    <dl class="tk-dl">
-      <div><dt>{{ __('Nama') }}</dt><dd>{{ $order->name }}</dd></div>
-      <div><dt>{{ __('Kursi') }}</dt><dd>{{ $order->seatList() }}</dd></div>
-      @if ($order->total > 0)<div><dt>{{ __('Total') }}</dt><dd>{{ \App\Support\Ticketing::rupiah($order->total) }}</dd></div>@endif
-    </dl>
-
-    @if ($order->status === 'pending')
-      <p class="tk-muted">{{ __('Sisa waktu bayar') }} <b id="deadline" data-at="{{ $order->expires_at?->toIso8601String() }}">{{ \App\Support\Ticketing::HOLD_MINUTES }}:00</b>. {{ __('Lewat dari itu, kursi dilepas.') }}</p>
-      @if ($order->snap_token && $clientKey)
-        <button class="tk-btn wide" type="button" id="payBtn">{{ __('Bayar sekarang') }}</button>
-      @endif
-      <p class="tk-muted small">{{ __('Halaman ini diperbarui otomatis setelah pembayaran diterima.') }}</p>
-    @elseif ($order->status === 'expired')
-      <p>{{ __('Waktu pembayaran habis dan kursi sudah dilepas.') }}</p>
-      <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
-    @elseif ($order->status === 'cancelled')
-      <p>{{ __('Pesanan ini dibatalkan.') }}</p>
-      <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
-    @elseif ($order->status === 'refund')
-      <p>{{ __('Pembayaran diterima, tetapi kursi sudah tidak tersedia. Panitia akan menghubungi kamu untuk pengembalian dana.') }}</p>
-    @endif
-
-    @if ($cancellable)
-      <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
-        @csrf
-        <input type="hidden" name="t" value="{{ $order->access_token }}">
-        <button class="tk-btn ghost wide" type="submit">{{ __('Batalkan pesanan') }}</button>
-      </form>
-    @endif
-  </section>
-
-  @if ($order->isValid())
-    <p class="tk-muted tk-center">{{ __('Tunjukkan QR saat masuk. Satu QR untuk satu kursi.') }}</p>
-    <div class="tk-tickets">
-      @foreach ($tickets as $t)
-        @php $cat = collect($order->seats)->firstWhere('seat', $t->seat); @endphp
-        <article class="tk-ticket">
-          <div class="tk-qr">{!! \App\Support\QrCode::svg($t->ticket_code, '#111111', '#ffffff', 2) !!}</div>
-          <div class="tk-ticket-info">
-            <span class="tk-muted small">{{ __('Kursi') }}</span>
-            <strong class="tk-seat">{{ $t->seat }}</strong>
-            <span>{{ $cat['label'] ?? $t->category }}</span>
-            <code>{{ $t->ticket_code }}</code>
-            @if ($t->checked_in_at)<span class="tk-status s-confirmed">{{ __('Sudah masuk') }}</span>@endif
-          </div>
-        </article>
-      @endforeach
-    </div>
+  @if ($order->mode === 'paid' && in_array($order->status, ['pending', 'paid'], true))
+    @include('tickets.partials.steps', ['step' => $paying ? 2 : 4])
   @endif
 
-  <p class="tk-center"><a class="tk-link" href="{{ route('home') }}">{{ __('Kembali ke halaman acara') }}</a></p>
+  @if ($paying)
+    <section class="tk-hold">
+      <div class="tk-hold-row">
+        <span>@include('tickets.partials.icon', ['name' => 'clock']){{ __('Kursi ditahan selama') }}</span>
+        <b id="deadline" data-at="{{ $order->expires_at?->toIso8601String() }}" data-total="{{ $holdTotal }}">{{ sprintf('%d:%02d', intdiv($left, 60), $left % 60) }}</b>
+      </div>
+      <div class="tk-track"><i id="holdBar" style="width: {{ round($left / $holdTotal * 100, 1) }}%"></i></div>
+    </section>
+
+    <details class="tk-sum">
+      <summary>
+        <span class="tk-ico-box">@include('tickets.partials.icon', ['name' => 'seat'])</span>
+        <span class="tk-sum-main">
+          <strong>{{ __(':n kursi: :seats', ['n' => count($order->seats ?? []), 'seats' => $order->seatList()]) }}</strong>
+          <span>{{ $eventTitle }}@if ($meta['date']), {{ $meta['date'] }}@endif</span>
+        </span>
+        <b>{{ $amount }}</b>
+        @include('tickets.partials.icon', ['name' => 'down'])
+      </summary>
+      <dl class="tk-dl">
+        <div><dt>{{ __('Kode pesanan') }}</dt><dd>{{ $order->code }}</dd></div>
+        <div><dt>{{ __('Nama') }}</dt><dd>{{ $order->name }}</dd></div>
+        @foreach ($order->seats ?? [] as $s)
+          <div><dt>{{ __('Kursi :seat', ['seat' => $s['seat']]) }}, {{ $s['label'] }}</dt><dd>{{ \App\Support\Ticketing::rupiah((int) $s['price']) }}</dd></div>
+        @endforeach
+        <div><dt>{{ __('Total') }}</dt><dd>{{ $amount }}</dd></div>
+      </dl>
+    </details>
+
+    <h2 class="tk-h">{!! __('Pilih cara <em>bayar</em>') !!}</h2>
+    <div class="tk-methods" role="radiogroup" aria-label="{{ __('Cara bayar') }}">
+      @foreach ($methods as $key)
+        <label class="tk-method">
+          <input type="radio" name="method" value="{{ $key }}" data-short="{{ __($labels[$key][1]) }}" @checked($key === $current)>
+          <span class="tk-ico-box">@include('tickets.partials.icon', ['name' => $key])</span>
+          <span class="tk-method-text">
+            <strong>{{ __($labels[$key][0]) }}@if ($key === 'qris') <em>{{ __('Paling cepat') }}</em>@endif</strong>
+            <span>{{ __($labels[$key][2]) }}</span>
+          </span>
+          <i class="tk-radio" aria-hidden="true"></i>
+        </label>
+      @endforeach
+    </div>
+
+    @if ($cancellable)
+      <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel-link" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
+        @csrf
+        <input type="hidden" name="t" value="{{ $order->access_token }}">
+        <button type="submit">{{ __('Batalkan pesanan') }}</button>
+      </form>
+    @endif
+
+    <div class="tk-bar tk-paybar">
+      <p class="tk-alert" id="payError" role="alert" hidden></p>
+      <button class="tk-btn" type="button" id="payBtn">{{ __('Bayar :amount dengan :method', ['amount' => $amount, 'method' => __($labels[$current][1])]) }}</button>
+      <p class="tk-secure">@include('tickets.partials.icon', ['name' => 'lock']){{ __('Pembayaran diproses aman oleh Midtrans') }}</p>
+    </div>
+  @else
+    @include('tickets.partials.event-head')
+
+    <section class="tk-card tk-order">
+      <div class="tk-order-head">
+        <div>
+          <span class="tk-muted small">{{ __('Kode pesanan') }}</span>
+          <strong class="tk-code">{{ $order->code }}</strong>
+        </div>
+        <span class="tk-status s-{{ $order->status }}">{{ $order->statusLabel() }}</span>
+      </div>
+      <dl class="tk-dl">
+        <div><dt>{{ __('Nama') }}</dt><dd>{{ $order->name }}</dd></div>
+        <div><dt>{{ __('Kursi') }}</dt><dd>{{ $order->seatList() }}</dd></div>
+        @if ($order->total > 0)<div><dt>{{ __('Total') }}</dt><dd>{{ $amount }}</dd></div>@endif
+      </dl>
+
+      @if ($order->status === 'expired')
+        <p>{{ __('Waktu pembayaran habis dan kursi sudah dilepas.') }}</p>
+        <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
+      @elseif ($order->status === 'cancelled')
+        <p>{{ __('Pesanan ini dibatalkan.') }}</p>
+        <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
+      @elseif ($order->status === 'refund')
+        <p>{{ __('Pembayaran diterima, tetapi kursi sudah tidak tersedia. Panitia akan menghubungi kamu untuk pengembalian dana.') }}</p>
+      @endif
+
+      @if ($cancellable)
+        <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
+          @csrf
+          <input type="hidden" name="t" value="{{ $order->access_token }}">
+          <button class="tk-btn ghost wide" type="submit">{{ __('Batalkan pesanan') }}</button>
+        </form>
+      @endif
+    </section>
+
+    @if ($order->isValid())
+      <p class="tk-muted tk-center">{{ __('Tunjukkan QR saat masuk. Satu QR untuk satu kursi.') }}</p>
+      <div class="tk-tickets">
+        @foreach ($tickets as $t)
+          @php $cat = collect($order->seats)->firstWhere('seat', $t->seat); @endphp
+          <article class="tk-ticket">
+            <div class="tk-qr">{!! \App\Support\QrCode::svg($t->ticket_code, '#111111', '#ffffff', 2) !!}</div>
+            <div class="tk-ticket-info">
+              <span class="tk-muted small">{{ __('Kursi') }}</span>
+              <strong class="tk-seat">{{ $t->seat }}</strong>
+              <span>{{ $cat['label'] ?? $t->category }}</span>
+              <code>{{ $t->ticket_code }}</code>
+              @if ($t->checked_in_at)<span class="tk-status s-confirmed">{{ __('Sudah masuk') }}</span>@endif
+            </div>
+          </article>
+        @endforeach
+      </div>
+    @endif
+
+    <p class="tk-center"><a class="tk-link" href="{{ route('home') }}">{{ __('Kembali ke halaman acara') }}</a></p>
+  @endif
+  </div>
 @endsection
 
-@if ($order->status === 'pending')
+@if ($paying)
 @push('scripts')
-  @if ($order->snap_token && $clientKey)
+  @if ($clientKey)
     <script src="{{ $snapUrl }}" data-client-key="{{ $clientKey }}"></script>
   @endif
   <script>
-    (function () {
-      var btn = document.getElementById('payBtn');
-      if (btn) btn.addEventListener('click', function () {
-        if (!window.snap) return;
-        window.snap.pay(@json($order->snap_token), {
-          onSuccess: function () { location.reload(); },
-          onPending: function () { location.reload(); },
-          onError: function () { location.reload(); }
-        });
-      });
-      var d = document.getElementById('deadline');
-      if (d && d.dataset.at) {
-        var end = new Date(d.dataset.at).getTime();
-        var tick = function () {
-          var left = Math.max(0, Math.round((end - Date.now()) / 1000));
-          d.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
-          if (left === 0) { location.reload(); return; }
-          setTimeout(tick, 1000);
-        };
-        tick();
-      }
-      setTimeout(function () { if (!document.querySelector('iframe[id^="snap"]')) location.reload(); }, 20000);
-    })();
+    window.I18N = @json(\App\Support\Lang::js('ticket'));
+    window.PAY = {
+      url: @json(route('tickets.pay', $order->code)),
+      t: @json($order->access_token),
+      csrf: @json(csrf_token()),
+      amount: @json($amount)
+    };
   </script>
+  <script src="{{ asset('assets/js/bayar.js') }}?v={{ filemtime(public_path('assets/js/bayar.js')) }}"></script>
 @endpush
 @endif

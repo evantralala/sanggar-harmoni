@@ -261,8 +261,8 @@ Tickets are set per event in **Events, ••• menu, Tickets & orders** (or th
 | Part | What it does |
 |---|---|
 | Seat maps | **Seat maps** menu. Set rows and seats per row, create categories (VIP, Regular, Balcony, and so on) with colors, then click or drag on the grid to paint seats. Paint aisles with the **Aisle** brush. Rows are lettered (A, B, …) and seat numbers are counted per row. One seat map can be reused for many events. |
-| Event settings | Ticketing on or off, booking open or closed, **Free** or **Paid**, price per category, max seats per order, button text, and a note for buyers. |
-| Booking | A ticket button appears in the event hero. Guests pick seats at `/tiket` and enter name, email, and phone. Free orders are confirmed at once. Paid orders hold the seats for 15 minutes while waiting for Midtrans Snap payment (QRIS, virtual account, e-wallet, card). Guests can cancel an unpaid order, or a free order before check-in, from the order page; the seats are released and the seat map opens again with the same seats and details filled in. |
+| Event settings | Ticketing on or off, booking open or closed, **Free** or **Paid**, price per category, payment methods shown, max seats per order, button text, and a note for buyers. |
+| Booking | A ticket button appears in the event hero. Guests pick seats at `/tiket` and enter name, email, and phone. Free orders are confirmed at once. Paid orders hold the seats for 15 minutes. The order page shows the steps (Seats, Pay, E-ticket), a countdown, and the payment methods chosen in the event settings (QRIS, bank transfer, e-wallet, card); Midtrans Snap then opens with only the picked method. Switching methods creates a new Midtrans transaction (`TKT-XXXX-2`, and so on) and expires the previous one. Guests can cancel an unpaid order, or a free order before check-in, from the order page; the seats are released and the seat map opens again with the same seats and details filled in. |
 | E-ticket | One QR code per seat, sent by email. The e-ticket link uses a secret token. |
 | Orders | Search and status filter, sold seats per category, revenue, a map of taken seats, resend e-ticket, cancel (seats released, refunds handled manually), and CSV download. |
 | Check-in | Scan the QR with a phone camera (Chrome on Android) or type the ticket code. Each ticket works once. |
@@ -300,9 +300,11 @@ Rules:
    MIDTRANS_PRODUCTION=false
    ```
    then run `php artisan config:cache`.
-4. In Settings, Payment, Notification URL, set the Payment Notification URL to
+4. In Settings, Snap Preferences, activate the payment channels you will offer (for QRIS, enable Other QRIS), and only tick
+   those methods in the event's ticket settings.
+5. In Settings, Payment, Notification URL, set the Payment Notification URL to
    `https://your-domain/tiket/midtrans/notifikasi`.
-5. Once the account is approved for Production, switch the dashboard to Production, repeat steps 2 to 4 there (the keys
+6. Once the account is approved for Production, switch the dashboard to Production, repeat steps 2 to 5 there (the keys
    are different), set `MIDTRANS_PRODUCTION=true`, and run `php artisan config:cache`.
 
 Since 28 October 2026 Midtrans signs notifications with the Signature Secret Key instead of the Server Key. If

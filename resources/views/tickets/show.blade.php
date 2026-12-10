@@ -11,6 +11,7 @@
   }
 @endphp
 @section('body')
+  @if ($paid)@include('tickets.partials.steps', ['step' => 1])@endif
   @include('tickets.partials.event-head')
 
   <form method="POST" action="{{ route('tickets.store') }}" id="orderForm" novalidate>

@@ -81,17 +81,6 @@ class TicketController extends Controller
 
         if ($order->status === 'confirmed') {
             Ticketing::sendTicket($order);
-            return redirect($order->url());
-        }
-
-        try {
-            $content = $concert->publishedContent();
-            $token = Midtrans::createSnapToken($order, trim($content['meta']['title'] . ' ' . $content['meta']['titleAccent']));
-            $order->forceFill(['snap_token' => $token])->save();
-        } catch (\Throwable $e) {
-            report($e);
-            Ticketing::release($order, 'cancelled');
-            throw ValidationException::withMessages(['seats' => __('Pembayaran sedang bermasalah. Coba lagi beberapa saat lagi.')]);
         }
 
         return redirect($order->url());
@@ -126,7 +115,58 @@ class TicketController extends Controller
             'snapUrl' => Midtrans::snapUrl(),
             'clientKey' => config('midtrans.client_key'),
             'cancellable' => Ticketing::buyerCanCancel($order),
+            'methods' => $order->concert->ticketConfig()['methods'],
+            'eventTitle' => trim($content['meta']['title'] . ' ' . $content['meta']['titleAccent']),
         ])->header('Cache-Control', 'no-store');
+    }
+
+    public function pay(Request $request, string $code)
+    {
+        $order = Order::query()->where('code', $code)->first();
+        if (!$order || !hash_equals($order->access_token, (string) $request->input('t'))) {
+            abort(404);
+        }
+
+        $methods = $order->concert->ticketConfig()['methods'];
+        $method = (string) $request->input('method');
+        if (!in_array($method, $methods, true)) {
+            return response()->json(['message' => __('Cara bayar ini tidak tersedia.')], 422);
+        }
+
+        if ($order->status === 'pending' && $order->mode === 'paid') {
+            $this->sync($order);
+            $order->refresh();
+        }
+        if ($order->status !== 'pending' || $order->mode !== 'paid') {
+            return response()->json(['reload' => true]);
+        }
+        if ($order->expires_at && $order->expires_at->isPast()) {
+            Ticketing::release($order, 'expired');
+            return response()->json(['reload' => true]);
+        }
+
+        if ($order->snap_token && $order->pay_method === $method) {
+            return response()->json(['token' => $order->snap_token]);
+        }
+
+        $used = max((int) $order->pay_attempt, $order->snap_token ? 1 : 0);
+        if ($used > 0) {
+            Midtrans::expire(Ticketing::gatewayRef($order));
+        }
+        $attempt = $used + 1;
+        $ref = $attempt === 1 ? $order->code : $order->code . '-' . $attempt;
+
+        try {
+            $content = $order->concert->publishedContent();
+            $token = Midtrans::createSnapToken($order, trim($content['meta']['title'] . ' ' . $content['meta']['titleAccent']), $ref, Ticketing::PAY_METHODS[$method]);
+        } catch (\Throwable $e) {
+            report($e);
+            return response()->json(['message' => __('Pembayaran sedang bermasalah. Coba lagi beberapa saat lagi.')], 502);
+        }
+
+        $order->forceFill(['snap_token' => $token, 'pay_method' => $method, 'pay_attempt' => $attempt, 'gateway_ref' => $ref])->save();
+
+        return response()->json(['token' => $token]);
     }
 
     public function cancel(Request $request, string $code)
@@ -145,8 +185,8 @@ class TicketController extends Controller
             return redirect($order->url())->withErrors(['order' => __('Pesanan ini sudah tidak bisa dibatalkan.')]);
         }
 
-        if ($order->status === 'pending' && $order->mode === 'paid') {
-            Midtrans::expire($order->code);
+        if ($order->status === 'pending' && $order->mode === 'paid' && ($order->snap_token || $order->gateway_ref)) {
+            Midtrans::expire(Ticketing::gatewayRef($order));
         }
         Ticketing::release($order, 'cancelled');
 
@@ -167,19 +207,26 @@ class TicketController extends Controller
             return response()->json(['message' => 'invalid signature'], 403);
         }
 
-        $order = Order::query()->where('code', (string) ($payload['order_id'] ?? ''))->first();
+        $ref = (string) ($payload['order_id'] ?? '');
+        $order = Order::query()->where('code', Ticketing::codeFromRef($ref))->first();
         if (!$order) {
             return response()->json(['message' => 'ok']);
         }
 
         $verified = null;
         try {
-            $verified = Midtrans::status($order->code);
+            $verified = Midtrans::status($ref);
         } catch (\Throwable $e) {
             report($e);
         }
 
-        Midtrans::apply($order, $verified ?? $payload);
+        $data = $verified ?? $payload;
+        $paid = in_array($data['transaction_status'] ?? '', ['settlement', 'capture'], true);
+        if ($ref !== Ticketing::gatewayRef($order) && !$paid) {
+            return response()->json(['message' => 'ok']);
+        }
+
+        Midtrans::apply($order, $data);
 
         return response()->json(['message' => 'ok']);
     }
@@ -188,7 +235,7 @@ class TicketController extends Controller
     {
         if ($order->mode !== 'paid' || !Ticketing::gatewayReady()) return;
         try {
-            $data = Midtrans::status($order->code);
+            $data = Midtrans::status(Ticketing::gatewayRef($order));
             if ($data) Midtrans::apply($order, $data);
         } catch (\Throwable $e) {
             report($e);

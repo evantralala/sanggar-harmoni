@@ -128,14 +128,17 @@ class TicketingTest extends TestCase
         $this->assertSame(0, Order::query()->count());
     }
 
-    public function test_berbayar_membuat_transaksi_midtrans_dan_menahan_kursi(): void
+    public function test_berbayar_menahan_kursi_lalu_token_dibuat_per_cara_bayar(): void
     {
         config(['midtrans.server_key' => 'SB-server', 'midtrans.client_key' => 'SB-client']);
         Http::fake([
-            'app.sandbox.midtrans.com/snap/v1/transactions' => Http::response(['token' => 'snap-123', 'redirect_url' => 'x']),
-            'api.sandbox.midtrans.com/*' => Http::response(['status_code' => '201', 'transaction_status' => 'pending', 'gross_amount' => '225000.00']),
+            'app.sandbox.midtrans.com/snap/v1/transactions' => Http::sequence()
+                ->push(['token' => 'snap-qris', 'redirect_url' => 'x'])
+                ->push(['token' => 'snap-va', 'redirect_url' => 'x']),
+            'api.sandbox.midtrans.com/*/status' => Http::response(['status_code' => '404'], 404),
+            'api.sandbox.midtrans.com/*/expire' => Http::response(['status_code' => '407', 'transaction_status' => 'expire']),
         ]);
-        $this->liveEvent(['mode' => 'paid']);
+        $this->liveEvent(['mode' => 'paid', 'methods' => ['qris', 'va', 'card']]);
 
         $this->get('/')->assertSee('Beli tiket');
         $this->post('/tiket', $this->buyer(['A1', 'B1']));
@@ -143,17 +146,66 @@ class TicketingTest extends TestCase
         $order = Order::query()->firstOrFail();
         $this->assertSame('pending', $order->status);
         $this->assertSame(225000, $order->total);
-        $this->assertSame('snap-123', $order->snap_token);
+        $this->assertNull($order->snap_token);
         $this->assertNotNull($order->expires_at);
+        Http::assertNotSent(fn ($req) => str_contains($req->url(), 'snap/v1/transactions'));
 
-        Http::assertSent(function ($req) {
-            return str_contains($req->url(), 'snap/v1/transactions')
-                && $req['transaction_details']['gross_amount'] === 225000
-                && count($req['item_details']) === 2
-                && $req->hasHeader('Authorization', 'Basic ' . base64_encode('SB-server:'));
-        });
+        $this->get($order->url())->assertOk()
+            ->assertSee('Pilih cara')->assertSee('QRIS')->assertSee('Transfer bank')->assertSee('Kartu kredit atau debit')
+            ->assertDontSee('Langsung dibuka di aplikasi e-wallet')->assertSee('Bayar Rp225.000 dengan QRIS')->assertSee('snap.js', false);
 
-        $this->get($order->url())->assertOk()->assertSee('Bayar sekarang')->assertSee('snap.js', false);
+        $pay = fn ($method, $t = null) => $this->postJson(route('tickets.pay', $order->code), ['t' => $t ?? $order->access_token, 'method' => $method]);
+        $pay('qris', 'salah')->assertNotFound();
+        $pay('ewallet')->assertStatus(422);
+
+        $pay('qris')->assertOk()->assertJson(['token' => 'snap-qris']);
+        $order->refresh();
+        $this->assertSame(['qris', 1, $order->code], [$order->pay_method, $order->pay_attempt, $order->gateway_ref]);
+        Http::assertSent(fn ($req) => str_contains($req->url(), 'snap/v1/transactions')
+            && $req['transaction_details']['order_id'] === $order->code
+            && $req['transaction_details']['gross_amount'] === 225000
+            && $req['enabled_payments'] === ['other_qris']
+            && $req->hasHeader('Authorization', 'Basic ' . base64_encode('SB-server:')));
+
+        $pay('qris')->assertOk()->assertJson(['token' => 'snap-qris']);
+        $this->assertSame(1, $order->fresh()->pay_attempt);
+
+        $pay('va')->assertOk()->assertJson(['token' => 'snap-va']);
+        $order->refresh();
+        $this->assertSame(['va', 2, $order->code . '-2'], [$order->pay_method, $order->pay_attempt, $order->gateway_ref]);
+        Http::assertSent(fn ($req) => str_ends_with($req->url(), '/v2/' . $order->code . '/expire'));
+        Http::assertSent(fn ($req) => str_contains($req->url(), 'snap/v1/transactions')
+            && $req['transaction_details']['order_id'] === $order->code . '-2'
+            && in_array('bca_va', $req['enabled_payments'], true));
+
+        $this->get($order->url())->assertSee('Bayar Rp225.000 dengan transfer bank');
+    }
+
+    public function test_notifikasi_percobaan_bayar_lama_dan_baru(): void
+    {
+        Mail::fake();
+        config(['midtrans.server_key' => 'SB-server', 'midtrans.client_key' => 'SB-client', 'midtrans.signature_key' => '']);
+        $this->liveEvent(['mode' => 'paid']);
+        $this->post('/tiket', $this->buyer(['A3']));
+        $order = Order::query()->firstOrFail();
+        $order->forceFill(['snap_token' => 'snap-va', 'pay_method' => 'va', 'pay_attempt' => 2, 'gateway_ref' => $order->code . '-2'])->save();
+
+        Http::fake(fn ($req) => Http::response([
+            'status_code' => '200', 'gross_amount' => '150000.00', 'payment_type' => 'bank_transfer',
+            'transaction_status' => str_contains($req->url(), '-2/status') ? 'settlement' : 'expire',
+        ]));
+        $notify = function (string $ref, string $status) {
+            $payload = ['order_id' => $ref, 'status_code' => '200', 'gross_amount' => '150000.00', 'transaction_status' => $status];
+            $payload['signature_key'] = hash('sha512', $ref . '200' . '150000.00' . 'SB-server');
+            return $this->postJson('/tiket/midtrans/notifikasi', $payload);
+        };
+
+        $notify($order->code, 'expire')->assertOk();
+        $this->assertSame('pending', $order->fresh()->status);
+
+        $notify($order->code . '-2', 'settlement')->assertOk();
+        $this->assertSame('paid', $order->fresh()->status);
+        Mail::assertSent(TicketMail::class);
     }
 
     public function test_notifikasi_midtrans_melunasi_pesanan(): void
@@ -260,13 +312,22 @@ class TicketingTest extends TestCase
         $this->post(route('admin.tickets.update', $concert), [
             'enabled' => '1', 'open' => '1', 'mode' => 'paid', 'maxPerOrder' => 4,
             'prices' => ['vip' => '150.000', 'reguler' => '75000'], 'note' => 'Datang 30 menit lebih awal',
-        ])->assertRedirect();
+        ])->assertSessionHasErrors('methods');
+        $this->post(route('admin.tickets.update', $concert), [
+            'enabled' => '1', 'open' => '1', 'mode' => 'paid', 'maxPerOrder' => 4, 'methods' => ['qris', 'va', 'ngawur'],
+            'prices' => ['vip' => '150.000', 'reguler' => '75000'], 'note' => 'Datang 30 menit lebih awal',
+        ])->assertSessionHasErrors('methods.2');
+        $this->post(route('admin.tickets.update', $concert), [
+            'enabled' => '1', 'open' => '1', 'mode' => 'paid', 'maxPerOrder' => 4, 'methods' => ['va', 'qris'],
+            'prices' => ['vip' => '150.000', 'reguler' => '75000'], 'note' => 'Datang 30 menit lebih awal',
+        ])->assertRedirect()->assertSessionHasNoErrors();
 
         $config = $concert->fresh()->ticketConfig();
         $this->assertTrue($config['enabled']);
         $this->assertSame('paid', $config['mode']);
         $this->assertSame(150000, $config['prices']['vip']);
         $this->assertSame(4, $config['maxPerOrder']);
+        $this->assertSame(['qris', 'va'], $config['methods']);
         $this->assertSame('Gedung B', $config['venueName']);
         $this->assertSame(35, count(Seating::seats($config['layout'])));
 
@@ -335,6 +396,7 @@ class TicketingTest extends TestCase
         $this->liveEvent(['mode' => 'paid']);
         $this->post('/tiket', $this->buyer(['A3']));
         $order = Order::query()->firstOrFail();
+        $this->postJson(route('tickets.pay', $order->code), ['t' => $order->access_token, 'method' => 'qris'])->assertOk();
 
         $this->post(route('tickets.cancel', $order->code), ['t' => $order->access_token])->assertRedirect(route('tickets.show'));
 

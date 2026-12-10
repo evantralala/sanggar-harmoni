@@ -21,6 +21,7 @@ Route::get('/tiket', [TicketController::class, 'show'])->name('tickets.show');
 Route::post('/tiket', [TicketController::class, 'store'])->name('tickets.store')->middleware('throttle:10,1');
 Route::post('/tiket/midtrans/notifikasi', [TicketController::class, 'notify'])->name('tickets.notify')->middleware('throttle:120,1');
 Route::get('/tiket/{code}', [TicketController::class, 'order'])->name('tickets.order')->where('code', 'TKT-[A-Z0-9]+')->middleware('throttle:60,1');
+Route::post('/tiket/{code}/bayar', [TicketController::class, 'pay'])->name('tickets.pay')->where('code', 'TKT-[A-Z0-9]+')->middleware('throttle:20,1');
 Route::post('/tiket/{code}/batalkan', [TicketController::class, 'cancel'])->name('tickets.cancel')->where('code', 'TKT-[A-Z0-9]+')->middleware('throttle:10,1');
 
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');

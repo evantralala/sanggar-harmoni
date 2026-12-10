@@ -11,7 +11,7 @@ class Order extends Model
 {
     protected $fillable = [
         'concert_id', 'code', 'access_token', 'name', 'email', 'phone', 'mode', 'status', 'total',
-        'seats', 'expires_at', 'paid_at', 'payment_type', 'snap_token', 'gateway_status',
+        'seats', 'expires_at', 'paid_at', 'payment_type', 'pay_method', 'pay_attempt', 'gateway_ref', 'snap_token', 'gateway_status',
     ];
 
     protected $hidden = ['access_token', 'snap_token'];
@@ -21,6 +21,7 @@ class Order extends Model
         'expires_at' => 'datetime',
         'paid_at' => 'datetime',
         'total' => 'integer',
+        'pay_attempt' => 'integer',
     ];
 
     public function concert(): BelongsTo
