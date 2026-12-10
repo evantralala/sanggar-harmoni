@@ -54,6 +54,11 @@ sample data; the real organizer's identity is not included.
 - **Complete page content**: hero video (MP4 or YouTube) with poster, house rules, program by session, about the
   event, songs and meaning (collapsible lyrics), composers, choir, conductors, soloists, members by voice,
   accompanists, contacts, social media, and sponsors. Sections can be reordered by dragging and hidden.
+- **Type it once**: songs and meaning are built from the program, so a piece added, renamed, or removed in the
+  program changes there too. Renaming a soloist, conductor, composer, or the choir also updates the program rows that
+  mention the name, and the program suggests those names while typing. The date and time text are generated from the
+  start time unless written by hand.
+- **Justified paragraphs** with Indonesian syllable hyphenation, so long words break cleanly on phones.
 - **7 built-in themes** with SVG ornaments: Christmas gold, Christmas red, Eid emerald, Easter light, Japanese
   anniversary, Independence, and Lunar New Year red. Colors, fonts, ornament, and ornament strength can be changed
   and saved as **My themes**.
@@ -63,7 +68,8 @@ sample data; the real organizer's identity is not included.
   Independence Day Concert, Anniversary, and Lunar New Year Celebration.
 - **Revision history**: the last 30 saves per event, each one restorable.
 - **QR code** for the website address, downloadable as SVG (for print) or PNG.
-- **Automatic image resizing** to WebP on upload.
+- **Crop, zoom, and position photos** before uploading, in the frame ratio used on the page (4:5 for people, 16:10
+  for the choir, 16:9 or 4:5 for the poster), with a live preview. Photos are compressed to WebP.
 - **Single admin account** with username login. **Forgot password** sends a 6-digit code to the account email
   (valid for 15 minutes, resend every minute). The email is set in the Account menu.
 - **Tickets and seat selection** (per event, optional): free or paid through Midtrans, guests pick seats on a map and
@@ -253,7 +259,7 @@ Tickets are set per event in **Events, ••• menu, Tickets & orders** (or th
 |---|---|
 | Seat maps | **Seat maps** menu. Set rows and seats per row, create categories (VIP, Regular, Balcony, and so on) with colors, then click or drag on the grid to paint seats. Paint aisles with the **Aisle** brush. Rows are lettered (A, B, …) and seat numbers are counted per row. One seat map can be reused for many events. |
 | Event settings | Ticketing on or off, booking open or closed, **Free** or **Paid**, price per category, max seats per order, button text, and a note for buyers. |
-| Booking | A ticket button appears in the event hero. Guests pick seats at `/tiket` and enter name, email, and phone. Free orders are confirmed at once. Paid orders hold the seats for 15 minutes while waiting for Midtrans Snap payment (QRIS, virtual account, e-wallet, card). |
+| Booking | A ticket button appears in the event hero. Guests pick seats at `/tiket` and enter name, email, and phone. Free orders are confirmed at once. Paid orders hold the seats for 15 minutes while waiting for Midtrans Snap payment (QRIS, virtual account, e-wallet, card). Guests can cancel an unpaid order, or a free order before check-in, from the order page; the seats are released and the seat map opens again with the same seats and details filled in. |
 | E-ticket | One QR code per seat, sent by email. The e-ticket link uses a secret token. |
 | Orders | Search and status filter, sold seats per category, revenue, a map of taken seats, resend e-ticket, cancel (seats released, refunds handled manually), and CSV download. |
 | Check-in | Scan the QR with a phone camera (Chrome on Android) or type the ticket code. Each ticket works once. |
@@ -279,8 +285,9 @@ Rules:
 
 1. Sign up at [dashboard.midtrans.com](https://dashboard.midtrans.com) and switch to **Sandbox** (orange sidebar).
 2. Open Settings, Access Keys:
-   - Click **Generate server key**, give it a name, set **Snap Checkout** to Write and **Core API** to Read, and keep
-     **No expiry**. The Server Key is shown only once, so copy it right away.
+   - Click **Generate server key**, give it a name, set **Snap Checkout** to Write, **Core API** to Read, and the
+     **Expire** transaction capability to Write (used when a guest cancels an unpaid order), and keep **No expiry**.
+     The Server Key is shown only once, so copy it right away.
    - Copy the **Client Key** and the **Signature Secret Key** (eye icon).
 3. Put them in `.env`:
    ```env

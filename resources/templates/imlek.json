@@ -196,19 +196,28 @@
           "no": "1",
           "title": "Pertunjukan barongsai",
           "composer": "",
-          "performer": "Grup Barongsai Naga Emas"
+          "performer": "Grup Barongsai Naga Emas",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "2",
           "title": "Sambutan",
           "composer": "",
-          "performer": "Perwakilan Sanggar Harmoni"
+          "performer": "Perwakilan Sanggar Harmoni",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "3",
           "title": "Pembagian angpao untuk anak-anak",
           "composer": "",
-          "performer": "Panitia"
+          "performer": "Panitia",
+          "song": {
+            "show": false
+          }
         }
       ]
     },
@@ -226,27 +235,63 @@
       "items": [
         {
           "no": "4",
-          "title": "Lagu-lagu Imlek",
+          "title": "Mo Li Hua (Bunga Melati)",
           "composer": "",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "scripture": "Lagu rakyat Tiongkok",
+            "notes": "Lagu rakyat tentang keharuman bunga melati. Salah satu lagu Tiongkok yang paling dikenal di dunia dan sering dibawakan di acara resmi."
+          }
         },
         {
           "no": "5",
-          "title": "Permainan guzheng",
+          "title": "Gong Xi Gong Xi",
           "composer": "",
-          "performer": "Melinda Tan (Guzheng)"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "scripture": "Chen Gexin (1945)",
+            "notes": "Lagu ucapan selamat tahun baru yang hampir selalu terdengar saat Imlek. Aslinya ditulis untuk merayakan datangnya musim semi setelah masa sulit."
+          }
         },
         {
           "no": "6",
-          "title": "Pengundian doorprize",
+          "title": "Yue Liang Dai Biao Wo De Xin",
           "composer": "",
-          "performer": "Dimas Pratama (Pembawa acara)"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "scripture": "Dipopulerkan Teresa Teng (1977)",
+            "notes": "Bulan Mewakili Hatiku. Lagu cinta yang lembut dan dikenal lintas generasi."
+          }
         },
         {
           "no": "7",
+          "title": "Permainan guzheng",
+          "composer": "",
+          "performer": "Melinda Tan (Guzheng)",
+          "song": {
+            "show": false
+          }
+        },
+        {
+          "no": "8",
+          "title": "Pengundian doorprize",
+          "composer": "",
+          "performer": "Dimas Pratama (Pembawa acara)",
+          "song": {
+            "show": false
+          }
+        },
+        {
+          "no": "9",
           "title": "Foto bersama",
           "composer": "",
-          "performer": "Seluruh tamu"
+          "performer": "Seluruh tamu",
+          "song": {
+            "show": false
+          }
         }
       ]
     }
@@ -254,43 +299,6 @@
   "about": {
     "body": "Imlek menandai datangnya musim semi dan tahun yang baru. Keluarga berkumpul, rumah dihias lampion merah, dan semua orang saling mendoakan kesehatan serta rezeki.\n\nMalam ini kami ingin merayakannya bersama Anda: barongsai, musik, makan malam, dan angpao untuk anak-anak.\n\nGong Xi Fa Cai. Semoga tahun yang baru membawa banyak kebaikan."
   },
-  "songs": [
-    {
-      "session": "Lagu Malam Ini",
-      "items": [
-        {
-          "no": "1",
-          "type": "",
-          "voice": "",
-          "title": "Mo Li Hua (Bunga Melati)",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Lagu rakyat Tiongkok",
-          "notes": "Lagu rakyat tentang keharuman bunga melati. Salah satu lagu Tiongkok yang paling dikenal di dunia dan sering dibawakan di acara resmi."
-        },
-        {
-          "no": "2",
-          "type": "",
-          "voice": "",
-          "title": "Gong Xi Gong Xi",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Chen Gexin (1945)",
-          "notes": "Lagu ucapan selamat tahun baru yang hampir selalu terdengar saat Imlek. Aslinya ditulis untuk merayakan datangnya musim semi setelah masa sulit."
-        },
-        {
-          "no": "3",
-          "type": "",
-          "voice": "",
-          "title": "Yue Liang Dai Biao Wo De Xin",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Dipopulerkan Teresa Teng (1977)",
-          "notes": "Bulan Mewakili Hatiku. Lagu cinta yang lembut dan dikenal lintas generasi."
-        }
-      ]
-    }
-  ],
   "composers": [],
   "choir": {
     "name": "Harmoni Choir",

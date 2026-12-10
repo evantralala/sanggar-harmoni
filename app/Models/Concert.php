@@ -57,13 +57,13 @@ class Concert extends Model
 
     public function publishedContent(): array
     {
-        return ConcertDefaults::normalize($this->published_data ?? $this->data ?? []);
+        return ConcertDefaults::display(ConcertDefaults::normalize($this->published_data ?? $this->data ?? []));
     }
 
     public function hasUnpublished(): bool
     {
         if ($this->published_data === null) return true;
-        return json_encode($this->content()) !== json_encode($this->publishedContent());
+        return json_encode($this->content()) !== json_encode(ConcertDefaults::normalize($this->published_data));
     }
 
     public function label(): string

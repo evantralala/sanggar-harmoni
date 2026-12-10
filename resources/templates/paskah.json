@@ -196,19 +196,42 @@
           "no": "1",
           "title": "O Sacred Head, Now Wounded",
           "composer": "Hans Leo Hassler, harmonisasi J. S. Bach",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "O sacred Head, now wounded,\nwith grief and shame weighed down,\nnow scornfully surrounded\nwith thorns, thine only crown;\nhow pale thou art with anguish,\nwith sore abuse and scorn!\nHow does that visage languish,\nwhich once was bright as morn!",
+            "translation": "Ya Kepala yang kudus, kini terluka,\nterbeban duka dan cela,\ndikelilingi ejekan,\nberduri sebagai satu-satunya mahkota.\nBetapa pucat wajah-Mu karena derita,\nwajah yang dulu bercahaya seperti pagi.",
+            "scripture": "Matius 27:27–31",
+            "notes": "Teks Jermannya ditulis Paul Gerhardt. Melodinya dari Hans Leo Hassler dan dipakai Bach beberapa kali dalam St. Matthew Passion."
+          }
         },
         {
           "no": "2",
           "title": "When I Survey the Wondrous Cross",
           "composer": "Lowell Mason",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "When I survey the wondrous cross\nOn which the Prince of glory died,\nMy richest gain I count but loss,\nAnd pour contempt on all my pride.",
+            "translation": "Ketika aku memandang salib yang ajaib\ntempat Raja kemuliaan wafat,\nsegala keuntunganku kuanggap rugi,\ndan kesombonganku tak berarti lagi.",
+            "scripture": "Galatia 6:14",
+            "notes": "Isaac Watts menulis himne ini pada 1707. Banyak orang menganggapnya salah satu himne terindah dalam bahasa Inggris."
+          }
         },
         {
           "no": "3",
           "title": "Were You There",
           "composer": "Spiritual Afrika-Amerika",
-          "performer": "Daniel Setiawan (Bass)"
+          "performer": "Daniel Setiawan (Bass)",
+          "song": {
+            "show": true,
+            "type": "Solo",
+            "voice": "Bass",
+            "lyrics": "Were you there when they crucified my Lord?\nWere you there when they crucified my Lord?\nOh! Sometimes it causes me to tremble, tremble, tremble.\nWere you there when they crucified my Lord?",
+            "translation": "Apakah engkau di sana ketika mereka menyalibkan Tuhanku?\nKadang aku gemetar mengingatnya.",
+            "scripture": "Lukas 23:33",
+            "notes": "Lagu spiritual Afrika-Amerika yang mengajak pendengar seolah berdiri di Golgota."
+          }
         }
       ]
     },
@@ -228,25 +251,55 @@
           "no": "4",
           "title": "Christ the Lord Is Risen Today",
           "composer": "Lyra Davidica",
-          "performer": "Harmoni Choir & penonton"
+          "performer": "Harmoni Choir & penonton",
+          "song": {
+            "show": true,
+            "lyrics": "Christ the Lord is risen today, Alleluia!\nEarth and heaven in chorus say, Alleluia!\nRaise your joys and triumphs high, Alleluia!\nSing, ye heavens, and earth, reply, Alleluia!",
+            "translation": "Kristus Tuhan bangkit hari ini, Haleluya!\nBumi dan surga bersama berseru, Haleluya!\nAngkatlah sukacita dan kemenanganmu, Haleluya!\nBernyanyilah, hai langit, dan bumi, jawablah, Haleluya!",
+            "scripture": "1 Korintus 15:20",
+            "notes": "Teks Charles Wesley dari 1739. Silakan ikut bernyanyi."
+          }
         },
         {
           "no": "5",
           "title": "Thine Be the Glory",
           "composer": "G. F. Handel",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "Thine be the glory, risen, conquering Son;\nendless is the victory thou o'er death hast won.\nAngels in bright raiment rolled the stone away,\nkept the folded grave-clothes where thy body lay.\nThine be the glory, risen, conquering Son;\nendless is the victory thou o'er death hast won.",
+            "translation": "Bagi-Mu kemuliaan, Putra yang bangkit dan menang;\nkekal kemenangan-Mu atas maut.\nMalaikat berjubah terang menggulingkan batu,\nkain kafan terlipat di tempat tubuh-Mu dibaringkan.",
+            "scripture": "Matius 28:2–6",
+            "notes": "Melodinya berasal dari oratorio Judas Maccabaeus karya Handel. Teks Prancisnya ditulis Edmond Budry, lalu diterjemahkan ke bahasa Inggris oleh Richard Hoyle."
+          }
         },
         {
           "no": "6",
           "title": "The Strife Is O'er",
           "composer": "Giovanni Pierluigi da Palestrina, adaptasi W. H. Monk",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "Alleluia! Alleluia! Alleluia!\nThe strife is o'er, the battle done;\nthe victory of life is won;\nthe song of triumph has begun. Alleluia!",
+            "translation": "Haleluya!\nPergumulan telah usai, pertempuran selesai;\nkemenangan hidup telah diraih;\nnyanyian kemenangan pun dimulai. Haleluya!",
+            "scripture": "1 Korintus 15:54–57",
+            "notes": "Teks Latin abad ke-17 yang diterjemahkan Francis Pott pada 1861."
+          }
         },
         {
           "no": "7",
           "title": "Hallelujah",
           "composer": "G. F. Handel",
-          "performer": "Harmoni Choir & orkestra"
+          "performer": "Harmoni Choir & orkestra",
+          "song": {
+            "show": true,
+            "type": "Chorus",
+            "voice": "SATB",
+            "lyrics": "Hallelujah! For the Lord God omnipotent reigneth.\nThe kingdom of this world is become the kingdom of our Lord, and of His Christ;\nand He shall reign for ever and ever.\nKing of kings, and Lord of lords. Hallelujah!",
+            "translation": "Haleluya! Sebab Tuhan Allah Yang Mahakuasa memerintah.\nKerajaan dunia telah menjadi kerajaan Tuhan kita dan Kristus-Nya,\ndan Ia akan memerintah selama-lamanya.\nRaja segala raja dan Tuan segala tuan. Haleluya!",
+            "scripture": "Wahyu 19:6; 11:15; 19:16",
+            "notes": "Penutup bagian kedua Messiah karya Handel. Kami mengundang Anda berdiri bila berkenan."
+          }
         }
       ]
     }
@@ -254,88 +307,6 @@
   "about": {
     "body": "Konser ini mengikuti perjalanan Paskah dalam dua bagian.\n\nBagian pertama mengajak kita diam sejenak di depan salib, lewat himne-himne yang dinyanyikan gereja selama berabad-abad.\n\nSetelah istirahat, suasananya berubah. Kubur itu kosong, dan kami menutup malam ini dengan Hallelujah."
   },
-  "songs": [
-    {
-      "session": "Bagian I: Jalan Salib",
-      "items": [
-        {
-          "no": "1",
-          "type": "",
-          "voice": "",
-          "title": "O Sacred Head, Now Wounded",
-          "lyrics": "O sacred Head, now wounded,\nwith grief and shame weighed down,\nnow scornfully surrounded\nwith thorns, thine only crown;\nhow pale thou art with anguish,\nwith sore abuse and scorn!\nHow does that visage languish,\nwhich once was bright as morn!",
-          "translation": "Ya Kepala yang kudus, kini terluka,\nterbeban duka dan cela,\ndikelilingi ejekan,\nberduri sebagai satu-satunya mahkota.\nBetapa pucat wajah-Mu karena derita,\nwajah yang dulu bercahaya seperti pagi.",
-          "scripture": "Matius 27:27–31",
-          "notes": "Teks Jermannya ditulis Paul Gerhardt. Melodinya dari Hans Leo Hassler dan dipakai Bach beberapa kali dalam St. Matthew Passion."
-        },
-        {
-          "no": "2",
-          "type": "",
-          "voice": "",
-          "title": "When I Survey the Wondrous Cross",
-          "lyrics": "When I survey the wondrous cross\nOn which the Prince of glory died,\nMy richest gain I count but loss,\nAnd pour contempt on all my pride.",
-          "translation": "Ketika aku memandang salib yang ajaib\ntempat Raja kemuliaan wafat,\nsegala keuntunganku kuanggap rugi,\ndan kesombonganku tak berarti lagi.",
-          "scripture": "Galatia 6:14",
-          "notes": "Isaac Watts menulis himne ini pada 1707. Banyak orang menganggapnya salah satu himne terindah dalam bahasa Inggris."
-        },
-        {
-          "no": "3",
-          "type": "Solo",
-          "voice": "Bass",
-          "title": "Were You There",
-          "lyrics": "Were you there when they crucified my Lord?\nWere you there when they crucified my Lord?\nOh! Sometimes it causes me to tremble, tremble, tremble.\nWere you there when they crucified my Lord?",
-          "translation": "Apakah engkau di sana ketika mereka menyalibkan Tuhanku?\nKadang aku gemetar mengingatnya.",
-          "scripture": "Lukas 23:33",
-          "notes": "Lagu spiritual Afrika-Amerika yang mengajak pendengar seolah berdiri di Golgota."
-        }
-      ]
-    },
-    {
-      "session": "Bagian II: Kebangkitan",
-      "items": [
-        {
-          "no": "4",
-          "type": "",
-          "voice": "",
-          "title": "Christ the Lord Is Risen Today",
-          "lyrics": "Christ the Lord is risen today, Alleluia!\nEarth and heaven in chorus say, Alleluia!\nRaise your joys and triumphs high, Alleluia!\nSing, ye heavens, and earth, reply, Alleluia!",
-          "translation": "Kristus Tuhan bangkit hari ini, Haleluya!\nBumi dan surga bersama berseru, Haleluya!\nAngkatlah sukacita dan kemenanganmu, Haleluya!\nBernyanyilah, hai langit, dan bumi, jawablah, Haleluya!",
-          "scripture": "1 Korintus 15:20",
-          "notes": "Teks Charles Wesley dari 1739. Silakan ikut bernyanyi."
-        },
-        {
-          "no": "5",
-          "type": "",
-          "voice": "",
-          "title": "Thine Be the Glory",
-          "lyrics": "Thine be the glory, risen, conquering Son;\nendless is the victory thou o'er death hast won.\nAngels in bright raiment rolled the stone away,\nkept the folded grave-clothes where thy body lay.\nThine be the glory, risen, conquering Son;\nendless is the victory thou o'er death hast won.",
-          "translation": "Bagi-Mu kemuliaan, Putra yang bangkit dan menang;\nkekal kemenangan-Mu atas maut.\nMalaikat berjubah terang menggulingkan batu,\nkain kafan terlipat di tempat tubuh-Mu dibaringkan.",
-          "scripture": "Matius 28:2–6",
-          "notes": "Melodinya berasal dari oratorio Judas Maccabaeus karya Handel. Teks Prancisnya ditulis Edmond Budry, lalu diterjemahkan ke bahasa Inggris oleh Richard Hoyle."
-        },
-        {
-          "no": "6",
-          "type": "",
-          "voice": "",
-          "title": "The Strife Is O'er",
-          "lyrics": "Alleluia! Alleluia! Alleluia!\nThe strife is o'er, the battle done;\nthe victory of life is won;\nthe song of triumph has begun. Alleluia!",
-          "translation": "Haleluya!\nPergumulan telah usai, pertempuran selesai;\nkemenangan hidup telah diraih;\nnyanyian kemenangan pun dimulai. Haleluya!",
-          "scripture": "1 Korintus 15:54–57",
-          "notes": "Teks Latin abad ke-17 yang diterjemahkan Francis Pott pada 1861."
-        },
-        {
-          "no": "7",
-          "type": "Chorus",
-          "voice": "SATB",
-          "title": "Hallelujah",
-          "lyrics": "Hallelujah! For the Lord God omnipotent reigneth.\nThe kingdom of this world is become the kingdom of our Lord, and of His Christ;\nand He shall reign for ever and ever.\nKing of kings, and Lord of lords. Hallelujah!",
-          "translation": "Haleluya! Sebab Tuhan Allah Yang Mahakuasa memerintah.\nKerajaan dunia telah menjadi kerajaan Tuhan kita dan Kristus-Nya,\ndan Ia akan memerintah selama-lamanya.\nRaja segala raja dan Tuan segala tuan. Haleluya!",
-          "scripture": "Wahyu 19:6; 11:15; 19:16",
-          "notes": "Penutup bagian kedua Messiah karya Handel. Kami mengundang Anda berdiri bila berkenan."
-        }
-      ]
-    }
-  ],
   "composers": [
     {
       "name": "George Frideric Handel",

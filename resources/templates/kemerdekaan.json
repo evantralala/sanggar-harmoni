@@ -196,25 +196,48 @@
           "no": "1",
           "title": "Indonesia Raya",
           "composer": "W. R. Supratman",
-          "performer": "Harmoni Choir & seluruh penonton"
+          "performer": "Harmoni Choir & seluruh penonton",
+          "song": {
+            "show": true,
+            "lyrics": "Indonesia tanah airku,\nTanah tumpah darahku,\nDi sanalah aku berdiri,\nJadi pandu ibuku.\nIndonesia kebangsaanku,\nBangsa dan tanah airku,\nMarilah kita berseru,\nIndonesia bersatu.\n\nHiduplah tanahku,\nHiduplah negeriku,\nBangsaku, rakyatku, semuanya.\nBangunlah jiwanya,\nBangunlah badannya,\nUntuk Indonesia Raya.\n\nIndonesia Raya, merdeka, merdeka,\nTanahku, negeriku yang kucinta.\nIndonesia Raya, merdeka, merdeka,\nHiduplah Indonesia Raya.",
+            "scripture": "Ciptaan W. R. Supratman",
+            "notes": "Lagu kebangsaan Indonesia. W. R. Supratman memperdengarkannya pertama kali dengan biola pada Kongres Pemuda II, 28 Oktober 1928."
+          }
         },
         {
           "no": "2",
           "title": "Bagimu Negeri",
           "composer": "Kusbini",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "scripture": "Ciptaan Kusbini",
+            "notes": "Lagu singkat yang berisi janji untuk mengabdi dan berbakti kepada negeri."
+          }
         },
         {
           "no": "3",
           "title": "Rayuan Pulau Kelapa",
           "composer": "Ismail Marzuki",
-          "performer": "Angelina Wijaya (Sopran)"
+          "performer": "Angelina Wijaya (Sopran)",
+          "song": {
+            "show": true,
+            "type": "Solo",
+            "voice": "Sopran",
+            "scripture": "Ciptaan Ismail Marzuki",
+            "notes": "Lagu tentang keindahan alam Indonesia, dari pantai sampai nyiur yang melambai."
+          }
         },
         {
           "no": "4",
           "title": "Tanah Airku",
           "composer": "Ibu Sud",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "scripture": "Ciptaan Ibu Sud",
+            "notes": "Tentang rasa rindu kepada tanah air yang tidak tergantikan, ke mana pun seseorang pergi."
+          }
         }
       ]
     },
@@ -234,25 +257,47 @@
           "no": "5",
           "title": "Maju Tak Gentar",
           "composer": "Cornel Simanjuntak",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "scripture": "Ciptaan Cornel Simanjuntak",
+            "notes": "Lagu perjuangan yang menyerukan keberanian untuk maju bersama."
+          }
         },
         {
           "no": "6",
           "title": "Gugur Bunga",
           "composer": "Ismail Marzuki",
-          "performer": "Yohanes Pratama (Tenor)"
+          "performer": "Yohanes Pratama (Tenor)",
+          "song": {
+            "show": true,
+            "type": "Solo",
+            "voice": "Tenor",
+            "scripture": "Ciptaan Ismail Marzuki",
+            "notes": "Lagu duka untuk para pejuang yang gugur membela negeri."
+          }
         },
         {
           "no": "7",
           "title": "Hari Merdeka",
           "composer": "H. Mutahar",
-          "performer": "Harmoni Choir & penonton"
+          "performer": "Harmoni Choir & penonton",
+          "song": {
+            "show": true,
+            "scripture": "Ciptaan H. Mutahar",
+            "notes": "Lagu yang hampir selalu terdengar setiap 17 Agustus. Silakan ikut bernyanyi."
+          }
         },
         {
           "no": "8",
           "title": "Indonesia Pusaka",
           "composer": "Ismail Marzuki",
-          "performer": "Harmoni Choir & orkestra"
+          "performer": "Harmoni Choir & orkestra",
+          "song": {
+            "show": true,
+            "scripture": "Ciptaan Ismail Marzuki",
+            "notes": "Penutup konser, tentang Indonesia sebagai tempat lahir, tempat berlindung, dan tempat kembali."
+          }
         }
       ]
     }
@@ -260,98 +305,6 @@
   "about": {
     "body": "Delapan puluh dua tahun lalu, kemerdekaan diproklamasikan di Jakarta. Lagu-lagu malam ini lahir dari masa-masa itu, ketika orang menulis musik untuk menguatkan satu sama lain.\n\nBagian pertama berisi lagu-lagu tentang tanah air. Bagian kedua lebih bersemangat, lalu ditutup dengan Indonesia Pusaka.\n\nDirgahayu Republik Indonesia. Terima kasih sudah merayakannya bersama kami."
   },
-  "songs": [
-    {
-      "session": "Bagian I: Lahirnya Sebuah Bangsa",
-      "items": [
-        {
-          "no": "1",
-          "type": "",
-          "voice": "",
-          "title": "Indonesia Raya",
-          "lyrics": "Indonesia tanah airku,\nTanah tumpah darahku,\nDi sanalah aku berdiri,\nJadi pandu ibuku.\nIndonesia kebangsaanku,\nBangsa dan tanah airku,\nMarilah kita berseru,\nIndonesia bersatu.\n\nHiduplah tanahku,\nHiduplah negeriku,\nBangsaku, rakyatku, semuanya.\nBangunlah jiwanya,\nBangunlah badannya,\nUntuk Indonesia Raya.\n\nIndonesia Raya, merdeka, merdeka,\nTanahku, negeriku yang kucinta.\nIndonesia Raya, merdeka, merdeka,\nHiduplah Indonesia Raya.",
-          "translation": "",
-          "scripture": "Ciptaan W. R. Supratman",
-          "notes": "Lagu kebangsaan Indonesia. W. R. Supratman memperdengarkannya pertama kali dengan biola pada Kongres Pemuda II, 28 Oktober 1928."
-        },
-        {
-          "no": "2",
-          "type": "",
-          "voice": "",
-          "title": "Bagimu Negeri",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan Kusbini",
-          "notes": "Lagu singkat yang berisi janji untuk mengabdi dan berbakti kepada negeri."
-        },
-        {
-          "no": "3",
-          "type": "Solo",
-          "voice": "Sopran",
-          "title": "Rayuan Pulau Kelapa",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan Ismail Marzuki",
-          "notes": "Lagu tentang keindahan alam Indonesia, dari pantai sampai nyiur yang melambai."
-        },
-        {
-          "no": "4",
-          "type": "",
-          "voice": "",
-          "title": "Tanah Airku",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan Ibu Sud",
-          "notes": "Tentang rasa rindu kepada tanah air yang tidak tergantikan, ke mana pun seseorang pergi."
-        }
-      ]
-    },
-    {
-      "session": "Bagian II: Semangat Merdeka",
-      "items": [
-        {
-          "no": "5",
-          "type": "",
-          "voice": "",
-          "title": "Maju Tak Gentar",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan Cornel Simanjuntak",
-          "notes": "Lagu perjuangan yang menyerukan keberanian untuk maju bersama."
-        },
-        {
-          "no": "6",
-          "type": "Solo",
-          "voice": "Tenor",
-          "title": "Gugur Bunga",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan Ismail Marzuki",
-          "notes": "Lagu duka untuk para pejuang yang gugur membela negeri."
-        },
-        {
-          "no": "7",
-          "type": "",
-          "voice": "",
-          "title": "Hari Merdeka",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan H. Mutahar",
-          "notes": "Lagu yang hampir selalu terdengar setiap 17 Agustus. Silakan ikut bernyanyi."
-        },
-        {
-          "no": "8",
-          "type": "",
-          "voice": "",
-          "title": "Indonesia Pusaka",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan Ismail Marzuki",
-          "notes": "Penutup konser, tentang Indonesia sebagai tempat lahir, tempat berlindung, dan tempat kembali."
-        }
-      ]
-    }
-  ],
   "composers": [
     {
       "name": "W. R. Supratman",

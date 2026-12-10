@@ -136,13 +136,15 @@
                       @if ($seat === null)
                         <span class="vcell void"></span>
                       @else
-                        <span class="vcell {{ isset($takenMap[$seat['id']]) ? 'taken' : '' }}" style="background: {{ $cats[$seat['category']]['color'] ?? '#888' }}" title="{{ $seat['id'] }}"></span>
+                        @php $cc = $cats[$seat['category']]['color'] ?? '#888888'; @endphp
+                        <span class="vcell {{ isset($takenMap[$seat['id']]) ? 'taken' : '' }}" style="--c: {{ $cc }}; --fg: {{ \App\Support\ConcertDefaults::onColor($cc) }}" title="{{ $seat['id'] }}">{{ preg_replace('/^[A-Z]+/', '', $seat['id']) }}</span>
                       @endif
                     @endforeach
                   </div>
                 @endforeach
               </div>
             </div>
+            <p class="seat-key"><span><i></i>{{ __('Terisi') }}</span><span><i class="free"></i>{{ __('Tersedia') }}</span></p>
           </div>
         </section>
       @endif

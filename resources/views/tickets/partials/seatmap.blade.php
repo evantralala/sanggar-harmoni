@@ -13,7 +13,7 @@
                 $cat = $cats[$seat['category']];
                 $isTaken = isset($takenMap[$seat['id']]);
               @endphp
-              <button type="button" class="seat {{ $isTaken ? 'taken' : '' }}" style="--c: {{ $cat['color'] }}"
+              <button type="button" class="seat {{ $isTaken ? 'taken' : '' }}" style="--c: {{ $cat['color'] }}; --fg: {{ \App\Support\ConcertDefaults::onColor($cat['color']) }}"
                       data-seat="{{ $seat['id'] }}" data-cat="{{ $seat['category'] }}"
                       @if ($isTaken || !empty($readonly)) disabled @endif
                       aria-label="{{ __('Kursi :seat', ['seat' => $seat['id']]) }}, {{ $cat['label'] }}{{ $isTaken ? ', ' . __('sudah dipesan') : '' }}">

@@ -298,6 +298,71 @@ class TicketingTest extends TestCase
         $this->assertSame(2, Order::query()->count());
     }
 
+    public function test_pembeli_membatalkan_pesanan_lalu_pesan_lagi_kursi_yang_sama(): void
+    {
+        Mail::fake();
+        $this->liveEvent();
+        $this->post('/tiket', $this->buyer(['A1', 'A2']));
+        $order = Order::query()->firstOrFail();
+        $this->assertSame('confirmed', $order->status);
+
+        $this->get($order->url())->assertSee('Batalkan pesanan');
+        $this->post(route('tickets.cancel', $order->code), ['t' => 'salah'])->assertNotFound();
+
+        $this->post(route('tickets.cancel', $order->code), ['t' => $order->access_token])
+            ->assertRedirect(route('tickets.show'))
+            ->assertSessionHas('status')
+            ->assertSessionHasInput('seats', ['A1', 'A2'])
+            ->assertSessionHasInput('email', 'budi@contoh.com');
+
+        $this->assertSame('cancelled', $order->fresh()->status);
+        $this->assertSame(0, OrderSeat::query()->count());
+        $this->get('/tiket')->assertOk()->assertSee('dibatalkan dan kursinya sudah dilepas')->assertSee('selected: ["A1","A2"]', false);
+
+        $this->post('/tiket', $this->buyer(['A1', 'A2']))->assertSessionHasNoErrors();
+        $this->assertSame(2, OrderSeat::query()->count());
+        $this->assertSame('confirmed', Order::query()->latest('id')->first()->status);
+    }
+
+    public function test_pembeli_membatalkan_pesanan_berbayar_yang_belum_dibayar(): void
+    {
+        config(['midtrans.server_key' => 'SB-server', 'midtrans.client_key' => 'SB-client']);
+        Http::fake([
+            'app.sandbox.midtrans.com/snap/v1/transactions' => Http::response(['token' => 'snap-123', 'redirect_url' => 'x']),
+            'api.sandbox.midtrans.com/*/status' => Http::response(['status_code' => '201', 'transaction_status' => 'pending', 'gross_amount' => '150000.00']),
+            'api.sandbox.midtrans.com/*/expire' => Http::response(['status_code' => '407', 'transaction_status' => 'expire']),
+        ]);
+        $this->liveEvent(['mode' => 'paid']);
+        $this->post('/tiket', $this->buyer(['A3']));
+        $order = Order::query()->firstOrFail();
+
+        $this->post(route('tickets.cancel', $order->code), ['t' => $order->access_token])->assertRedirect(route('tickets.show'));
+
+        $this->assertSame('cancelled', $order->fresh()->status);
+        $this->assertSame(0, OrderSeat::query()->count());
+        Http::assertSent(fn ($req) => str_ends_with($req->url(), '/v2/' . $order->code . '/expire'));
+    }
+
+    public function test_pesanan_lunas_dan_sudah_masuk_tidak_bisa_dibatalkan_pembeli(): void
+    {
+        Mail::fake();
+        $this->liveEvent();
+        $this->post('/tiket', $this->buyer(['B1']));
+        $order = Order::query()->firstOrFail();
+        OrderSeat::query()->update(['checked_in_at' => now()]);
+
+        $this->get($order->url())->assertDontSee('Batalkan pesanan');
+        $this->post(route('tickets.cancel', $order->code), ['t' => $order->access_token])
+            ->assertRedirect($order->url())
+            ->assertSessionHasErrors('order');
+        $this->assertSame('confirmed', $order->fresh()->status);
+
+        $order->forceFill(['status' => 'paid', 'mode' => 'paid'])->save();
+        OrderSeat::query()->update(['checked_in_at' => null]);
+        $this->post(route('tickets.cancel', $order->code), ['t' => $order->access_token])->assertSessionHasErrors('order');
+        $this->assertSame('paid', $order->fresh()->status);
+    }
+
     public function test_checkin_sekali_pakai(): void
     {
         Mail::fake();

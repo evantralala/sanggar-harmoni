@@ -16,6 +16,7 @@
   <form method="POST" action="{{ route('tickets.store') }}" id="orderForm" novalidate>
     @csrf
     @if ($errors->any())<p class="tk-alert">{{ $errors->first() }}</p>@endif
+    @if (session('status'))<p class="tk-alert ok" role="status">{{ session('status') }}</p>@endif
 
     <section class="tk-card">
       <h2>{{ __('Pilih kursi') }}</h2>

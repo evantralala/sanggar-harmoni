@@ -196,25 +196,55 @@
           "no": "1",
           "title": "O Come, All Ye Faithful",
           "composer": "John Francis Wade",
-          "performer": "Harmoni Choir & penonton"
+          "performer": "Harmoni Choir & penonton",
+          "song": {
+            "show": true,
+            "lyrics": "O come, all ye faithful, joyful and triumphant,\nO come ye, O come ye to Bethlehem;\nCome and behold him, born the King of angels:\nO come, let us adore him,\nO come, let us adore him,\nO come, let us adore him, Christ the Lord.",
+            "translation": "Datanglah, hai kalian yang setia, dengan sukacita dan kemenangan,\ndatanglah ke Betlehem;\nlihatlah Dia, Raja para malaikat yang baru lahir.\nMarilah kita menyembah Dia, Kristus Tuhan.",
+            "scripture": "Lukas 2:15",
+            "notes": "Teks Latinnya, Adeste Fideles, beredar sejak abad ke-18. Terjemahan Inggris yang paling sering dinyanyikan ditulis Frederick Oakeley pada 1841."
+          }
         },
         {
           "no": "2",
           "title": "Hark! The Herald Angels Sing",
           "composer": "Felix Mendelssohn",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "Hark! the herald angels sing,\n\"Glory to the newborn King;\npeace on earth, and mercy mild,\nGod and sinners reconciled!\"\nJoyful, all ye nations, rise,\njoin the triumph of the skies;\nwith th'angelic host proclaim,\n\"Christ is born in Bethlehem!\"\nHark! the herald angels sing,\n\"Glory to the newborn King!\"",
+            "translation": "Dengarlah, para malaikat bernyanyi:\n\"Kemuliaan bagi Raja yang baru lahir,\ndamai di bumi dan belas kasih,\nAllah dan manusia diperdamaikan.\"\nBangkitlah dengan gembira, hai segala bangsa,\nikutlah bersorak bersama langit.",
+            "scripture": "Lukas 2:13–14",
+            "notes": "Charles Wesley menulis teksnya pada 1739. Melodinya diambil dari karya Felix Mendelssohn, lalu dipasangkan dengan teks ini oleh William Cummings pada 1855."
+          }
         },
         {
           "no": "3",
           "title": "O Holy Night",
           "composer": "Adolphe Adam",
-          "performer": "Angelina Wijaya (Sopran)"
+          "performer": "Angelina Wijaya (Sopran)",
+          "song": {
+            "show": true,
+            "type": "Solo",
+            "voice": "Sopran",
+            "lyrics": "O holy night! The stars are brightly shining,\nIt is the night of our dear Saviour's birth.\nLong lay the world in sin and error pining,\nTill He appeared and the soul felt its worth.\nA thrill of hope, the weary world rejoices,\nFor yonder breaks a new and glorious morn.\nFall on your knees! O hear the angel voices!\nO night divine, O night when Christ was born;\nO night divine, O night, O night divine.",
+            "translation": "Malam kudus, bintang-bintang bersinar terang,\nmalam kelahiran Juruselamat kita.\nLama dunia merana dalam dosa,\nsampai Ia datang dan jiwa tahu betapa berharganya dirinya.\nSecercah harapan, dunia yang letih bersukacita,\nsebab pagi yang baru dan mulia telah merekah.",
+            "scripture": "Lukas 2:8–11",
+            "notes": "Adolphe Adam menggubah lagu ini di Prancis pada 1847. Terjemahan Inggrisnya dibuat John Sullivan Dwight. Lagu ini dibawakan solo, nikmati nada tinggi di bagian akhirnya."
+          }
         },
         {
           "no": "4",
           "title": "The First Noel",
           "composer": "Tradisional Inggris",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "The first Noel the angel did say\nWas to certain poor shepherds in fields as they lay;\nIn fields where they lay keeping their sheep,\nOn a cold winter's night that was so deep.\nNoel, Noel, Noel, Noel,\nBorn is the King of Israel.",
+            "translation": "Kabar Natal pertama disampaikan malaikat\nkepada gembala-gembala miskin di padang,\nyang sedang menjaga domba\npada malam musim dingin yang pekat.\nNoel, telah lahir Raja Israel.",
+            "scripture": "Lukas 2:8–12",
+            "notes": "Lagu rakyat Inggris yang dicetak pertama kali pada 1823. Kata Noel berasal dari bahasa Prancis dan berarti Natal."
+          }
         }
       ]
     },
@@ -234,25 +264,53 @@
           "no": "5",
           "title": "Angels We Have Heard on High",
           "composer": "Tradisional Prancis",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "Angels we have heard on high,\nSweetly singing o'er the plains,\nAnd the mountains in reply\nEchoing their joyous strains.\nGloria in excelsis Deo!\nGloria in excelsis Deo!",
+            "translation": "Kami mendengar malaikat di tempat tinggi\nbernyanyi merdu di atas padang,\ndan gunung-gunung menjawab,\nmenggemakan lagu sukacita mereka.\nKemuliaan bagi Allah di tempat yang mahatinggi!",
+            "scripture": "Lukas 2:13–14",
+            "notes": "Berasal dari lagu Prancis Les Anges dans nos campagnes. Bagian Gloria yang panjang menjadi tantangan napas bagi paduan suara."
+          }
         },
         {
           "no": "6",
           "title": "Go Tell It on the Mountain",
           "composer": "Spiritual Afrika-Amerika",
-          "performer": "Yohanes Pratama (Tenor) & Harmoni Choir"
+          "performer": "Yohanes Pratama (Tenor) & Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "Go, tell it on the mountain,\nOver the hills and everywhere;\nGo, tell it on the mountain\nThat Jesus Christ is born.\n\nWhile shepherds kept their watching\nO'er silent flocks by night,\nBehold throughout the heavens\nThere shone a holy light.",
+            "translation": "Pergilah, kabarkan di atas gunung,\ndi bukit-bukit dan di mana saja,\nbahwa Yesus Kristus telah lahir.\n\nKetika gembala berjaga\nmenjaga domba di malam sunyi,\nlihatlah, di seluruh langit\nbersinar cahaya kudus.",
+            "scripture": "Lukas 2:17–18",
+            "notes": "Lagu spiritual Afrika-Amerika yang dikumpulkan dan diterbitkan John Wesley Work Jr. pada awal abad ke-20."
+          }
         },
         {
           "no": "7",
           "title": "Silent Night",
           "composer": "Franz Xaver Gruber",
-          "performer": "Harmoni Choir & penonton"
+          "performer": "Harmoni Choir & penonton",
+          "song": {
+            "show": true,
+            "lyrics": "Silent night, holy night,\nAll is calm, all is bright\nRound yon virgin mother and child.\nHoly infant, so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.",
+            "translation": "Malam sunyi, malam kudus,\nsemua tenang, semua terang\ndi sekeliling ibu dan Anak itu.\nBayi kudus yang lembut,\ntidurlah dalam damai surgawi.",
+            "scripture": "Lukas 2:6–7",
+            "notes": "Joseph Mohr menulis teksnya dan Franz Xaver Gruber menggubah melodinya. Lagu ini pertama kali dinyanyikan di Oberndorf, Austria, pada malam Natal 1818."
+          }
         },
         {
           "no": "8",
           "title": "Joy to the World",
           "composer": "Lowell Mason, dari tema G. F. Handel",
-          "performer": "Harmoni Choir & penonton"
+          "performer": "Harmoni Choir & penonton",
+          "song": {
+            "show": true,
+            "lyrics": "Joy to the world, the Lord is come!\nLet earth receive her King;\nLet every heart prepare him room,\nAnd heaven and nature sing,\nAnd heaven and nature sing,\nAnd heaven, and heaven, and nature sing.",
+            "translation": "Bersukacitalah dunia, Tuhan telah datang!\nBiarlah bumi menyambut Rajanya,\nbiarlah setiap hati menyediakan tempat bagi-Nya,\ndan langit serta alam bernyanyi.",
+            "scripture": "Mazmur 98:4–9",
+            "notes": "Isaac Watts menulis teks ini pada 1719 berdasarkan Mazmur 98. Kami menutup konser dengan lagu ini, silakan ikut bernyanyi."
+          }
         }
       ]
     }
@@ -260,98 +318,6 @@
   "about": {
     "body": "Malam ini kami menyanyikan lagu-lagu Natal yang mungkin sudah Anda kenal sejak kecil, dari gereja, dari sekolah, atau dari radio di bulan Desember.\n\nBagian pertama bercerita tentang kabar kelahiran di Betlehem. Bagian kedua lebih tenang, ditutup dengan Silent Night dan Joy to the World.\n\nDi lagu-lagu tertentu kami mengajak Anda ikut bernyanyi. Tidak perlu malu, suara Anda bagian dari konser ini."
   },
-  "songs": [
-    {
-      "session": "Bagian I: Kabar dari Betlehem",
-      "items": [
-        {
-          "no": "1",
-          "type": "",
-          "voice": "",
-          "title": "O Come, All Ye Faithful",
-          "lyrics": "O come, all ye faithful, joyful and triumphant,\nO come ye, O come ye to Bethlehem;\nCome and behold him, born the King of angels:\nO come, let us adore him,\nO come, let us adore him,\nO come, let us adore him, Christ the Lord.",
-          "translation": "Datanglah, hai kalian yang setia, dengan sukacita dan kemenangan,\ndatanglah ke Betlehem;\nlihatlah Dia, Raja para malaikat yang baru lahir.\nMarilah kita menyembah Dia, Kristus Tuhan.",
-          "scripture": "Lukas 2:15",
-          "notes": "Teks Latinnya, Adeste Fideles, beredar sejak abad ke-18. Terjemahan Inggris yang paling sering dinyanyikan ditulis Frederick Oakeley pada 1841."
-        },
-        {
-          "no": "2",
-          "type": "",
-          "voice": "",
-          "title": "Hark! The Herald Angels Sing",
-          "lyrics": "Hark! the herald angels sing,\n\"Glory to the newborn King;\npeace on earth, and mercy mild,\nGod and sinners reconciled!\"\nJoyful, all ye nations, rise,\njoin the triumph of the skies;\nwith th'angelic host proclaim,\n\"Christ is born in Bethlehem!\"\nHark! the herald angels sing,\n\"Glory to the newborn King!\"",
-          "translation": "Dengarlah, para malaikat bernyanyi:\n\"Kemuliaan bagi Raja yang baru lahir,\ndamai di bumi dan belas kasih,\nAllah dan manusia diperdamaikan.\"\nBangkitlah dengan gembira, hai segala bangsa,\nikutlah bersorak bersama langit.",
-          "scripture": "Lukas 2:13–14",
-          "notes": "Charles Wesley menulis teksnya pada 1739. Melodinya diambil dari karya Felix Mendelssohn, lalu dipasangkan dengan teks ini oleh William Cummings pada 1855."
-        },
-        {
-          "no": "3",
-          "type": "Solo",
-          "voice": "Sopran",
-          "title": "O Holy Night",
-          "lyrics": "O holy night! The stars are brightly shining,\nIt is the night of our dear Saviour's birth.\nLong lay the world in sin and error pining,\nTill He appeared and the soul felt its worth.\nA thrill of hope, the weary world rejoices,\nFor yonder breaks a new and glorious morn.\nFall on your knees! O hear the angel voices!\nO night divine, O night when Christ was born;\nO night divine, O night, O night divine.",
-          "translation": "Malam kudus, bintang-bintang bersinar terang,\nmalam kelahiran Juruselamat kita.\nLama dunia merana dalam dosa,\nsampai Ia datang dan jiwa tahu betapa berharganya dirinya.\nSecercah harapan, dunia yang letih bersukacita,\nsebab pagi yang baru dan mulia telah merekah.",
-          "scripture": "Lukas 2:8–11",
-          "notes": "Adolphe Adam menggubah lagu ini di Prancis pada 1847. Terjemahan Inggrisnya dibuat John Sullivan Dwight. Lagu ini dibawakan solo, nikmati nada tinggi di bagian akhirnya."
-        },
-        {
-          "no": "4",
-          "type": "",
-          "voice": "",
-          "title": "The First Noel",
-          "lyrics": "The first Noel the angel did say\nWas to certain poor shepherds in fields as they lay;\nIn fields where they lay keeping their sheep,\nOn a cold winter's night that was so deep.\nNoel, Noel, Noel, Noel,\nBorn is the King of Israel.",
-          "translation": "Kabar Natal pertama disampaikan malaikat\nkepada gembala-gembala miskin di padang,\nyang sedang menjaga domba\npada malam musim dingin yang pekat.\nNoel, telah lahir Raja Israel.",
-          "scripture": "Lukas 2:8–12",
-          "notes": "Lagu rakyat Inggris yang dicetak pertama kali pada 1823. Kata Noel berasal dari bahasa Prancis dan berarti Natal."
-        }
-      ]
-    },
-    {
-      "session": "Bagian II: Malam Kudus",
-      "items": [
-        {
-          "no": "5",
-          "type": "",
-          "voice": "",
-          "title": "Angels We Have Heard on High",
-          "lyrics": "Angels we have heard on high,\nSweetly singing o'er the plains,\nAnd the mountains in reply\nEchoing their joyous strains.\nGloria in excelsis Deo!\nGloria in excelsis Deo!",
-          "translation": "Kami mendengar malaikat di tempat tinggi\nbernyanyi merdu di atas padang,\ndan gunung-gunung menjawab,\nmenggemakan lagu sukacita mereka.\nKemuliaan bagi Allah di tempat yang mahatinggi!",
-          "scripture": "Lukas 2:13–14",
-          "notes": "Berasal dari lagu Prancis Les Anges dans nos campagnes. Bagian Gloria yang panjang menjadi tantangan napas bagi paduan suara."
-        },
-        {
-          "no": "6",
-          "type": "",
-          "voice": "",
-          "title": "Go Tell It on the Mountain",
-          "lyrics": "Go, tell it on the mountain,\nOver the hills and everywhere;\nGo, tell it on the mountain\nThat Jesus Christ is born.\n\nWhile shepherds kept their watching\nO'er silent flocks by night,\nBehold throughout the heavens\nThere shone a holy light.",
-          "translation": "Pergilah, kabarkan di atas gunung,\ndi bukit-bukit dan di mana saja,\nbahwa Yesus Kristus telah lahir.\n\nKetika gembala berjaga\nmenjaga domba di malam sunyi,\nlihatlah, di seluruh langit\nbersinar cahaya kudus.",
-          "scripture": "Lukas 2:17–18",
-          "notes": "Lagu spiritual Afrika-Amerika yang dikumpulkan dan diterbitkan John Wesley Work Jr. pada awal abad ke-20."
-        },
-        {
-          "no": "7",
-          "type": "",
-          "voice": "",
-          "title": "Silent Night",
-          "lyrics": "Silent night, holy night,\nAll is calm, all is bright\nRound yon virgin mother and child.\nHoly infant, so tender and mild,\nSleep in heavenly peace,\nSleep in heavenly peace.",
-          "translation": "Malam sunyi, malam kudus,\nsemua tenang, semua terang\ndi sekeliling ibu dan Anak itu.\nBayi kudus yang lembut,\ntidurlah dalam damai surgawi.",
-          "scripture": "Lukas 2:6–7",
-          "notes": "Joseph Mohr menulis teksnya dan Franz Xaver Gruber menggubah melodinya. Lagu ini pertama kali dinyanyikan di Oberndorf, Austria, pada malam Natal 1818."
-        },
-        {
-          "no": "8",
-          "type": "",
-          "voice": "",
-          "title": "Joy to the World",
-          "lyrics": "Joy to the world, the Lord is come!\nLet earth receive her King;\nLet every heart prepare him room,\nAnd heaven and nature sing,\nAnd heaven and nature sing,\nAnd heaven, and heaven, and nature sing.",
-          "translation": "Bersukacitalah dunia, Tuhan telah datang!\nBiarlah bumi menyambut Rajanya,\nbiarlah setiap hati menyediakan tempat bagi-Nya,\ndan langit serta alam bernyanyi.",
-          "scripture": "Mazmur 98:4–9",
-          "notes": "Isaac Watts menulis teks ini pada 1719 berdasarkan Mazmur 98. Kami menutup konser dengan lagu ini, silakan ikut bernyanyi."
-        }
-      ]
-    }
-  ],
   "composers": [
     {
       "name": "George Frideric Handel",

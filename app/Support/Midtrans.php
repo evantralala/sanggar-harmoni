@@ -79,6 +79,19 @@ class Midtrans
         return is_array($data) && isset($data['transaction_status']) ? $data : null;
     }
 
+    public static function expire(string $code): void
+    {
+        if (!Ticketing::gatewayReady()) return;
+        try {
+            $response = self::client()->post(self::apiBase() . '/v2/' . rawurlencode($code) . '/expire');
+            if (!$response->successful() && $response->status() !== 404) {
+                Log::warning('Midtrans expire ' . $code . ': ' . $response->status() . ' ' . mb_substr($response->body(), 0, 300));
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
     public static function signatureKey(): string
     {
         $key = (string) config('midtrans.signature_key');

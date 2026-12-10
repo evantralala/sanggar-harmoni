@@ -54,6 +54,8 @@ window.concertAdmin = function () {
   };
 
   const loadedFonts = new Set();
+  let cropper = null;
+  let cropBase = 0;
 
   return {
     data: keyify(boot.data),
@@ -72,6 +74,8 @@ window.concertAdmin = function () {
     status: "",
     statusType: "",
     progress: {},
+    nameWas: "",
+    crop: { open: false, ratios: [], ratio: "free", zoom: 0, aspect: 1 },
 
     init() {
       this.$watch("data", () => { this.dirty = true; }, { deep: true });
@@ -89,6 +93,43 @@ window.concertAdmin = function () {
     add(list, item) { list.push(keyify(JSON.parse(JSON.stringify(item)))); },
     remove(list, i, what = t("item ini")) { if (confirm(t("Hapus :what?", { what }))) list.splice(i, 1); },
     duplicate(list, i) { list.splice(i + 1, 0, keyify(strip(JSON.parse(JSON.stringify(list[i]))))); },
+
+    newProgramItem(b) {
+      const nums = b.items.map((i) => parseInt(i.no, 10)).filter((n) => !Number.isNaN(n));
+      const all = this.data.program.flatMap((x) => x.items || []).map((i) => parseInt(i.no, 10)).filter((n) => !Number.isNaN(n));
+      const next = nums.length ? Math.max(...nums) + 1 : (all.length ? Math.max(...all) + 1 : b.items.length + 1);
+      return { no: String(next), title: "", composer: "", performer: "", song: { show: true, type: "", voice: "", lyrics: "", translation: "", scripture: "", notes: "" } };
+    },
+    songCount() {
+      const items = this.data.program.filter((b) => b.type === "session").flatMap((b) => b.items);
+      return { all: items.length, shown: items.filter((i) => i.song && i.song.show).length };
+    },
+    uniq(list) { return [...new Set(list.map((n) => String(n || "").trim()).filter(Boolean))]; },
+    composerNames() { return this.uniq(this.data.composers.map((c) => c.name)); },
+    performerNames() {
+      const d = this.data;
+      return this.uniq([
+        d.choir.name,
+        ...d.conductors.map((p) => p.name),
+        ...d.soloists.map((p) => p.name),
+        ...d.soloists.filter((p) => p.name && p.role).map((p) => `${p.name} (${p.role})`),
+        ...d.accompanists.flatMap((g) => g.people.filter((p) => p.leader).map((p) => p.name)),
+      ]);
+    },
+    renamed(before, after) {
+      const from = String(before || "").trim(), to = String(after || "").trim();
+      if (!from || !to || from === to) return;
+      const re = new RegExp(`(^|[^\\p{L}\\p{N}])${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}\\p{N}])`, "gu");
+      let n = 0;
+      this.data.program.forEach((b) => (b.items || []).forEach((it) => {
+        ["performer", "composer"].forEach((f) => {
+          const next = String(it[f] || "").replace(re, (m, pre) => pre + to);
+          if (next !== it[f]) { it[f] = next; n += 1; }
+        });
+      }));
+      this.nameWas = to;
+      if (n) this.flash(t("Nama juga diganti di :n baris Program.", { n }), "ok");
+    },
 
     bulkAdd(g) {
       const lines = String(g._bulk || "").split("\n").map((l) => l.trim()).filter(Boolean);
@@ -191,10 +232,97 @@ window.concertAdmin = function () {
       return m ? m[1] : "";
     },
 
-    upload(event, obj, field, kind = "image", max = 1600) {
+    upload(event, obj, field, kind = "image", max = 1600, ratios = null) {
       const file = event.target.files && event.target.files[0];
       event.target.value = "";
       if (!file) return;
+      if (kind === "image" && window.Cropper && file.type !== "image/gif") {
+        this.openCrop(URL.createObjectURL(file), obj, field, max, ratios, /png|webp/.test(file.type));
+        return;
+      }
+      this.sendFile(file, obj, field, kind, max);
+    },
+    recrop(obj, field, max = 1600, ratios = null) {
+      if (!obj[field] || !window.Cropper) return;
+      this.openCrop(obj[field], obj, field, max, ratios, /\.(png|webp)(\?|$)/i.test(obj[field]));
+    },
+    openCrop(src, obj, field, max, ratios, alpha) {
+      const list = Array.isArray(ratios) && ratios.length ? ratios : ["free"];
+      this.crop = { open: true, obj, field, max, ratios: list, ratio: list[0], alpha, zoom: 0, aspect: this.ratioValue(list[0]) || 1, src };
+      const img = this.$refs.cropImg;
+      this.$refs.cropDialog.showModal();
+      if (cropper) { cropper.destroy(); cropper = null; }
+      img.onload = () => {
+        cropper = new window.Cropper(img, {
+          aspectRatio: this.ratioValue(this.crop.ratio),
+          viewMode: 1,
+          dragMode: "move",
+          autoCropArea: 1,
+          background: false,
+          toggleDragModeOnDblclick: false,
+          preview: this.$refs.cropPreview,
+          ready: () => { cropBase = cropper.getCanvasData().width / cropper.getImageData().naturalWidth; this.crop.zoom = 0; },
+          zoom: (e) => { if (cropBase) this.crop.zoom = Math.max(0, Math.min(100, Math.round(((e.detail.ratio / cropBase) - 1) / 4 * 100))); },
+          crop: (e) => { if (e.detail.width && e.detail.height) this.crop.aspect = e.detail.width / e.detail.height; },
+        });
+      };
+      img.src = src;
+    },
+    startParts() {
+      const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(this.data.meta.startAt || "");
+      return m ? m.slice(1).map(Number) : null;
+    },
+    autoDate() {
+      const p = this.startParts();
+      if (!p) return "";
+      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      return `${days[new Date(p[0], p[1] - 1, p[2], 12).getDay()]}, ${p[2]} ${months[p[1] - 1]} ${p[0]}`;
+    },
+    autoTime() {
+      const p = this.startParts();
+      if (!p) return "";
+      return `${String(p[3]).padStart(2, "0")}.${String(p[4]).padStart(2, "0")} ${boot.zone || ""}`.trim();
+    },
+    ratioValue(r) {
+      if (!r || r === "free") return NaN;
+      const [a, b] = String(r).split("/").map(Number);
+      return b ? a / b : a;
+    },
+    ratioLabel(r) { return r === "free" ? t("Bebas") : String(r).replace("/", ":").replace(/^1$/, "1:1"); },
+    setRatio(r) {
+      this.crop.ratio = r;
+      if (cropper) cropper.setAspectRatio(this.ratioValue(r));
+    },
+    cropZoom() {
+      if (cropper && cropBase) cropper.zoomTo(cropBase * (1 + (this.crop.zoom / 100) * 4));
+    },
+    cropRotate() {
+      if (cropper) cropper.rotate(90);
+    },
+    cropClosed() {
+      if (cropper) { cropper.destroy(); cropper = null; }
+      if (this.crop.src && this.crop.src.startsWith("blob:")) URL.revokeObjectURL(this.crop.src);
+      this.crop.open = false;
+    },
+    cropCancel() { this.$refs.cropDialog.close(); },
+    cropApply() {
+      if (!cropper) return;
+      const { obj, field, max, alpha } = this.crop;
+      const canvas = cropper.getCroppedCanvas({ maxWidth: max, maxHeight: max, imageSmoothingEnabled: true, imageSmoothingQuality: "high" });
+      if (!canvas) return;
+      const done = (blob) => {
+        if (!blob) { this.flash(t("Foto gagal diproses."), "error"); return; }
+        const ext = blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
+        this.$refs.cropDialog.close();
+        this.sendFile(new File([blob], `foto.${ext}`, { type: blob.type }), obj, field, "image", max);
+      };
+      canvas.toBlob((blob) => {
+        if (blob && blob.type === "image/webp") return done(blob);
+        canvas.toBlob(done, alpha ? "image/png" : "image/jpeg", 0.88);
+      }, "image/webp", 0.86);
+    },
+    sendFile(file, obj, field, kind, max) {
       const id = obj._k + field;
       const fd = new FormData();
       fd.append("file", file);

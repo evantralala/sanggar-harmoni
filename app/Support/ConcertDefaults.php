@@ -168,7 +168,6 @@ class ConcertDefaults
             'houseRules' => [],
             'program' => [],
             'about' => ['body' => ''],
-            'songs' => [],
             'composers' => [],
             'choir' => ['name' => '', 'photo' => '', 'bio' => ''],
             'conductors' => [],
@@ -234,34 +233,25 @@ class ConcertDefaults
             'text' => self::str($r['text'] ?? '', 600),
         ]);
 
-        $d['program'] = self::list($in['program'] ?? [], fn ($b) => [
+        $legacy = array_key_exists('songs', $in);
+        $program = $legacy
+            ? self::mergeLegacySongs(self::arr($in['program'] ?? null), self::arr($in['songs'] ?? null))
+            : ($in['program'] ?? []);
+        $d['program'] = self::list($program, fn ($b) => [
             'type' => ($b['type'] ?? '') === 'intermission' ? 'intermission' : 'session',
             'title' => self::str($b['title'] ?? '', 150),
             'time' => self::str($b['time'] ?? '', 60),
             'showTime' => self::bool($b['showTime'] ?? true),
-            'items' => self::list($b['items'] ?? [], fn ($i) => [
+            'items' => ($b['type'] ?? '') === 'intermission' ? [] : self::list($b['items'] ?? [], fn ($i) => [
                 'no' => self::str($i['no'] ?? '', 10),
                 'title' => self::str($i['title'] ?? '', 200),
                 'composer' => self::str($i['composer'] ?? '', 120),
                 'performer' => self::str($i['performer'] ?? '', 200),
+                'song' => self::song(self::arr($i['song'] ?? null), !$legacy),
             ]),
         ]);
 
         $d['about']['body'] = self::str(self::arr($in['about'] ?? null)['body'] ?? '', 6000);
-
-        $d['songs'] = self::list($in['songs'] ?? [], fn ($g) => [
-            'session' => self::str($g['session'] ?? '', 150),
-            'items' => self::list($g['items'] ?? [], fn ($s) => [
-                'no' => self::str($s['no'] ?? '', 10),
-                'type' => self::str($s['type'] ?? '', 60),
-                'voice' => self::str($s['voice'] ?? '', 60),
-                'title' => self::str($s['title'] ?? '', 200),
-                'lyrics' => self::str($s['lyrics'] ?? '', 6000),
-                'translation' => self::str($s['translation'] ?? '', 6000),
-                'scripture' => self::str($s['scripture'] ?? '', 150),
-                'notes' => self::str($s['notes'] ?? '', 2000),
-            ]),
-        ]);
 
         $person = fn ($p) => [
             'name' => self::str($p['name'] ?? '', 120),
@@ -322,6 +312,90 @@ class ConcertDefaults
         }
 
         return $d;
+    }
+
+    public const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    public const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    public const ZONES = ['Asia/Jakarta' => 'WIB', 'Asia/Pontianak' => 'WIB', 'Asia/Makassar' => 'WITA', 'Asia/Jayapura' => 'WIT'];
+
+    public static function display(array $d): array
+    {
+        $start = $d['meta']['startAt'] ?? '';
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/', $start, $m)) return $d;
+        if (($d['meta']['date'] ?? '') === '') {
+            $dow = (int) date('w', mktime(12, 0, 0, (int) $m[2], (int) $m[3], (int) $m[1]));
+            $d['meta']['date'] = self::DAYS[$dow] . ', ' . (int) $m[3] . ' ' . self::MONTHS[(int) $m[2] - 1] . ' ' . $m[1];
+        }
+        if (($d['meta']['time'] ?? '') === '') {
+            $zone = self::ZONES[config('app.timezone')] ?? '';
+            $d['meta']['time'] = trim($m[4] . '.' . $m[5] . ' ' . $zone);
+        }
+        return $d;
+    }
+
+    private static function song(array $s, bool $showByDefault): array
+    {
+        return [
+            'show' => self::bool($s['show'] ?? $showByDefault),
+            'type' => self::str($s['type'] ?? '', 60),
+            'voice' => self::str($s['voice'] ?? '', 60),
+            'lyrics' => self::str($s['lyrics'] ?? '', 6000),
+            'translation' => self::str($s['translation'] ?? '', 6000),
+            'scripture' => self::str($s['scripture'] ?? '', 150),
+            'notes' => self::str($s['notes'] ?? '', 2000),
+        ];
+    }
+
+    public static function titleKey(string $title): string
+    {
+        return preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower($title));
+    }
+
+    private static function mergeLegacySongs(array $program, array $groups): array
+    {
+        $program = array_values(array_filter($program, 'is_array'));
+        $used = [];
+        foreach ($groups as $g) {
+            if (!is_array($g)) continue;
+            foreach (self::arr($g['items'] ?? null) as $s) {
+                if (!is_array($s)) continue;
+                $key = self::titleKey((string) ($s['title'] ?? ''));
+                $song = ['show' => true] + array_intersect_key($s, array_flip(['type', 'voice', 'lyrics', 'translation', 'scripture', 'notes']));
+                $hit = null;
+                foreach ($program as $bi => $b) {
+                    if (($b['type'] ?? '') === 'intermission') continue;
+                    foreach (self::arr($b['items'] ?? null) as $ii => $item) {
+                        if (isset($used[$bi][$ii]) || !is_array($item)) continue;
+                        if ($key !== '' && self::titleKey((string) ($item['title'] ?? '')) === $key) {
+                            $hit = [$bi, $ii];
+                            break 2;
+                        }
+                    }
+                }
+                if ($hit === null) {
+                    $group = self::str($g['session'] ?? '', 150);
+                    $bi = null;
+                    foreach ($program as $i => $b) {
+                        if (($b['type'] ?? '') !== 'intermission' && $group !== '' && self::titleKey((string) ($b['title'] ?? '')) !== '' && str_contains(self::titleKey($group), self::titleKey((string) $b['title']))) {
+                            $bi = $i;
+                            break;
+                        }
+                    }
+                    if ($bi === null) {
+                        $program[] = ['type' => 'session', 'title' => $group, 'time' => '', 'showTime' => true, 'items' => []];
+                        $bi = array_key_last($program);
+                    }
+                    $program[$bi]['items'] = array_values(self::arr($program[$bi]['items'] ?? null));
+                    $program[$bi]['items'][] = ['no' => (string) ($s['no'] ?? ''), 'title' => (string) ($s['title'] ?? ''), 'composer' => '', 'performer' => ''];
+                    $hit = [$bi, array_key_last($program[$bi]['items'])];
+                }
+                [$bi, $ii] = $hit;
+                $used[$bi][$ii] = true;
+                $program[$bi]['items'][$ii]['song'] = $song;
+            }
+        }
+
+        return $program;
     }
 
     public static function presetTheme(string $id): array

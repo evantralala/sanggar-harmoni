@@ -3,6 +3,8 @@
 @section('body')
   @include('tickets.partials.event-head')
 
+  @if ($errors->any())<p class="tk-alert">{{ $errors->first() }}</p>@endif
+
   <section class="tk-card tk-order">
     <div class="tk-order-head">
       <div>
@@ -28,8 +30,17 @@
       <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
     @elseif ($order->status === 'cancelled')
       <p>{{ __('Pesanan ini dibatalkan.') }}</p>
+      <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
     @elseif ($order->status === 'refund')
       <p>{{ __('Pembayaran diterima, tetapi kursi sudah tidak tersedia. Panitia akan menghubungi kamu untuk pengembalian dana.') }}</p>
+    @endif
+
+    @if ($cancellable)
+      <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
+        @csrf
+        <input type="hidden" name="t" value="{{ $order->access_token }}">
+        <button class="tk-btn ghost wide" type="submit">{{ __('Batalkan pesanan') }}</button>
+      </form>
     @endif
   </section>
 

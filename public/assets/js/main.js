@@ -10,7 +10,7 @@
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   const roman = (n) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][n - 1] || String(n);
   const paras = (text) => String(text || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-    .map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+    .map((p) => `<p class="jt" lang="id">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
   const link = (url, inner) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : inner;
   const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")}, ${t("dan")} ${a[a.length - 1]}`;
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; return el; };
@@ -35,10 +35,19 @@
     return !s || !s.options || s.options[name] !== false;
   };
 
+  function songGroups() {
+    let n = 0;
+    return (data.program || []).filter((b) => b.type !== "intermission").map((b) => {
+      n += 1;
+      return { num: n, title: b.title, items: (b.items || []).filter((it) => it.song && it.song.show) };
+    }).filter((g) => g.items.length);
+  }
+
   function autoEyebrows() {
     const people = (groups) => count(groups, (g) => (g.people || []).length);
+    const sg = songGroups();
     const auto = {
-      songs: (data.songs || []).length ? t(":n lagu dalam :m sesi", { n: count(data.songs, (g) => (g.items || []).length), m: data.songs.length }) : "",
+      songs: sg.length ? t(":n lagu dalam :m sesi", { n: count(sg, (g) => g.items.length), m: sg.length }) : "",
       soloists: list((data.soloists || []).map((s) => s.role).filter(Boolean)),
       members: (data.members || []).length && opt("members", "showCount") ? t(":n penyanyi dalam :m kelompok suara", { n: people(data.members), m: data.members.length }) : "",
       accompanists: (data.accompanists || []).length && opt("accompanists", "showCount") ? t(":n pemusik", { n: people(data.accompanists) }) : "",
@@ -98,7 +107,7 @@
   function renderRules() {
     const el = $("rulesList");
     if (el && !opt("rules", "showNumbers")) el.classList.add("no-num");
-    set("rulesList", (data.houseRules || []).map((r) => `<li><strong>${esc(r.title)}</strong><span>${esc(r.text)}</span></li>`).join(""));
+    set("rulesList", (data.houseRules || []).map((r) => `<li><strong>${esc(r.title)}</strong><span class="jt" lang="id">${esc(r.text)}</span></li>`).join(""));
   }
 
   function renderProgram() {
@@ -136,25 +145,31 @@
 
   function renderSongs() {
     const o = { no: opt("songs", "showNumber"), kind: opt("songs", "showKind"), tr: opt("songs", "showTranslation"), ref: opt("songs", "showScripture"), note: opt("songs", "showNotes") };
-    const el = set("songList", (data.songs || []).map((g) => `
+    const el = set("songList", songGroups().map((g) => `
       <div class="song-group">
-        ${g.session ? `<h3 class="song-group-title">${esc(g.session)}</h3>` : ""}
-        ${(g.items || []).map((s) => `
-          <details class="song">
-            <summary>
-              <span class="song-no">${o.no ? esc(s.no) : ""}</span>
-              <span><span class="song-title">${esc(s.title)}</span>${o.kind && (s.type || s.voice) ? `<span class="song-kind">${[s.type, s.voice].filter(Boolean).map(esc).join(", ")}</span>` : ""}</span>
-              ${SVG.plus}
-            </summary>
-            <div class="song-body">
-              <div class="song-cols">
+        <h3 class="song-group-title">${esc(g.title ? t("Sesi :n: :title", { n: roman(g.num), title: g.title }) : t("Sesi :n", { n: roman(g.num) }))}</h3>
+        ${g.items.map((it) => {
+          const s = it.song;
+          const head = `
+              <span class="song-no">${o.no ? esc(it.no) : ""}</span>
+              <span><span class="song-title">${esc(it.title)}</span>${o.kind && (s.type || s.voice) ? `<span class="song-kind">${[s.type, s.voice].filter(Boolean).map(esc).join(", ")}</span>` : ""}</span>`;
+          const body = [
+            s.lyrics || (s.translation && o.tr) ? `<div class="song-cols">
                 ${s.lyrics ? `<div><h4>${esc(t("Lirik"))}</h4><p class="lyric">${esc(s.lyrics)}</p></div>` : ""}
                 ${s.translation && o.tr ? `<div><h4>${esc(t("Terjemahan"))}</h4><p class="lyric tr">${esc(s.translation)}</p></div>` : ""}
-              </div>
-              ${s.scripture && o.ref ? `<p class="song-ref">${esc(s.scripture)}</p>` : ""}
-              ${s.notes && o.note ? `<p class="song-note">${esc(s.notes)}</p>` : ""}
-            </div>
-          </details>`).join("")}
+              </div>` : "",
+            s.scripture && o.ref ? `<p class="song-ref">${esc(s.scripture)}</p>` : "",
+            s.notes && o.note ? `<p class="song-note jt" lang="id">${esc(s.notes)}</p>` : "",
+          ].join("");
+          if (!body) return `<div class="song song-plain"><div class="song-head">${head}</div></div>`;
+          return `
+          <details class="song">
+            <summary>${head}
+              ${SVG.plus}
+            </summary>
+            <div class="song-body">${body}</div>
+          </details>`;
+        }).join("")}
       </div>`).join(""));
     const btn = $("toggleAll");
     if (!el || !btn) return;
@@ -220,7 +235,7 @@
         <div>
           ${p.role ? `<p class="eyebrow">${esc(p.role)}</p>` : ""}
           <h3>${esc(p.name)}</h3>
-          ${p.bio && bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
+          ${p.bio && bio ? `<p class="bio jt" lang="id">${esc(p.bio)}</p>` : ""}
         </div>
       </article>`).join(""));
     if (el && (data.soloists || []).length > 1) el.insertAdjacentHTML("afterend", `<p class="swipe-hint">${esc(t("Geser untuk melihat solois lainnya"))}</p>`);
@@ -332,6 +347,41 @@
       .forEach((el) => { el.classList.add("reveal"); rev.observe(el); });
   }
 
+  function syllables(word) {
+    const low = word.toLowerCase();
+    const isV = (c) => "aiueoéè".includes(c);
+    const units = [];
+    for (let i = 0; i < low.length;) {
+      const two = low.slice(i, i + 2);
+      const len = ["ng", "ny", "kh", "sy"].includes(two) ? 2 : 1;
+      units.push({ at: i, v: isV(low[i]), len });
+      i += len;
+    }
+    const cuts = [];
+    for (let i = 0; i < units.length; i++) {
+      if (!units[i].v) continue;
+      let j = i + 1;
+      while (j < units.length && !units[j].v) j++;
+      if (j >= units.length) break;
+      const cons = j - i - 1;
+      if (cons === 1) cuts.push(units[i + 1].at);
+      else if (cons >= 2) cuts.push(units[i + 2].at);
+      i = j - 1;
+    }
+    let out = "", last = 0;
+    cuts.filter((c) => c >= 3 && word.length - c >= 3).forEach((c) => { out += word.slice(last, c) + "\u00AD"; last = c; });
+    return out + word.slice(last);
+  }
+
+  function hyphenate() {
+    document.querySelectorAll('.jt[lang="id"]').forEach((el) => {
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      nodes.forEach((n) => { n.nodeValue = n.nodeValue.replace(/[A-Za-zÀ-ÿ]{7,}/g, syllables); });
+    });
+  }
+
   autoEyebrows();
   setupHero();
   setupCountdown();
@@ -345,6 +395,7 @@
   renderSoloists();
   renderRosters();
   renderFooter();
+  hyphenate();
   setupRail();
   setupScrollUI();
   setupReveal();

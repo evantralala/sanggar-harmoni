@@ -196,19 +196,28 @@
           "no": "1",
           "title": "Penampilan taiko",
           "composer": "",
-          "performer": "Grup Taiko Harmoni"
+          "performer": "Grup Taiko Harmoni",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "2",
           "title": "Sambutan",
           "composer": "",
-          "performer": "Ketua Sanggar Harmoni"
+          "performer": "Ketua Sanggar Harmoni",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "3",
           "title": "Pemutaran video sepuluh tahun perjalanan",
           "composer": "",
-          "performer": "Panitia"
+          "performer": "Panitia",
+          "song": {
+            "show": false
+          }
         }
       ]
     },
@@ -226,27 +235,67 @@
       "items": [
         {
           "no": "4",
-          "title": "Lagu-lagu Jepang",
+          "title": "Sakura Sakura",
           "composer": "",
-          "performer": "Harmoni Choir"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "Sakura, sakura,\nyayoi no sora wa\nmiwatasu kagiri,\nkasumi ka kumo ka,\nnioi zo izuru,\nizaya, izaya,\nmi ni yukan.",
+            "translation": "Sakura, sakura,\ndi langit bulan ketiga,\nsejauh mata memandang,\nkabut atau awan?\nHarumnya semerbak.\nAyo, ayo,\nkita pergi melihatnya.",
+            "scripture": "Lagu tradisional Jepang",
+            "notes": "Lagu rakyat Jepang tentang musim bunga sakura. Sering dimainkan dengan koto dan menjadi salah satu lagu Jepang yang paling dikenal di dunia."
+          }
         },
         {
           "no": "5",
-          "title": "Pengundian doorprize",
+          "title": "Furusato",
           "composer": "",
-          "performer": "Dimas Pratama (Pembawa acara)"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "lyrics": "Usagi oishi kano yama,\nkobuna tsurishi kano kawa,\nyume wa ima mo megurite,\nwasuregataki furusato.",
+            "translation": "Gunung tempat dulu kukejar kelinci,\nsungai tempat dulu kupancing ikan kecil,\nmimpi itu masih terus terkenang,\nkampung halaman yang tak terlupakan.",
+            "scripture": "Lirik Takano Tatsuyuki, musik Okano Teiichi (1914)",
+            "notes": "Lagu tentang rindu kampung halaman yang diajarkan di sekolah-sekolah Jepang sejak 1914."
+          }
         },
         {
           "no": "6",
-          "title": "Potong kue ulang tahun",
+          "title": "Ue o Muite Arukō",
           "composer": "",
-          "performer": "Pengurus & anggota"
+          "performer": "Harmoni Choir",
+          "song": {
+            "show": true,
+            "scripture": "Dipopulerkan Kyu Sakamoto (1961)",
+            "notes": "Dikenal di luar Jepang sebagai Sukiyaki. Lagu ceria tentang tetap menengadah agar air mata tidak jatuh."
+          }
         },
         {
           "no": "7",
+          "title": "Pengundian doorprize",
+          "composer": "",
+          "performer": "Dimas Pratama (Pembawa acara)",
+          "song": {
+            "show": false
+          }
+        },
+        {
+          "no": "8",
+          "title": "Potong kue ulang tahun",
+          "composer": "",
+          "performer": "Pengurus & anggota",
+          "song": {
+            "show": false
+          }
+        },
+        {
+          "no": "9",
           "title": "Foto bersama",
           "composer": "",
-          "performer": "Seluruh tamu"
+          "performer": "Seluruh tamu",
+          "song": {
+            "show": false
+          }
         }
       ]
     }
@@ -254,43 +303,6 @@
   "about": {
     "body": "Sepuluh tahun lalu kami mulai sebagai kelompok kecil yang berkumpul setiap Sabtu sore untuk menari, bermain musik, dan belajar budaya Jepang bersama.\n\nMalam ini kami ingin berterima kasih kepada semua yang pernah datang, berlatih, dan tampil bersama kami.\n\nTerima kasih sudah tumbuh bersama Sanggar Harmoni. Kanpai!"
   },
-  "songs": [
-    {
-      "session": "Lagu Malam Ini",
-      "items": [
-        {
-          "no": "1",
-          "type": "",
-          "voice": "",
-          "title": "Sakura Sakura",
-          "lyrics": "Sakura, sakura,\nyayoi no sora wa\nmiwatasu kagiri,\nkasumi ka kumo ka,\nnioi zo izuru,\nizaya, izaya,\nmi ni yukan.",
-          "translation": "Sakura, sakura,\ndi langit bulan ketiga,\nsejauh mata memandang,\nkabut atau awan?\nHarumnya semerbak.\nAyo, ayo,\nkita pergi melihatnya.",
-          "scripture": "Lagu tradisional Jepang",
-          "notes": "Lagu rakyat Jepang tentang musim bunga sakura. Sering dimainkan dengan koto dan menjadi salah satu lagu Jepang yang paling dikenal di dunia."
-        },
-        {
-          "no": "2",
-          "type": "",
-          "voice": "",
-          "title": "Furusato",
-          "lyrics": "Usagi oishi kano yama,\nkobuna tsurishi kano kawa,\nyume wa ima mo megurite,\nwasuregataki furusato.",
-          "translation": "Gunung tempat dulu kukejar kelinci,\nsungai tempat dulu kupancing ikan kecil,\nmimpi itu masih terus terkenang,\nkampung halaman yang tak terlupakan.",
-          "scripture": "Lirik Takano Tatsuyuki, musik Okano Teiichi (1914)",
-          "notes": "Lagu tentang rindu kampung halaman yang diajarkan di sekolah-sekolah Jepang sejak 1914."
-        },
-        {
-          "no": "3",
-          "type": "",
-          "voice": "",
-          "title": "Ue o Muite Arukō",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Dipopulerkan Kyu Sakamoto (1961)",
-          "notes": "Dikenal di luar Jepang sebagai Sukiyaki. Lagu ceria tentang tetap menengadah agar air mata tidak jatuh."
-        }
-      ]
-    }
-  ],
   "composers": [],
   "choir": {
     "name": "Sanggar Harmoni",

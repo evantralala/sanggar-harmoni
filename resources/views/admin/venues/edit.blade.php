@@ -27,6 +27,12 @@
         touch() { this.dirty = true; this.status = ''; },
         catOf(key) { return this.layout.categories.find((c) => c.key === key); },
         color(key) { const c = this.catOf(key); return c ? c.color : 'transparent'; },
+        ink(key) {
+          const hex = this.color(key);
+          if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return '#14110a';
+          const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.4 ? '#14110a' : '#ffffff';
+        },
         rowLabel(i) {
           let s = '', n = i + 1;
           while (n > 0) { n--; s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26); }
@@ -218,7 +224,7 @@
                 <button type="button" class="row-label" @click="fillRow(r)" x-text="rowLabel(r)"></button>
                 <template x-for="(v, c) in row" :key="r + '-' + c">
                   <span class="vcell" :class="!v && 'void'" :data-r="r" :data-c="c"
-                        :style="v ? 'background:' + color(v) : ''"
+                        :style="v ? 'background:' + color(v) + ';color:' + ink(v) : ''"
                         :title="v ? rowLabel(r) + seatNo(r, c) + ' ' + (catOf(v) ? catOf(v).label : '') : t('Lorong')"
                         @pointerdown="down($event, r, c)" x-text="v ? seatNo(r, c) : ''"></span>
                 </template>

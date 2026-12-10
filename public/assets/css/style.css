@@ -183,6 +183,7 @@ p { margin: 0 0 1em; }
 }
 .prose { font: 500 19px/1.7 var(--text); max-width: 64ch; color: color-mix(in srgb, var(--ink) 88%, transparent); }
 .prose p:last-child { margin-bottom: 0; }
+.jt { text-align: justify; text-align-last: start; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; overflow-wrap: break-word; }
 @media (min-width: 720px) { .band { padding: 120px 48px; } }
 
 @media (max-width: 719px) { main .band { padding-right: 34px; } .cards { margin-right: -34px; padding-right: 34px; } }
@@ -243,6 +244,7 @@ p { margin: 0 0 1em; }
 .song[open] { background: linear-gradient(180deg, var(--gold-soft), transparent 60%); }
 .song summary { list-style: none; cursor: pointer; min-height: 72px; padding: 16px 4px; display: grid; grid-template-columns: 40px minmax(0, 1fr) 32px; gap: 12px; align-items: center; }
 .song summary::-webkit-details-marker { display: none; }
+.song-plain .song-head { min-height: 72px; padding: 16px 4px; display: grid; grid-template-columns: 40px minmax(0, 1fr) 32px; gap: 12px; align-items: center; }
 .song-no { font: italic 24px var(--serif); color: var(--gold); }
 .song-title { display: block; font: 600 21px/1.25 var(--text); }
 .song-kind { display: block; font: italic 500 16px var(--text); color: var(--muted); margin-top: 2px; }

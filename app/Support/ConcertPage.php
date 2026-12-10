@@ -6,6 +6,7 @@ class ConcertPage
 {
     public static function response(array $data, bool $preview = false, ?string $backUrl = null, ?array $ticket = null)
     {
+        $data = ConcertDefaults::display($data);
         $sections = array_values(array_filter($data['sections'], fn ($s) => $s['visible']));
 
         return response()

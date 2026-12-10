@@ -10,6 +10,7 @@ class Lang
             'Video bumper', ':n hari lagi', 'Besok', 'Hari ini, :n jam lagi', ':n menit lagi', 'Konser sedang berlangsung',
             'Istirahat', 'mulai :time', 'Lirik', 'Terjemahan', 'Tutup semua', 'Buka semua',
             'Geser untuk melihat solois lainnya', ':n orang', 'pemimpin', 'pemimpin suara',
+            'Sesi :n: :title', 'Sesi :n',
         ],
         'ticket' => [
             'Belum ada kursi', 'Maksimal :n kursi', ':n kursi: :seats', 'Gratis', 'Memproses',
@@ -31,11 +32,12 @@ class Lang
             'Ganti video', 'Upload video MP4', 'Tampil', 'Disembunyikan', '(otomatis)', 'Aturan baru', 'Istirahat',
             'Sesi: :title', '(tanpa judul)', 'Teks istirahat', 'Judul sesi', 'Durasi (opsional)',
             'Jam mulai (opsional)', 'mis. 15 menit', 'mis. 19.00 WIB', 'Tampilkan durasi istirahat',
-            'Tampilkan jam mulai', 'Kelompok lagu', ':n lagu', 'Lagu baru', 'Nama belum diisi', 'Kelompok baru',
+            'Tampilkan jam mulai', 'Nama belum diisi', 'Kelompok baru',
             ':n orang', 'orang ini', 'Sponsor baru', 'Menyimpan…', 'Simpan', 'Menayangkan…', 'Tayangkan',
             'Kategori :n', ':n kursi', ':n kursi kategori ini akan dihapus dari denah. Lanjut?', 'Menyimpan', 'Gagal menyimpan',
             'Tersimpan', 'Panggung', 'Lorong', 'Gagal terhubung', 'Coba lagi',
             'Izin kamera ditolak. Ketik kode tiket di bawah.',
+            'Bebas', 'Foto gagal diproses.', ':n dari :m tampil', 'Nama juga diganti di :n baris Program.',
         ],
     ];
 

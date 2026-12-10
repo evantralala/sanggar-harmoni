@@ -196,19 +196,32 @@
           "no": "1",
           "title": "Pembukaan",
           "composer": "",
-          "performer": "Dimas Pratama (Pembawa acara)"
+          "performer": "Dimas Pratama (Pembawa acara)",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "2",
           "title": "Pembacaan ayat suci Al-Qur'an",
           "composer": "",
-          "performer": "Rahma Aulia (Qariah)"
+          "performer": "Rahma Aulia (Qariah)",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "3",
-          "title": "Takbir bersama",
+          "title": "Takbir Idulfitri",
           "composer": "",
-          "performer": "Grup Nasyid Harmoni & seluruh tamu"
+          "performer": "Grup Nasyid Harmoni & seluruh tamu",
+          "song": {
+            "show": true,
+            "lyrics": "Allāhu akbar, Allāhu akbar, Allāhu akbar,\nlā ilāha illallāhu wallāhu akbar,\nAllāhu akbar wa lillāhil-ḥamd.",
+            "translation": "Allah Mahabesar, Allah Mahabesar, Allah Mahabesar,\ntiada Tuhan selain Allah, dan Allah Mahabesar,\nAllah Mahabesar, dan segala puji hanya bagi Allah.",
+            "scripture": "QS. Al-Baqarah: 185",
+            "notes": "Takbir dikumandangkan sebagai ungkapan syukur setelah menyempurnakan puasa Ramadan. Silakan ikut melantunkan bersama."
+          }
         }
       ]
     },
@@ -222,19 +235,28 @@
           "no": "4",
           "title": "Sambutan",
           "composer": "",
-          "performer": "Perwakilan Sanggar Harmoni"
+          "performer": "Perwakilan Sanggar Harmoni",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "5",
           "title": "Tausiyah halalbihalal",
           "composer": "",
-          "performer": "Ust. Ahmad Fauzi"
+          "performer": "Ust. Ahmad Fauzi",
+          "song": {
+            "show": false
+          }
         },
         {
           "no": "6",
           "title": "Doa bersama",
           "composer": "",
-          "performer": "Ust. Ahmad Fauzi"
+          "performer": "Ust. Ahmad Fauzi",
+          "song": {
+            "show": false
+          }
         }
       ]
     },
@@ -252,21 +274,45 @@
       "items": [
         {
           "no": "7",
-          "title": "Penampilan nasyid",
+          "title": "Selawat Nabi",
           "composer": "",
-          "performer": "Grup Nasyid Harmoni"
+          "performer": "Grup Nasyid Harmoni",
+          "song": {
+            "show": true,
+            "lyrics": "Allāhumma ṣalli ʿalā Sayyidinā Muḥammad,\nwa ʿalā āli Sayyidinā Muḥammad.",
+            "translation": "Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad\ndan kepada keluarga junjungan kami Nabi Muhammad.",
+            "scripture": "QS. Al-Ahzab: 56",
+            "notes": "Selawat dilantunkan untuk memuliakan Nabi Muhammad. Grup nasyid membawakannya dengan iringan rebana."
+          }
         },
         {
           "no": "8",
-          "title": "Bersalam-salaman",
+          "title": "Selamat Hari Lebaran",
           "composer": "",
-          "performer": "Seluruh tamu"
+          "performer": "Grup Nasyid Harmoni",
+          "song": {
+            "show": true,
+            "scripture": "Ciptaan Ismail Marzuki",
+            "notes": "Lagu Lebaran yang akrab di telinga banyak keluarga Indonesia. Isinya ajakan untuk saling memaafkan di hari yang fitri."
+          }
         },
         {
           "no": "9",
+          "title": "Bersalam-salaman",
+          "composer": "",
+          "performer": "Seluruh tamu",
+          "song": {
+            "show": false
+          }
+        },
+        {
+          "no": "10",
           "title": "Makan bersama",
           "composer": "",
-          "performer": "Seluruh tamu"
+          "performer": "Seluruh tamu",
+          "song": {
+            "show": false
+          }
         }
       ]
     }
@@ -274,43 +320,6 @@
   "about": {
     "body": "Setelah sebulan berpuasa, Idulfitri mengajak kita kembali bersih dan saling membuka pintu maaf.\n\nSore ini kami ingin berkumpul bersama keluarga, sahabat, dan seluruh tim. Kami berterima kasih atas setiap kunjungan, masukan, dan doa sepanjang tahun ini.\n\nMohon maaf lahir dan batin atas segala kekurangan kami."
   },
-  "songs": [
-    {
-      "session": "Lantunan Sore Ini",
-      "items": [
-        {
-          "no": "1",
-          "type": "",
-          "voice": "",
-          "title": "Takbir Idulfitri",
-          "lyrics": "Allāhu akbar, Allāhu akbar, Allāhu akbar,\nlā ilāha illallāhu wallāhu akbar,\nAllāhu akbar wa lillāhil-ḥamd.",
-          "translation": "Allah Mahabesar, Allah Mahabesar, Allah Mahabesar,\ntiada Tuhan selain Allah, dan Allah Mahabesar,\nAllah Mahabesar, dan segala puji hanya bagi Allah.",
-          "scripture": "QS. Al-Baqarah: 185",
-          "notes": "Takbir dikumandangkan sebagai ungkapan syukur setelah menyempurnakan puasa Ramadan. Silakan ikut melantunkan bersama."
-        },
-        {
-          "no": "2",
-          "type": "",
-          "voice": "",
-          "title": "Selawat Nabi",
-          "lyrics": "Allāhumma ṣalli ʿalā Sayyidinā Muḥammad,\nwa ʿalā āli Sayyidinā Muḥammad.",
-          "translation": "Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad\ndan kepada keluarga junjungan kami Nabi Muhammad.",
-          "scripture": "QS. Al-Ahzab: 56",
-          "notes": "Selawat dilantunkan untuk memuliakan Nabi Muhammad. Grup nasyid membawakannya dengan iringan rebana."
-        },
-        {
-          "no": "3",
-          "type": "",
-          "voice": "",
-          "title": "Selamat Hari Lebaran",
-          "lyrics": "",
-          "translation": "",
-          "scripture": "Ciptaan Ismail Marzuki",
-          "notes": "Lagu Lebaran yang akrab di telinga banyak keluarga Indonesia. Isinya ajakan untuk saling memaafkan di hari yang fitri."
-        }
-      ]
-    }
-  ],
   "composers": [],
   "choir": {
     "name": "Grup Nasyid Harmoni",

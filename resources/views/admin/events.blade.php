@@ -18,7 +18,7 @@
 
   <div class="events">
     @forelse ($events as $ev)
-      @php  $c = $ev->content(); $m = $c['meta']; $unpub = $ev->is_live && $ev->hasUnpublished(); @endphp
+      @php  $c = \App\Support\ConcertDefaults::display($ev->content()); $m = $c['meta']; $unpub = $ev->is_live && $ev->hasUnpublished(); @endphp
       <article class="event {{ $ev->is_live ? 'is-live' : '' }}" style="--ev-bg: {{ $c['theme']['bg'] }}; --ev-accent: {{ $c['theme']['accent'] }}">
         <a class="ev-swatch" href="{{ route('admin.edit', $ev) }}" aria-hidden="true" tabindex="-1">
           @include('partials.ornament', ['key' => $c['theme']['ornament'], 'place' => 'glyph', 'img' => $c['theme']['ornamentImage']])

@@ -125,7 +125,39 @@ class TicketController extends Controller
             'theme' => $content['theme'],
             'snapUrl' => Midtrans::snapUrl(),
             'clientKey' => config('midtrans.client_key'),
+            'cancellable' => Ticketing::buyerCanCancel($order),
         ])->header('Cache-Control', 'no-store');
+    }
+
+    public function cancel(Request $request, string $code)
+    {
+        $order = Order::query()->where('code', $code)->first();
+        if (!$order || !hash_equals($order->access_token, (string) $request->input('t'))) {
+            abort(404);
+        }
+
+        if ($order->status === 'pending') {
+            $this->sync($order);
+            $order->refresh();
+        }
+
+        if (!Ticketing::buyerCanCancel($order)) {
+            return redirect($order->url())->withErrors(['order' => __('Pesanan ini sudah tidak bisa dibatalkan.')]);
+        }
+
+        if ($order->status === 'pending' && $order->mode === 'paid') {
+            Midtrans::expire($order->code);
+        }
+        Ticketing::release($order, 'cancelled');
+
+        return redirect()->route('tickets.show')
+            ->withInput([
+                'seats' => array_column($order->seats ?? [], 'seat'),
+                'name' => $order->name,
+                'email' => $order->email,
+                'phone' => $order->phone,
+            ])
+            ->with('status', __('Pesanan :code dibatalkan dan kursinya sudah dilepas.', ['code' => $order->code]));
     }
 
     public function notify(Request $request)

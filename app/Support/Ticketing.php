@@ -194,6 +194,14 @@ class Ticketing
         return $order;
     }
 
+    public static function buyerCanCancel(Order $order): bool
+    {
+        if ($order->status === 'pending') return true;
+        if ($order->status !== 'confirmed') return false;
+
+        return !$order->tickets()->whereNotNull('checked_in_at')->exists();
+    }
+
     public static function release(Order $order, string $status): void
     {
         DB::transaction(function () use ($order, $status) {
