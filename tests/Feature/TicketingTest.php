@@ -159,7 +159,7 @@ class TicketingTest extends TestCase
     public function test_notifikasi_midtrans_melunasi_pesanan(): void
     {
         Mail::fake();
-        config(['midtrans.server_key' => 'SB-server', 'midtrans.client_key' => 'SB-client']);
+        config(['midtrans.server_key' => 'SB-server', 'midtrans.client_key' => 'SB-client', 'midtrans.signature_key' => '']);
         Http::fake([
             'app.sandbox.midtrans.com/*' => Http::response(['token' => 'snap-123']),
             'api.sandbox.midtrans.com/*' => Http::response([
@@ -175,6 +175,36 @@ class TicketingTest extends TestCase
         $this->postJson('/tiket/midtrans/notifikasi', $payload + ['signature_key' => 'salah'])->assertForbidden();
 
         $payload['signature_key'] = hash('sha512', $order->code . '200' . '150000.00' . 'SB-server');
+        $this->postJson('/tiket/midtrans/notifikasi', $payload)->assertOk();
+
+        $order->refresh();
+        $this->assertSame('paid', $order->status);
+        $this->assertSame('qris', $order->payment_type);
+        Mail::assertSent(TicketMail::class);
+    }
+
+    public function test_notifikasi_midtrans_pakai_signature_secret_key(): void
+    {
+        Mail::fake();
+        config(['midtrans.server_key' => 'SB-server', 'midtrans.client_key' => 'SB-client', 'midtrans.signature_key' => 'SB-signature']);
+        Http::fake([
+            'app.sandbox.midtrans.com/*' => Http::response(['token' => 'snap-123']),
+            'api.sandbox.midtrans.com/*' => Http::response([
+                'status_code' => '200', 'transaction_status' => 'settlement', 'gross_amount' => '150000.00',
+                'payment_type' => 'qris', 'fraud_status' => 'accept',
+            ]),
+        ]);
+        $this->liveEvent(['mode' => 'paid']);
+        $this->post('/tiket', $this->buyer(['A2']));
+        $order = Order::query()->firstOrFail();
+
+        $payload = ['order_id' => $order->code, 'status_code' => '200', 'gross_amount' => '150000.00', 'transaction_status' => 'settlement'];
+        $this->postJson('/tiket/midtrans/notifikasi', $payload + ['signature_key' => 'salah'])->assertForbidden();
+
+        $old = hash('sha512', $order->code . '200' . '150000.00' . 'SB-server');
+        $this->postJson('/tiket/midtrans/notifikasi', $payload + ['signature_key' => $old])->assertForbidden();
+
+        $payload['signature_key'] = hash('sha512', $order->code . '200' . '150000.00' . 'SB-signature');
         $this->postJson('/tiket/midtrans/notifikasi', $payload)->assertOk();
 
         $order->refresh();

@@ -146,6 +146,7 @@ composer -V
 
    MIDTRANS_SERVER_KEY=
    MIDTRANS_CLIENT_KEY=
+   MIDTRANS_SIGNATURE_KEY=
    MIDTRANS_PRODUCTION=false
 
    ADMIN_USERNAME=admin
@@ -270,24 +271,34 @@ Rules:
   events. An event's seat map locks once it has active orders.
 - Expired orders are released whenever the ticket page or the admin panel opens, with no cron job.
 - Payment status is checked both ways: the Midtrans notification (`POST /tiket/midtrans/notifikasi`, SHA512 signature
-  verified and then matched against the status API) and a recheck whenever the e-ticket page opens.
+  verified with the Signature Secret Key and then matched against the status API) and a recheck whenever the e-ticket page opens.
 - If a payment arrives after its seats were released and booked by someone else, the order becomes **Needs refund**.
 - Paid mode cannot open until the Midtrans keys are set.
 
 ### Midtrans setup
 
-1. Sign up at [dashboard.midtrans.com](https://dashboard.midtrans.com) and copy the **Server Key** and **Client Key**
-   from Settings, Access Keys. Use Sandbox mode first.
-2. Put them in `.env`:
+1. Sign up at [dashboard.midtrans.com](https://dashboard.midtrans.com) and switch to **Sandbox** (orange sidebar).
+2. Open Settings, Access Keys:
+   - Click **Generate server key**, give it a name, set **Snap Checkout** to Write and **Core API** to Read, and keep
+     **No expiry**. The Server Key is shown only once, so copy it right away.
+   - Copy the **Client Key** and the **Signature Secret Key** (eye icon).
+3. Put them in `.env`:
    ```env
-   MIDTRANS_SERVER_KEY=SB-Mid-server-xxxx
-   MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxx
+   MIDTRANS_SERVER_KEY=
+   MIDTRANS_CLIENT_KEY=
+   MIDTRANS_SIGNATURE_KEY=
    MIDTRANS_PRODUCTION=false
    ```
-3. In the Midtrans dashboard, Settings, Payment, Notification URL, enter
+   then run `php artisan config:cache`.
+4. In Settings, Payment, Notification URL, set the Payment Notification URL to
    `https://your-domain/tiket/midtrans/notifikasi`.
-4. Once the account is approved for Production, switch to the Production keys, set `MIDTRANS_PRODUCTION=true`, and
-   run `php artisan config:cache`.
+5. Once the account is approved for Production, switch the dashboard to Production, repeat steps 2 to 4 there (the keys
+   are different), set `MIDTRANS_PRODUCTION=true`, and run `php artisan config:cache`.
+
+Since 28 October 2026 Midtrans signs notifications with the Signature Secret Key instead of the Server Key. If
+`MIDTRANS_SIGNATURE_KEY` is empty, the Server Key is used, which only works while both keys still match (accounts created before that date).
+If the status check is refused (HTTP 403), the Server Key is missing a permission; the error is written to
+`storage/logs/laravel.log`.
 
 Midtrans cannot send notifications to a laptop, but local orders still update when the e-ticket page is opened.
 

@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Order;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class Midtrans
 {
@@ -68,17 +69,31 @@ class Midtrans
     public static function status(string $code): ?array
     {
         $response = self::client()->get(self::apiBase() . '/v2/' . rawurlencode($code) . '/status');
-        if (!$response->successful()) return null;
+        if (!$response->successful()) {
+            if ($response->status() !== 404) {
+                Log::warning('Midtrans status ' . $code . ': ' . $response->status() . ' ' . mb_substr($response->body(), 0, 300));
+            }
+            return null;
+        }
         $data = $response->json();
         return is_array($data) && isset($data['transaction_status']) ? $data : null;
     }
 
+    public static function signatureKey(): string
+    {
+        $key = (string) config('midtrans.signature_key');
+        return $key !== '' ? $key : (string) config('midtrans.server_key');
+    }
+
     public static function validSignature(array $payload): bool
     {
-        $expected = hash('sha512',
-            ($payload['order_id'] ?? '') . ($payload['status_code'] ?? '') . ($payload['gross_amount'] ?? '') . config('midtrans.server_key'));
+        $secret = self::signatureKey();
+        if ($secret === '' || !isset($payload['signature_key'])) return false;
 
-        return isset($payload['signature_key']) && hash_equals($expected, (string) $payload['signature_key']);
+        $expected = hash('sha512',
+            ($payload['order_id'] ?? '') . ($payload['status_code'] ?? '') . ($payload['gross_amount'] ?? '') . $secret);
+
+        return hash_equals($expected, (string) $payload['signature_key']);
     }
 
     public static function apply(Order $order, array $data): Order
