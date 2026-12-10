@@ -230,7 +230,7 @@ class ConcertDefaults
 
         $d['houseRules'] = self::list($in['houseRules'] ?? [], fn ($r) => [
             'title' => self::str($r['title'] ?? '', 120),
-            'text' => self::str($r['text'] ?? '', 600),
+            'text' => RichText::clean($r['text'] ?? '', 600),
         ]);
 
         $legacy = array_key_exists('songs', $in);
@@ -251,13 +251,13 @@ class ConcertDefaults
             ]),
         ]);
 
-        $d['about']['body'] = self::str(self::arr($in['about'] ?? null)['body'] ?? '', 6000);
+        $d['about']['body'] = RichText::clean(self::arr($in['about'] ?? null)['body'] ?? '', 6000);
 
         $person = fn ($p) => [
             'name' => self::str($p['name'] ?? '', 120),
             'role' => self::str($p['role'] ?? '', 120),
             'photo' => self::path($p['photo'] ?? ''),
-            'bio' => self::str($p['bio'] ?? '', 3000),
+            'bio' => RichText::clean($p['bio'] ?? '', 3000),
         ];
         $d['composers'] = self::list($in['composers'] ?? [], fn ($p) => $person($p) + ['years' => self::str($p['years'] ?? '', 60)]);
         $d['conductors'] = self::list($in['conductors'] ?? [], $person);
@@ -267,7 +267,7 @@ class ConcertDefaults
         $d['choir'] = [
             'name' => self::str($c['name'] ?? '', 120),
             'photo' => self::path($c['photo'] ?? ''),
-            'bio' => self::str($c['bio'] ?? '', 4000),
+            'bio' => RichText::clean($c['bio'] ?? '', 4000),
         ];
 
         $roster = function ($g) {
@@ -342,7 +342,7 @@ class ConcertDefaults
             'lyrics' => self::str($s['lyrics'] ?? '', 6000),
             'translation' => self::str($s['translation'] ?? '', 6000),
             'scripture' => self::str($s['scripture'] ?? '', 150),
-            'notes' => self::str($s['notes'] ?? '', 2000),
+            'notes' => RichText::clean($s['notes'] ?? '', 2000),
         ];
     }
 

@@ -609,5 +609,14 @@
     "Nomor, judul, dan sesi diambil dari Program. Di sini cukup isi lirik dan maknanya.": "Number, title, and session come from the Program. Here you only fill in the lyrics and meaning.",
     "Ubah di Program": "Edit in Program",
     "Belum ada karya di Program.": "No pieces in the Program yet.",
-    "Tampilkan di Lagu & makna": "Show in Songs & meaning"
+    "Tampilkan di Lagu & makna": "Show in Songs & meaning",
+    "Ukuran huruf": "Font size",
+    "Normal": "Normal",
+    "Tebal": "Bold",
+    "Miring": "Italic",
+    "Garis bawah": "Underline",
+    "Rata kiri": "Align left",
+    "Rata tengah": "Center",
+    "Rata kanan": "Align right",
+    "Rata kiri-kanan": "Justify"
 }

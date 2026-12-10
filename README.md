@@ -58,7 +58,10 @@ sample data; the real organizer's identity is not included.
   program changes there too. Renaming a soloist, conductor, composer, or the choir also updates the program rows that
   mention the name, and the program suggests those names while typing. The date and time text are generated from the
   start time unless written by hand.
-- **Justified paragraphs** with Indonesian syllable hyphenation, so long words break cleanly on phones.
+- **Rich text** for the about text, profiles, bios, song notes, and house rules (Quill editor): font size, bold,
+  italic, underline (Ctrl/Cmd+B, I, U), and left, center, right, or justified alignment per paragraph. The HTML is
+  cleaned to an allowlist on the server when saved and loaded, and again in the browser before it is shown.
+  Paragraphs without a chosen alignment are justified, with Indonesian syllable hyphenation for phones.
 - **7 built-in themes** with SVG ornaments: Christmas gold, Christmas red, Eid emerald, Easter light, Japanese
   anniversary, Independence, and Lunar New Year red. Colors, fonts, ornament, and ornament strength can be changed
   and saved as **My themes**.
@@ -361,7 +364,7 @@ php artisan optimize:clear && php artisan config:cache && php artisan route:cach
 ## Tech stack and architecture
 
 - **Laravel 12**, PHP 8.2, MySQL / MariaDB
-- Blade, CSS, and JavaScript with no build step; Alpine.js and SortableJS are stored locally
+- Blade, CSS, and JavaScript with no build step; Alpine.js, SortableJS, Cropper.js, and Quill are stored locally
 - A self-written QR code generator (no external library), GD for WebP and PNG
 - Midtrans Snap through Laravel's HTTP client (no extra SDK)
 - Laravel JSON translations (`lang/en.json`)

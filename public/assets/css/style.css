@@ -183,7 +183,11 @@ p { margin: 0 0 1em; }
 }
 .prose { font: 500 19px/1.7 var(--text); max-width: 64ch; color: color-mix(in srgb, var(--ink) 88%, transparent); }
 .prose p:last-child { margin-bottom: 0; }
-.jt { text-align: justify; text-align-last: start; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; overflow-wrap: break-word; }
+.rt p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; overflow-wrap: break-word; }
+.rt p:last-child { margin-bottom: 0; }
+.rt span[style] { line-height: 1.25; }
+.rules .rt p, .cards .bio p, .song-note p { margin: 0; }
+.rules .rt p + p, .cards .bio p + p, .song-note p + p { margin-top: .5em; }
 @media (min-width: 720px) { .band { padding: 120px 48px; } }
 
 @media (max-width: 719px) { main .band { padding-right: 34px; } .cards { margin-right: -34px; padding-right: 34px; } }
@@ -192,7 +196,7 @@ p { margin: 0 0 1em; }
 .rules li { counter-increment: r; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-content: start; gap: 2px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .rules li::before { content: counter(r, decimal-leading-zero); grid-row: span 2; font: italic 34px/1 var(--serif); color: var(--gold); }
 .rules strong { font: 600 21px var(--text); }
-.rules span { font: 500 17px/1.55 var(--text); color: var(--muted); }
+.rules .rt { font: 500 17px/1.55 var(--text); color: var(--muted); }
 @media (min-width: 720px) {
   .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 0; }
   .rules li { border-top: 1px solid var(--line); border-bottom: 0; }

@@ -34,6 +34,15 @@ class EventToolsTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Segera hadir');
     }
 
+    public function test_kotak_upload_foto_orang_dan_choir_bertuliskan_foto(): void
+    {
+        $data = ConcertDefaults::template('natal-messiah');
+        $concert = Concert::query()->create(['name' => 'Konser', 'data' => $data]);
+
+        $page = $this->actingAs($this->admin())->get(route('admin.edit', $concert))->assertOk();
+        $page->assertSee('Upload foto')->assertDontSee('Upload Kata penekanan')->assertDontSee('Belum ada Kata penekanan');
+    }
+
     public function test_qr_code_bisa_diunduh(): void
     {
         $this->actingAs($this->admin());

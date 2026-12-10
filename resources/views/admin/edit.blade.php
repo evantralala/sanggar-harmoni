@@ -25,6 +25,7 @@
     'glyphs' => $glyphs,
     'fonts' => $fonts,
     'zone' => \App\Support\ConcertDefaults::ZONES[config('app.timezone')] ?? '',
+    'sizes' => \App\Support\RichText::SIZES,
     'urls' => [
       'save' => route('admin.update', $concert),
       'upload' => route('admin.upload'),
@@ -40,8 +41,10 @@
 @push('head')
   <script id="admin-boot" type="application/json">@json($boot)</script>
   <link rel="stylesheet" href="{{ asset('assets/admin/lib/cropper-1.6.2.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/admin/lib/quill-2.0.3.snow.css') }}">
   <script src="{{ asset('assets/admin/lib/sortable-1.15.2.min.js') }}"></script>
   <script src="{{ asset('assets/admin/lib/cropper-1.6.2.min.js') }}"></script>
+  <script src="{{ asset('assets/admin/lib/quill-2.0.3.min.js') }}"></script>
   <script src="{{ asset('assets/admin/admin.js') }}?v={{ filemtime(public_path('assets/admin/admin.js')) }}"></script>
   <script defer src="{{ asset('assets/admin/lib/alpine-3.14.1.min.js') }}"></script>
 @endpush
@@ -289,7 +292,7 @@
           <div class="card sort-item">
             <div class="card-head"><strong x-text="`${i + 1}. ${r.title || t('Aturan baru')}`"></strong>@include('admin.partials.tools', ['list' => 'data.houseRules', 'i' => 'i', 'what' => 'aturan ini'])</div>
             <label class="field"><span>{{ __('Judul') }}</span><input x-model="r.title"></label>
-            <label class="field"><span>{{ __('Penjelasan') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="2" x-model="r.text"></textarea></label>
+            <div class="field"><span>{{ __('Penjelasan') }} <i class="opt">{{ __('(opsional)') }}</i></span>@include('admin.partials.rich', ['obj' => 'r', 'field' => 'text', 'size' => 'short'])</div>
           </div>
         </template>
       </div>
@@ -341,8 +344,7 @@
 
     <section x-show="tab === 'tentang'">
       <h2>{!! __('Tentang <em>karya</em>') !!}</h2>
-      <p class="hint">{{ __('Pisahkan paragraf dengan baris kosong.') }}</p>
-      <label class="field"><span>{{ __('Isi') }}</span><textarea rows="14" x-model="data.about.body"></textarea></label>
+      <div class="field"><span>{{ __('Isi') }}</span>@include('admin.partials.rich', ['obj' => 'data.about', 'field' => 'body', 'size' => 'tall'])</div>
     </section>
 
     <section x-show="tab === 'lagu'">
@@ -373,7 +375,7 @@
                     <label class="field"><span>{{ __('Terjemahan') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="8" x-model="it.song.translation"></textarea></label>
                   </div>
                   <label class="field"><span>{{ __('Sumber / keterangan') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="it.song.scripture" placeholder="{{ __('mis. Lukas 2:14, Lagu daerah Jawa Tengah, Ciptaan Opick') }}"></label>
-                  <label class="field"><span>{{ __('Catatan makna') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="3" x-model="it.song.notes"></textarea></label>
+                  <div class="field"><span>{{ __('Catatan makna') }} <i class="opt">{{ __('(opsional)') }}</i></span>@include('admin.partials.rich', ['obj' => 'it.song', 'field' => 'notes', 'size' => 'short'])</div>
                 </div>
               </details>
             </template>
@@ -395,12 +397,12 @@
             <div class="card sort-item">
               <div class="card-head"><strong x-text="p.name || t('Nama belum diisi')"></strong>@include('admin.partials.tools', ['list' => $cfg['list'], 'i' => 'i', 'what' => 'orang ini'])</div>
               <div class="person-grid">
-                @include('admin.partials.image', ['obj' => 'p', 'field' => 'photo', 'shape' => 'portrait', 'max' => 1000, 'ratios' => ['4/5']])
+                @include('admin.partials.image', ['obj' => 'p', 'field' => 'photo', 'label' => 'foto', 'shape' => 'portrait', 'max' => 1000, 'ratios' => ['4/5']])
                 <div>
                   <label class="field"><span>{{ __('Nama') }}</span><input x-model="p.name" @focus="nameWas = p.name" @change="renamed(nameWas, p.name)"></label>
                   @if ($cfg['role'])<label class="field"><span>{{ __($cfg['role']) }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="p.role"></label>@endif
                   @if ($cfg['years'])<label class="field"><span>{{ __('Tahun hidup') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="p.years" placeholder="{{ __('mis. 1685 – 1759') }}"></label>@endif
-                  <label class="field"><span>{{ __('Bio') }} <i class="opt">{{ __('(opsional)') }}</i></span><textarea rows="5" x-model="p.bio"></textarea></label>
+                  <div class="field"><span>{{ __('Bio') }} <i class="opt">{{ __('(opsional)') }}</i></span>@include('admin.partials.rich', ['obj' => 'p', 'field' => 'bio'])</div>
                 </div>
               </div>
             </div>
@@ -413,10 +415,10 @@
     <section x-show="tab === 'choir'">
       <h2>{!! __('Profil <em>choir</em>') !!}</h2>
       <div class="person-grid">
-        @include('admin.partials.image', ['obj' => 'data.choir', 'field' => 'photo', 'shape' => 'wide', 'max' => 1800, 'ratios' => ['16/10']])
+        @include('admin.partials.image', ['obj' => 'data.choir', 'field' => 'photo', 'label' => 'foto', 'shape' => 'wide', 'max' => 1800, 'ratios' => ['16/10']])
         <div>
           <label class="field"><span>{{ __('Nama') }}</span><input x-model="data.choir.name" @focus="nameWas = data.choir.name" @change="renamed(nameWas, data.choir.name)"></label>
-          <label class="field"><span>{{ __('Profil') }} <i class="opt">{{ __('(pisahkan paragraf dengan baris kosong)') }}</i></span><textarea rows="8" x-model="data.choir.bio"></textarea></label>
+          <div class="field"><span>{{ __('Profil') }}</span>@include('admin.partials.rich', ['obj' => 'data.choir', 'field' => 'bio', 'size' => 'tall'])</div>
         </div>
       </div>
     </section>
@@ -573,6 +575,28 @@
       <button type="button" class="btn primary" @click="publish()" :disabled="publishing || saving || (live && !unpublished && !dirty)" x-text="publishing ? t('Menayangkan…') : t('Tayangkan')"></button>
     </div>
   </footer>
+
+  <template id="rte-toolbar">
+    <div class="rte-bar">
+      <span class="ql-formats">
+        <select class="ql-size" title="{{ __('Ukuran huruf') }}">
+          <option selected>{{ __('Normal') }}</option>
+          @foreach (\App\Support\RichText::SIZES as $px)<option value="{{ $px }}px">{{ $px }}</option>@endforeach
+        </select>
+      </span>
+      <span class="ql-formats">
+        <button type="button" class="ql-bold" title="{{ __('Tebal') }} (Ctrl+B)" aria-label="{{ __('Tebal') }}"></button>
+        <button type="button" class="ql-italic" title="{{ __('Miring') }} (Ctrl+I)" aria-label="{{ __('Miring') }}"></button>
+        <button type="button" class="ql-underline" title="{{ __('Garis bawah') }} (Ctrl+U)" aria-label="{{ __('Garis bawah') }}"></button>
+      </span>
+      <span class="ql-formats">
+        <button type="button" class="ql-align" value="left" title="{{ __('Rata kiri') }}" aria-label="{{ __('Rata kiri') }}"><svg viewBox="0 0 18 18"><line class="ql-stroke" x1="3" x2="15" y1="9" y2="9"/><line class="ql-stroke" x1="3" x2="13" y1="14" y2="14"/><line class="ql-stroke" x1="3" x2="9" y1="4" y2="4"/></svg></button>
+        <button type="button" class="ql-align" value="center" title="{{ __('Rata tengah') }}" aria-label="{{ __('Rata tengah') }}"></button>
+        <button type="button" class="ql-align" value="right" title="{{ __('Rata kanan') }}" aria-label="{{ __('Rata kanan') }}"></button>
+        <button type="button" class="ql-align" value="justify" title="{{ __('Rata kiri-kanan') }}" aria-label="{{ __('Rata kiri-kanan') }}"></button>
+      </span>
+    </div>
+  </template>
 
   <dialog class="dialog crop-dialog" x-ref="cropDialog" @close="cropClosed()">
     <div class="card">

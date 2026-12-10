@@ -9,8 +9,36 @@
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   const roman = (n) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][n - 1] || String(n);
-  const paras = (text) => String(text || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-    .map((p) => `<p class="jt" lang="id">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+  const RT_SIZES = [10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48];
+  const RT_TAGS = { strong: "strong", b: "strong", em: "em", i: "em", u: "u" };
+  const RT_DROP = ["script", "style", "iframe", "object", "embed", "noscript", "template", "svg", "math", "img", "video", "audio", "form", "input", "button", "select", "textarea"];
+  const rtInline = (node) => [...node.childNodes].map((c) => {
+    if (c.nodeType === 3) return esc(c.nodeValue.replace(/\u00a0/g, " "));
+    if (c.nodeType !== 1) return "";
+    const tag = c.tagName.toLowerCase();
+    if (RT_DROP.includes(tag)) return "";
+    if (tag === "br") return "<br>";
+    const inner = rtInline(c);
+    const m = /font-size\s*:\s*(\d+)px/i.exec(c.getAttribute("style") || "");
+    const sized = (h) => (m && RT_SIZES.includes(Number(m[1])) && h ? `<span style="font-size: ${m[1]}px">${h}</span>` : h);
+    if (RT_TAGS[tag]) return inner ? sized(`<${RT_TAGS[tag]}>${inner}</${RT_TAGS[tag]}>`) : "";
+    if (tag === "span") return sized(inner);
+    return inner;
+  }).join("");
+  const rich = (html) => {
+    const src = String(html || "").trim();
+    if (!src) return "";
+    const body = new DOMParser().parseFromString(`<div>${src}</div>`, "text/html").body.firstChild;
+    return [...body.childNodes].map((n) => {
+      if (n.nodeType === 1 && n.tagName.toLowerCase() === "p") {
+        const a = /text-align\s*:\s*(left|center|right|justify)/i.exec(n.getAttribute("style") || "");
+        return `<p${a ? ` style="text-align: ${a[1].toLowerCase()}"` : ""}>${rtInline(n) || "<br>"}</p>`;
+      }
+      const inner = n.nodeType === 1 ? rtInline({ childNodes: [n] }) : (n.nodeType === 3 ? esc(n.nodeValue) : "");
+      return inner.trim() ? `<p>${inner}</p>` : "";
+    }).join("");
+  };
+  const plain = (html) => new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html").body.textContent.trim();
   const link = (url, inner) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>` : inner;
   const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")}, ${t("dan")} ${a[a.length - 1]}`;
   const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; return el; };
@@ -107,7 +135,7 @@
   function renderRules() {
     const el = $("rulesList");
     if (el && !opt("rules", "showNumbers")) el.classList.add("no-num");
-    set("rulesList", (data.houseRules || []).map((r) => `<li><strong>${esc(r.title)}</strong><span class="jt" lang="id">${esc(r.text)}</span></li>`).join(""));
+    set("rulesList", (data.houseRules || []).map((r) => `<li><strong>${esc(r.title)}</strong>${r.text ? `<div class="rt" lang="id">${rich(r.text)}</div>` : ""}</li>`).join(""));
   }
 
   function renderProgram() {
@@ -139,8 +167,11 @@
 
   function renderAbout() {
     const body = (data.about || {}).body || "";
-    const el = set("aboutText", paras(body));
-    if (el && body.trim() && !/^\[/.test(body.trim())) el.classList.add("dropcap");
+    const el = set("aboutText", rich(body));
+    if (el) { el.classList.add("rt"); el.lang = "id"; }
+    const first = el && el.firstElementChild;
+    const flowing = first && ["", "left", "justify"].includes(first.style.textAlign);
+    if (el && flowing && plain(body) && !/^\[/.test(plain(body))) el.classList.add("dropcap");
   }
 
   function renderSongs() {
@@ -159,7 +190,7 @@
                 ${s.translation && o.tr ? `<div><h4>${esc(t("Terjemahan"))}</h4><p class="lyric tr">${esc(s.translation)}</p></div>` : ""}
               </div>` : "",
             s.scripture && o.ref ? `<p class="song-ref">${esc(s.scripture)}</p>` : "",
-            s.notes && o.note ? `<p class="song-note jt" lang="id">${esc(s.notes)}</p>` : "",
+            s.notes && o.note ? `<div class="song-note rt" lang="id">${rich(s.notes)}</div>` : "",
           ].join("");
           if (!body) return `<div class="song song-plain"><div class="song-head">${head}</div></div>`;
           return `
@@ -193,7 +224,7 @@
           ${eb ? `<p class="eyebrow">${eb}</p>` : ""}
           <h2 class="h2">${esc(c.name)}</h2>
           ${c.years && yrs ? `<p class="feature-meta">${esc(c.years)}</p>` : ""}
-          <div class="prose">${paras(c.bio)}</div>
+          <div class="prose rt" lang="id">${rich(c.bio)}</div>
         </div>
       </div>`).join(""));
   }
@@ -208,7 +239,7 @@
         <div>
           ${eb ? `<p class="eyebrow">${eb}</p>` : ""}
           <h2 class="h2">${esc(c.name)}</h2>
-          <div class="prose">${paras(c.bio)}</div>
+          <div class="prose rt" lang="id">${rich(c.bio)}</div>
         </div>
       </div>`);
   }
@@ -222,7 +253,7 @@
         <div>
           <p class="eyebrow">${esc(p.role || eb || "")}</p>
           <h2 class="h2">${esc(p.name)}</h2>
-          <blockquote class="prose">${paras(p.bio)}</blockquote>
+          <blockquote class="prose rt" lang="id">${rich(p.bio)}</blockquote>
         </div>
       </div>`).join(""));
   }
@@ -235,7 +266,7 @@
         <div>
           ${p.role ? `<p class="eyebrow">${esc(p.role)}</p>` : ""}
           <h3>${esc(p.name)}</h3>
-          ${p.bio && bio ? `<p class="bio jt" lang="id">${esc(p.bio)}</p>` : ""}
+          ${p.bio && bio ? `<div class="bio rt" lang="id">${rich(p.bio)}</div>` : ""}
         </div>
       </article>`).join(""));
     if (el && (data.soloists || []).length > 1) el.insertAdjacentHTML("afterend", `<p class="swipe-hint">${esc(t("Geser untuk melihat solois lainnya"))}</p>`);
@@ -374,7 +405,7 @@
   }
 
   function hyphenate() {
-    document.querySelectorAll('.jt[lang="id"]').forEach((el) => {
+    document.querySelectorAll('.rt[lang="id"]').forEach((el) => {
       const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walk.nextNode()) nodes.push(walk.currentNode);

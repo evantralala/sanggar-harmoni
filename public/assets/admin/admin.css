@@ -526,3 +526,32 @@ h3.tight { margin: 0 0 10px; }
 }
 .top-actions { flex: none; }
 .top-left { min-width: 0; }
+
+.rte { margin-top: 2px; }
+.rte .ql-toolbar.ql-snow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 8px; border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--surface-2); font-family: inherit; }
+.rte .ql-toolbar.ql-snow .ql-formats { display: flex; align-items: center; gap: 2px; margin: 0; }
+.rte .ql-toolbar.ql-snow .ql-formats + .ql-formats { padding-left: 8px; border-left: 1px solid var(--line-strong); }
+.rte .ql-toolbar.ql-snow button { float: none; width: 34px; height: 34px; padding: 7px; border-radius: 8px; }
+.rte .ql-toolbar.ql-snow button svg { width: 100%; height: 100%; }
+.rte .ql-snow .ql-stroke, .rte .ql-snow .ql-stroke-miter { stroke: var(--ink); }
+.rte .ql-snow .ql-fill, .rte .ql-snow .ql-stroke.ql-fill { fill: var(--ink); }
+.rte .ql-toolbar.ql-snow button:hover, .rte .ql-toolbar.ql-snow button:focus-visible { background: var(--accent-soft); }
+.rte .ql-toolbar.ql-snow button.ql-active { background: var(--accent); }
+.rte .ql-toolbar.ql-snow button.ql-active .ql-stroke, .rte .ql-toolbar.ql-snow button.ql-active .ql-stroke-miter { stroke: var(--on-accent, #14110a); }
+.rte .ql-toolbar.ql-snow button.ql-active .ql-fill { fill: var(--on-accent, #14110a); }
+.rte .ql-toolbar.ql-snow button:hover:not(.ql-active) .ql-stroke { stroke: var(--ink); }
+.rte .ql-toolbar.ql-snow button:hover:not(.ql-active) .ql-fill { fill: var(--ink); }
+.rte .ql-snow .ql-picker.ql-size { float: none; width: 86px; height: 34px; color: var(--ink); font-size: 14px; }
+.rte .ql-snow .ql-picker-label { display: flex; align-items: center; border-radius: 8px; border: 1px solid var(--line-strong) !important; color: var(--ink); }
+.rte .ql-snow .ql-picker-label:hover, .rte .ql-snow .ql-picker.ql-expanded .ql-picker-label { color: var(--ink); background: var(--accent-soft); }
+.rte .ql-snow .ql-picker-label .ql-stroke { stroke: var(--muted); }
+.rte .ql-snow .ql-picker-options { background: var(--surface-2); border: 1px solid var(--line-strong) !important; border-radius: 10px; max-height: 260px; overflow-y: auto; z-index: 20 !important; }
+.rte .ql-snow .ql-picker-item { color: var(--ink); }
+.rte .ql-snow .ql-picker-item:hover, .rte .ql-snow .ql-picker-item.ql-selected { color: var(--accent); }
+.rte .ql-container.ql-snow { border: 1px solid var(--line-strong); border-radius: 0 0 12px 12px; background: var(--field, transparent); font: inherit; font-size: 15px; }
+.rte .ql-editor { min-height: 130px; color: var(--ink); line-height: 1.6; padding: 12px 14px; }
+.rte .ql-editor p { text-align: justify; }
+.rte .ql-editor p + p { margin-top: .55em; }
+.rte.short .ql-editor { min-height: 72px; }
+.rte.tall .ql-editor { min-height: 260px; }
+.rte:focus-within .ql-container.ql-snow, .rte:focus-within .ql-toolbar.ql-snow { border-color: var(--accent); }

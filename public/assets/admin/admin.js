@@ -55,6 +55,21 @@ window.concertAdmin = function () {
 
   const loadedFonts = new Set();
   let cropper = null;
+  let quillReady = false;
+  const setupQuill = () => {
+    if (quillReady) return;
+    quillReady = true;
+    const P = window.Quill.import("parchment");
+    const align = new P.StyleAttributor("align", "text-align", { scope: P.Scope.BLOCK, whitelist: ["left", "center", "right", "justify"] });
+    const size = window.Quill.import("attributors/style/size");
+    size.whitelist = (boot.sizes || []).map((n) => `${n}px`);
+    window.Quill.register({ "formats/align": align, "attributors/style/align": align, "formats/size": size, "attributors/style/size": size }, true);
+  };
+  const fixAlign = (q, source) => {
+    q.getLines().forEach((line) => {
+      if (!line.formats().align) q.formatLine(q.getIndex(line), 1, "align", "justify", source);
+    });
+  };
   let cropBase = 0;
 
   return {
@@ -94,6 +109,26 @@ window.concertAdmin = function () {
     remove(list, i, what = t("item ini")) { if (confirm(t("Hapus :what?", { what }))) list.splice(i, 1); },
     duplicate(list, i) { list.splice(i + 1, 0, keyify(strip(JSON.parse(JSON.stringify(list[i]))))); },
 
+    richEditor(mount, obj, field) {
+      if (!mount || mount.dataset.ready || !window.Quill) return;
+      mount.dataset.ready = "1";
+      setupQuill();
+      const bar = document.getElementById("rte-toolbar").content.firstElementChild.cloneNode(true);
+      const box = document.createElement("div");
+      mount.append(bar, box);
+      const q = new window.Quill(box, {
+        theme: "snow",
+        formats: ["bold", "italic", "underline", "size", "align"],
+        modules: { toolbar: { container: bar }, history: { userOnly: true } },
+      });
+      q.clipboard.dangerouslyPasteHTML(obj[field] || "", "silent");
+      fixAlign(q, "silent");
+      q.history.clear();
+      q.on("text-change", (delta, old, source) => {
+        if (source === "user") fixAlign(q, "api");
+        obj[field] = q.getText().trim() === "" ? "" : q.root.innerHTML;
+      });
+    },
     newProgramItem(b) {
       const nums = b.items.map((i) => parseInt(i.no, 10)).filter((n) => !Number.isNaN(n));
       const all = this.data.program.flatMap((x) => x.items || []).map((i) => parseInt(i.no, 10)).filter((n) => !Number.isNaN(n));

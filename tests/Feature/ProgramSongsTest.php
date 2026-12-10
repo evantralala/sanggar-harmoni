@@ -37,10 +37,10 @@ class ProgramSongsTest extends TestCase
         $this->assertSame('Comfort ye, my people', $items[0]['title']);
         $this->assertTrue($items[0]['song']['show']);
         $this->assertSame('Accompagnato', $items[0]['song']['type']);
-        $this->assertSame('Penghiburan', $items[0]['song']['notes']);
+        $this->assertSame('<p>Penghiburan</p>', $items[0]['song']['notes']);
         $this->assertFalse($items[1]['song']['show']);
         $this->assertSame('Lagu tambahan', $items[2]['title']);
-        $this->assertSame('Tidak ada di program', $items[2]['song']['notes']);
+        $this->assertSame('<p>Tidak ada di program</p>', $items[2]['song']['notes']);
         $this->assertSame([], $d['program'][1]['items']);
         $this->assertSame('Encore', $d['program'][2]['title']);
         $this->assertSame('Malam Kudus', $d['program'][2]['items'][0]['title']);
