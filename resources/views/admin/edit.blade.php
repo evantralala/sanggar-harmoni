@@ -402,13 +402,24 @@
                   <label class="field"><span>{{ __('Nama') }}</span><input x-model="p.name" @focus="nameWas = p.name" @change="renamed(nameWas, p.name)"></label>
                   @if ($cfg['role'])<label class="field"><span>{{ __($cfg['role']) }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="p.role"></label>@endif
                   @if ($cfg['years'])<label class="field"><span>{{ __('Tahun hidup') }} <i class="opt">{{ __('(opsional)') }}</i></span><input x-model="p.years" placeholder="{{ __('mis. 1685 – 1759') }}"></label>@endif
+                  <div class="field"><span>{{ __('Keterangan') }} <i class="opt">{{ __('(opsional)') }}</i></span>
+                    <div class="notes">
+                      <template x-for="(n, ni) in (p.notes || [])" :key="ni">
+                        <div class="note-row">
+                          <input x-model="p.notes[ni]" maxlength="120" placeholder="{{ __('mis. Paroki Santo Yusup') }}">
+                          <button type="button" class="icon danger" title="{{ __('Hapus keterangan') }}" @click="p.notes.splice(ni, 1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+                        </div>
+                      </template>
+                      <button type="button" class="add-note" x-show="(p.notes || []).length < 5" @click="(p.notes ||= []).push('')">{{ __('+ Tambah keterangan') }}</button>
+                    </div>
+                  </div>
                   <div class="field"><span>{{ __('Bio') }} <i class="opt">{{ __('(opsional)') }}</i></span>@include('admin.partials.rich', ['obj' => 'p', 'field' => 'bio'])</div>
                 </div>
               </div>
             </div>
           </template>
         </div>
-        <button type="button" class="btn add" @click="add({{ $cfg['list'] }}, { name: '', role: '', years: '', photo: '', bio: '' })">{{ __('+ Tambah :item', ['item' => strtolower(__($cfg['title']))]) }}</button>
+        <button type="button" class="btn add" @click="add({{ $cfg['list'] }}, { name: '', role: '', years: '', photo: '', bio: '', notes: [] })">{{ __('+ Tambah :item', ['item' => strtolower(__($cfg['title']))]) }}</button>
       </section>
     @endforeach
 
@@ -450,6 +461,15 @@
                       <input type="file" accept="image/jpeg,image/png,image/webp" hidden @change="upload($event, p, 'photo', 'image', 600, ['4/5'])">
                     </label>
                     <input class="m-name-input" x-model="p.name" placeholder="{{ __('Nama') }}">
+                    <div class="notes">
+                      <template x-for="(n, ni) in (p.notes || [])" :key="ni">
+                        <div class="note-row">
+                          <input x-model="p.notes[ni]" maxlength="120" placeholder="{{ __('Keterangan') }}">
+                          <button type="button" class="icon danger" title="{{ __('Hapus keterangan') }}" @click="p.notes.splice(ni, 1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+                        </div>
+                      </template>
+                      <button type="button" class="add-note" x-show="(p.notes || []).length < 5" @click="(p.notes ||= []).push('')">{{ __('+ Keterangan') }}</button>
+                    </div>
                     <div class="m-tools">
                       <label class="m-lead" title="{{ __($starLabel) }}"><input type="checkbox" x-model="p.leader"> ★</label>
                       <button type="button" class="icon" title="{{ __('Hapus foto') }}" x-show="p.photo" @click="p.photo = ''">
@@ -461,7 +481,7 @@
                     </div>
                   </div>
                 </template>
-                <button type="button" class="add-member" @click="add(g.people, { name: '', photo: '', leader: false })">{{ __('+ Tambah :item', ['item' => __($person)]) }}</button>
+                <button type="button" class="add-member" @click="add(g.people, { name: '', photo: '', leader: false, notes: [] })">{{ __('+ Tambah :item', ['item' => __($person)]) }}</button>
               </div>
 
               <details class="bulk">

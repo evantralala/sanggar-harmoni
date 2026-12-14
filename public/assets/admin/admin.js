@@ -168,7 +168,7 @@ window.concertAdmin = function () {
 
     bulkAdd(g) {
       const lines = String(g._bulk || "").split("\n").map((l) => l.trim()).filter(Boolean);
-      lines.forEach((l) => g.people.push(keyify({ name: l.replace(/\s*\*$/, ""), photo: "", leader: /\*$/.test(l), })));
+      lines.forEach((l) => g.people.push(keyify({ name: l.replace(/\s*\*$/, ""), photo: "", leader: /\*$/.test(l), notes: [] })));
       g._bulk = "";
       if (lines.length) this.flash(t(":n anggota ditambahkan. Jangan lupa Simpan.", { n: lines.length }), "ok");
     },

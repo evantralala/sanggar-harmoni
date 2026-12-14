@@ -258,6 +258,7 @@ class ConcertDefaults
             'role' => self::str($p['role'] ?? '', 120),
             'photo' => self::path($p['photo'] ?? ''),
             'bio' => RichText::clean($p['bio'] ?? '', 3000),
+            'notes' => self::notes($p['notes'] ?? null),
         ];
         $d['composers'] = self::list($in['composers'] ?? [], fn ($p) => $person($p) + ['years' => self::str($p['years'] ?? '', 60)]);
         $d['conductors'] = self::list($in['conductors'] ?? [], $person);
@@ -281,6 +282,7 @@ class ConcertDefaults
                     'name' => self::str($p['name'] ?? '', 120),
                     'photo' => self::path($p['photo'] ?? ''),
                     'leader' => self::bool($p['leader'] ?? false),
+                    'notes' => self::notes($p['notes'] ?? null),
                 ], 150),
             ];
         };
@@ -530,6 +532,17 @@ class ConcertDefaults
             if (is_array($item)) $out[] = $map($item);
         }
         return $out;
+    }
+
+    private static function notes($v): array
+    {
+        if (!is_array($v)) return [];
+        $out = [];
+        foreach (array_values($v) as $n) {
+            $n = preg_replace('/\s+/u', ' ', self::str($n, 120));
+            if ($n !== '') $out[] = $n;
+        }
+        return array_slice($out, 0, 5);
     }
 
     private static function str($v, int $max): string

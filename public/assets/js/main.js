@@ -214,6 +214,8 @@
 
   const eyebrowOf = (id, fallback) => esc(($(id) && $(id).dataset.eyebrow) || fallback || "");
 
+  const notes = (p) => (p.notes || []).length ? `<ul class="p-notes">${p.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
+
   function renderComposers() {
     const eb = eyebrowOf("composer");
     const ph = opt("composer", "showPhoto"), yrs = opt("composer", "showYears");
@@ -223,6 +225,7 @@
         <div>
           ${eb ? `<p class="eyebrow">${eb}</p>` : ""}
           <h2 class="h2">${esc(c.name)}</h2>
+          ${notes(c)}
           ${c.years && yrs ? `<p class="feature-meta">${esc(c.years)}</p>` : ""}
           <div class="prose rt" lang="id">${rich(c.bio)}</div>
         </div>
@@ -253,6 +256,7 @@
         <div>
           <p class="eyebrow">${esc(p.role || eb || "")}</p>
           <h2 class="h2">${esc(p.name)}</h2>
+          ${notes(p)}
           <blockquote class="prose rt" lang="id">${rich(p.bio)}</blockquote>
         </div>
       </div>`).join(""));
@@ -266,6 +270,7 @@
         <div>
           ${p.role ? `<p class="eyebrow">${esc(p.role)}</p>` : ""}
           <h3>${esc(p.name)}</h3>
+          ${notes(p)}
           ${p.bio && bio ? `<div class="bio rt" lang="id">${rich(p.bio)}</div>` : ""}
         </div>
       </article>`).join(""));
@@ -279,7 +284,7 @@
       return `
         <div class="m-group plain-names">
           <h3>${esc(g.group)} <small>${esc(t(":n orang", { n: people.length }))}</small></h3>
-          <ul class="plain">${people.map((p) => `<li>${esc(p.name)}${p.leader ? ` <span class="star" aria-label="${esc(t("pemimpin"))}">*</span>` : ""}</li>`).join("")}</ul>
+          <ul class="plain">${people.map((p) => `<li>${esc(p.name)}${p.leader ? ` <span class="star" aria-label="${esc(t("pemimpin"))}">*</span>` : ""}${notes(p)}</li>`).join("")}</ul>
         </div>`;
     }
     return `
@@ -292,6 +297,7 @@
                 ? `<img src="${esc(p.photo)}" alt="${esc(t("Foto :name", { name: p.name }))}" loading="lazy" decoding="async">`
                 : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
               <p class="m-name">${esc(p.name)}${p.leader ? ` <span class="star" aria-label="${esc(t("pemimpin suara"))}">*</span>` : ""}</p>
+              ${notes(p)}
             </li>`).join("")}
         </ul>
       </div>`;
