@@ -80,8 +80,8 @@ class TicketingTest extends TestCase
         $concert = $this->liveEvent();
         $this->get('/')->assertSee('Pesan tiket')->assertSee(route('tickets.show'), false);
 
-        $concert->forceFill(['tickets' => array_merge($concert->tickets, ['open' => false])])->save();
-        $this->get('/')->assertDontSee('Pesan tiket');
+        $concert->forceFill(['tickets' => array_merge($concert->tickets, ['open' => false, 'showMap' => false])])->save();
+        $this->get('/')->assertDontSee('Pesan tiket')->assertDontSee('Lihat denah');
         $this->get('/tiket')->assertOk()->assertSee('Tiket belum tersedia');
     }
 

@@ -162,3 +162,4 @@ a { color: inherit; }
 .tk-secure { margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 12.5px var(--font); color: var(--muted); }
 .tk-secure .tk-ico { width: 15px; height: 15px; }
 @media (min-width: 760px) { .tk-paybar { padding: 12px 14px; } }
+.tk-map-note { margin: 0 0 16px; font-size: 15px; color: var(--ink); }

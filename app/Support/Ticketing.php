@@ -55,10 +55,14 @@ class Ticketing
             }
         }
 
+        $showMap = array_key_exists('showMap', $t) ? (bool) $t['showMap'] : true;
+
         return [
             'enabled' => (bool) ($t['enabled'] ?? false),
             'mode' => ($t['mode'] ?? 'free') === 'paid' ? 'paid' : 'free',
-            'open' => (bool) ($t['open'] ?? false),
+            'showMap' => $showMap,
+            'open' => $showMap && (bool) ($t['open'] ?? false),
+            'mapNote' => trim(mb_substr(strip_tags((string) ($t['mapNote'] ?? '')), 0, 500)),
             'venueId' => isset($t['venueId']) ? (int) $t['venueId'] : null,
             'venueName' => mb_substr((string) ($t['venueName'] ?? ''), 0, 120),
             'layout' => $layout,
@@ -97,13 +101,28 @@ class Ticketing
     {
         if (!$concert || !$concert->is_live) return false;
         $c = $concert->ticketConfig();
-        if (!$c['enabled'] || !$c['open'] || !$c['layout']) return false;
+        if (!$c['enabled'] || !$c['showMap'] || !$c['open'] || !$c['layout']) return false;
         if (!Seating::seats($c['layout'])) return false;
         return $c['mode'] === 'free' || self::gatewayReady();
     }
 
+    public static function isViewing(?Concert $concert): bool
+    {
+        if (!$concert || !$concert->is_live) return false;
+        $c = $concert->ticketConfig();
+        if (!$c['enabled'] || !$c['showMap'] || $c['open'] || !$c['layout']) return false;
+        return (bool) Seating::seats($c['layout']);
+    }
+
+    public static function button(?Concert $concert): ?array
+    {
+        if (!self::isSelling($concert) && !self::isViewing($concert)) return null;
+        return ['label' => self::buttonLabel($concert->ticketConfig()), 'url' => route('tickets.show')];
+    }
+
     public static function buttonLabel(array $config): string
     {
+        if (!$config['open']) return __('Lihat denah');
         if ($config['buttonLabel'] !== '') return $config['buttonLabel'];
         return $config['mode'] === 'paid' ? __('Beli tiket') : __('Pesan tiket');
     }

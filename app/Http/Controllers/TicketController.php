@@ -18,6 +18,19 @@ class TicketController extends Controller
         $concert = Concert::live();
         $content = $concert?->publishedContent();
 
+        if (Ticketing::isViewing($concert)) {
+            $config = $concert->ticketConfig();
+
+            return response()->view('tickets.view', [
+                'meta' => $content['meta'],
+                'theme' => $content['theme'],
+                'config' => $config,
+                'layout' => $config['layout'],
+                'grid' => Seating::grid($config['layout']),
+                'taken' => Ticketing::takenSeats($concert),
+            ])->header('Cache-Control', 'no-store');
+        }
+
         if (!Ticketing::isSelling($concert)) {
             return response()->view('tickets.closed', [
                 'theme' => $content['theme'] ?? \App\Support\ConcertDefaults::blank()['theme'],

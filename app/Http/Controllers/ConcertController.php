@@ -19,11 +19,7 @@ class ConcertController extends Controller
                 ->header('Cache-Control', 'no-cache, must-revalidate');
         }
 
-        $ticket = Ticketing::isSelling($live)
-            ? ['label' => Ticketing::buttonLabel($live->ticketConfig()), 'url' => route('tickets.show')]
-            : null;
-
-        return ConcertPage::response($live->publishedContent(), false, null, $ticket);
+        return ConcertPage::response($live->publishedContent(), false, null, Ticketing::button($live));
     }
 
     public function icon(Request $request)

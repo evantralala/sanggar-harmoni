@@ -59,6 +59,7 @@ class TicketAdminController extends Controller
             'maxPerOrder' => ['required', 'integer', 'min:1', 'max:' . Ticketing::MAX_PER_ORDER],
             'buttonLabel' => ['nullable', 'string', 'max:30'],
             'note' => ['nullable', 'string', 'max:2000'],
+            'mapNote' => ['nullable', 'string', 'max:500'],
             'prices' => ['nullable', 'array'],
             'methods' => ['nullable', 'array'],
             'methods.*' => ['string', 'in:' . implode(',', array_keys(Ticketing::PAY_METHODS))],
@@ -70,9 +71,13 @@ class TicketAdminController extends Controller
             return back()->withErrors(['methods' => __('Pilih minimal satu cara bayar.')])->withInput();
         }
 
+        $open = $request->boolean('open');
+
         $next = array_merge($config, [
             'enabled' => $request->boolean('enabled'),
-            'open' => $request->boolean('open'),
+            'showMap' => $open || $request->boolean('showMap'),
+            'open' => $open,
+            'mapNote' => (string) ($data['mapNote'] ?? ''),
             'mode' => $data['mode'],
             'maxPerOrder' => (int) $data['maxPerOrder'],
             'buttonLabel' => (string) ($data['buttonLabel'] ?? ''),

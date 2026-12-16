@@ -63,7 +63,7 @@ class ConcertAdminController extends Controller
     public function preview(Concert $concert)
     {
         $config = $concert->ticketConfig();
-        $ticket = $config['enabled'] && $config['layout']
+        $ticket = $config['enabled'] && $config['showMap'] && $config['layout']
             ? ['label' => Ticketing::buttonLabel($config), 'url' => $concert->is_live ? route('tickets.show') : '#']
             : null;
 

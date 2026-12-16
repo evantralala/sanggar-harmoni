@@ -60,11 +60,13 @@
         @endif
       </section>
 
-      <form method="POST" action="{{ route('admin.tickets.update', $concert) }}" class="card" x-data="{ mode: @js($config['mode']) }">
+      <form method="POST" action="{{ route('admin.tickets.update', $concert) }}" class="card" x-data="{ mode: @js($config['mode']), map: @js($config['showMap']), open: @js($config['open']) }">
         @csrf
         <h3 class="tight">{{ __('Pengaturan') }}</h3>
         <label class="switch"><input type="checkbox" name="enabled" value="1" @checked($config['enabled'])><span></span> {{ __('Fitur tiket aktif') }}</label>
-        <label class="switch"><input type="checkbox" name="open" value="1" @checked($config['open'])><span></span> {{ __('Pemesanan dibuka') }}</label>
+        <label class="switch"><input type="checkbox" name="showMap" value="1" x-model="map" @change="if (!map) open = false" @checked($config['showMap'])><span></span> {{ __('Tampilkan denah') }}</label>
+        <label class="switch"><input type="checkbox" name="open" value="1" x-model="open" @change="if (open) map = true" @checked($config['open'])><span></span> {{ __('Pemesanan dibuka') }}</label>
+        <label class="field" x-show="map && !open" x-cloak><span>{{ __('Catatan di atas denah') }}</span><textarea name="mapNote" rows="2" maxlength="500" placeholder="{{ __('Tiket dijual di tempat') }}">{{ $config['mapNote'] }}</textarea></label>
 
         <div class="radio-row">
           <label><input type="radio" name="mode" value="free" x-model="mode"> {{ __('Gratis') }}</label>
