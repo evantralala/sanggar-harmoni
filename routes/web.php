@@ -4,10 +4,13 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ConcertAdminController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\InvitationAdminController;
+use App\Http\Controllers\Admin\InvitationTemplateController;
 use App\Http\Controllers\Admin\PasswordResetController;
 use App\Http\Controllers\Admin\TicketAdminController;
 use App\Http\Controllers\Admin\VenueController;
 use App\Http\Controllers\ConcertController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +26,8 @@ Route::post('/tiket/midtrans/notifikasi', [TicketController::class, 'notify'])->
 Route::get('/tiket/{code}', [TicketController::class, 'order'])->name('tickets.order')->where('code', 'TKT-[A-Z0-9]+')->middleware('throttle:60,1');
 Route::post('/tiket/{code}/bayar', [TicketController::class, 'pay'])->name('tickets.pay')->where('code', 'TKT-[A-Z0-9]+')->middleware('throttle:20,1');
 Route::post('/tiket/{code}/batalkan', [TicketController::class, 'cancel'])->name('tickets.cancel')->where('code', 'TKT-[A-Z0-9]+')->middleware('throttle:10,1');
+
+Route::get('/u/{slug}', [InvitationController::class, 'show'])->name('invitations.show')->where('slug', '[a-z0-9-]+')->middleware('throttle:60,1');
 
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
@@ -68,6 +73,18 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/event/{concert}/checkin', [TicketAdminController::class, 'scan'])->name('checkin.scan');
     Route::post('/pesanan/{order}/batalkan', [TicketAdminController::class, 'cancel'])->name('orders.cancel');
     Route::post('/pesanan/{order}/kirim-ulang', [TicketAdminController::class, 'resend'])->name('orders.resend');
+
+    Route::get('/event/{concert}/undangan', [InvitationAdminController::class, 'index'])->name('invitations');
+    Route::post('/event/{concert}/undangan', [InvitationAdminController::class, 'store'])->name('invitations.store');
+    Route::post('/event/{concert}/undangan/template', [InvitationAdminController::class, 'template'])->name('invitations.template');
+    Route::get('/event/{concert}/undangan/unduh', [InvitationAdminController::class, 'export'])->name('invitations.export');
+    Route::post('/undangan/{invitation}', [InvitationAdminController::class, 'update'])->name('invitations.update');
+    Route::post('/undangan/{invitation}/hapus', [InvitationAdminController::class, 'destroy'])->name('invitations.destroy');
+
+    Route::get('/template-undangan', [InvitationTemplateController::class, 'edit'])->name('invitation-templates');
+    Route::post('/template-undangan', [InvitationTemplateController::class, 'store'])->name('invitation-templates.store');
+    Route::post('/template-undangan/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
+    Route::post('/template-undangan/{template}/hapus', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
 
     Route::get('/akun', [AccountController::class, 'show'])->name('account');
     Route::post('/akun', [AccountController::class, 'update'])->name('account.update');

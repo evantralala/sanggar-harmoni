@@ -1,0 +1,117 @@
+@php
+    $m = $data['meta'];
+    $h = $data['hero'];
+    $poster = $h['poster'] ?: null;
+    $orn = $theme['ornament'];
+    $ornOn = $orn !== 'none' && $theme['ornamentStrength'] > 0;
+    $patterns = ['natal', 'lebaran', 'jepang', 'paskah', 'imlek'];
+    $bodyClass = trim((\App\Support\ConcertDefaults::isLight($theme['bg']) ? 'light ' : '') . ($theme['grain'] ? 'grain ' : '') . ($ornOn ? '' : 'no-orn ') . ($ornOn && in_array($orn, $patterns, true) ? 'pat-' . $orn : ''));
+    $brand = $m['brandName'] ?: config('app.name');
+    $eventTitle = trim($m['title'] . ' ' . $m['titleAccent']);
+@endphp
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ $theme['bg'] }}">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ trim($inv['title'] . ' ' . $eventTitle) ?: $brand }}</title>
+  <meta property="og:title" content="{{ trim($inv['title'] . ' ' . $eventTitle) }}">
+  <meta property="og:description" content="{{ trim($inv['greeting'] . ' ' . $guest->name) }}">
+  @if ($poster)<meta property="og:image" content="{{ url($poster) }}">@endif
+  @if ($m['favicon'])
+    <link rel="icon" href="{{ $m['favicon'] }}">
+  @else
+    <link rel="icon" type="image/svg+xml" href="{{ route('icon', \App\Support\ConcertDefaults::iconParams($theme)) }}">
+  @endif
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ $fontsUrl }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ filemtime(public_path('assets/css/style.css')) }}">
+  <style>
+    :root {
+      --bg: {{ $theme['bg'] }};
+      --bg-soft: {{ $theme['bgSoft'] }};
+      --card: {{ $theme['card'] }};
+      --ink: {{ $theme['ink'] }};
+      --gold: {{ $theme['accent'] }};
+      --font: "{{ $theme['headingFont'] }}", system-ui, sans-serif;
+      --text: "{{ $theme['bodyFont'] }}", Georgia, serif;
+      --serif: "{{ $theme['accentFont'] }}", Georgia, serif;
+      --orn: {{ $theme['ornamentStrength'] / 100 }};
+      @unless (\App\Support\ConcertDefaults::isLight($theme['accent']))--on-gold: #ffffff;@endunless
+    }
+  </style>
+</head>
+<body class="{{ $bodyClass }}">
+  <header class="topbar">
+    <span class="brand">
+      @if ($m['logo'])
+        <img src="{{ $m['logo'] }}" alt="{{ $brand }}">
+      @else
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l1.9 7.1 7.1 1.9-7.1 1.9L12 19.5l-1.9-7.1-7.1-1.9 7.1-1.9z" fill="currentColor"/><circle cx="12" cy="22.3" r="1.1" fill="currentColor"/></svg>
+        <span>{{ $brand }}</span>
+      @endif
+    </span>
+    @include('partials.lang-switch')
+  </header>
+
+  <section class="hero inv-hero">
+    <div class="hero-media" aria-hidden="true" @if ($poster) style="background-image:url('{{ $poster }}')" @endif></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    @if ($ornOn)
+      @include('partials.ornament', ['key' => $orn, 'place' => 'top', 'uid' => 'h', 'img' => $theme['ornamentImage']])
+      @include('partials.ornament', ['key' => $orn, 'place' => 'bottom', 'uid' => 'h'])
+    @endif
+
+    <div class="hero-inner wrap inv">
+      @if ($inv['greeting'] !== '')<p class="eyebrow">{{ $inv['greeting'] }}</p>@endif
+      <h1 class="inv-name">{{ $guest->name }}</h1>
+      @include('partials.ornament', ['key' => $ornOn ? $orn : 'none', 'place' => 'glyph', 'img' => $theme['ornamentImage']])
+      @if ($inv['title'] !== '')<h2 class="inv-title">{{ $inv['title'] }}</h2>@endif
+      @if ($inv['body'] !== '')<div class="inv-body rt" lang="id">{!! $inv['body'] !!}</div>@endif
+
+      <div class="inv-event">
+        @if ($m['subtitle'])<p class="eyebrow">{{ $m['subtitle'] }}</p>@endif
+        @if ($eventTitle !== '')<h3>{{ $m['title'] }} @if ($m['titleAccent'])<em>{{ $m['titleAccent'] }}</em>@endif</h3>@endif
+      </div>
+
+      <dl class="facts">
+        @if ($m['date'])
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.4"/></svg>{{ __('Tanggal') }}</dt>
+            <dd><span>{{ $m['date'] }}</span></dd>
+          </div>
+        @endif
+        @if ($m['time'])
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>{{ __('Jam') }}</dt>
+            <dd><span>{{ $m['time'] }}</span>@if ($m['doorsOpen'])<small>{{ $m['doorsOpen'] }}</small>@endif</dd>
+          </div>
+        @endif
+        @if ($m['venue'])
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>{{ __('Venue') }}</dt>
+            <dd>
+              @if ($m['mapsUrl'])<a href="{{ $m['mapsUrl'] }}" target="_blank" rel="noopener">{{ $m['venue'] }}</a>@else<span>{{ $m['venue'] }}</span>@endif
+              @if ($m['venueAddress'])<small>{{ $m['venueAddress'] }}</small>@endif
+            </dd>
+          </div>
+        @endif
+      </dl>
+
+      @if ($eventUrl)<div class="hero-cta"><a class="btn" href="{{ $eventUrl }}">{{ $inv['button'] }}</a></div>@endif
+      @if ($inv['closing'] !== '')<p class="inv-close">{!! nl2br(e($inv['closing'])) !!}</p>@endif
+    </div>
+  </section>
+
+  <footer class="footer inv-foot">
+    @if ($ornOn)
+      @include('partials.ornament', ['key' => $orn, 'place' => 'bottom', 'uid' => 'f'])
+    @endif
+    <p class="copy">{{ __('Undangan ini khusus untuk :name.', ['name' => $guest->name]) }}</p>
+  </footer>
+</body>
+</html>

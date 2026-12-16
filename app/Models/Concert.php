@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Concert extends Model
 {
-    protected $fillable = ['name', 'data', 'published_data', 'tickets', 'is_live', 'published_at'];
+    protected $fillable = ['name', 'data', 'published_data', 'tickets', 'is_live', 'published_at', 'invitation_template_id'];
 
     protected $casts = [
         'data' => 'array',
@@ -79,6 +79,11 @@ class Concert extends Model
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(Invitation::class);
     }
 
     public function revisions(): HasMany

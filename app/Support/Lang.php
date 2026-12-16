@@ -18,7 +18,7 @@ class Lang
             'Gagal terhubung, cek koneksi internet.', 'Halaman sudah terlalu lama dibuka. Muat ulang halaman lalu coba lagi.',
         ],
         'admin' => [
-            'item ini', 'Hapus :what?', ':n anggota ditambahkan. Jangan lupa Simpan.', 'Tata Tertib', 'Program',
+            'Tersalin', 'item ini', 'Hapus :what?', ':n anggota ditambahkan. Jangan lupa Simpan.', 'Tata Tertib', 'Program',
             'Tentang Karya', 'Lagu & Makna', 'Komposer', 'Profil Choir', 'Konduktor', 'Solois', 'Anggota Choir',
             'Pengiring', 'Nomor urut', 'Nama komposer', 'Nama pengisi', 'Nomor lagu', 'Jenis & suara (Chorus, SATB)',
             'Terjemahan', 'Sumber / keterangan', 'Catatan makna', 'Foto', 'Tahun hidup', 'Bio',
