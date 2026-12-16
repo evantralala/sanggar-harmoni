@@ -43,30 +43,120 @@ class Invitations
                 'body' => $p("Dengan penuh sukacita, kami mengundang {$n} untuk hadir dan merayakan Natal bersama kami.", 'Kehadiran Bapak/Ibu/Saudara/i akan menjadi berkat dan kebahagiaan bagi kami.'),
                 'closing' => "Selamat Natal,\nTuhan memberkati.", 'button' => 'Lihat acara',
             ],
+            'natal-2' => [
+                'occasion' => 'natal', 'name' => 'Natal Hangat', 'greeting' => 'Untuk', 'title' => 'Undangan Natal',
+                'body' => $p("Natal selalu lebih indah bila dirayakan bersama. Karena itu, kami ingin mengajak {$n} untuk hadir dan berbagi sukacita di malam yang istimewa ini.", "Sampai jumpa di perayaan Natal!"),
+                'closing' => "Salam hangat dan selamat Natal.", 'button' => 'Lihat acara',
+            ],
+            'natal-3' => [
+                'occasion' => 'natal', 'name' => 'Natal Singkat', 'greeting' => 'Halo', 'title' => 'Kamu diundang!',
+                'body' => $p("{$n}, kami tunggu kehadiranmu di perayaan Natal kami."),
+                'closing' => "Selamat Natal!", 'button' => 'Lihat acara',
+            ],
+            'natal-4' => [
+                'occasion' => 'natal', 'name' => 'Natal Rohani', 'greeting' => 'Kepada yang terkasih', 'title' => 'Undangan Natal',
+                'body' => $p("<em>\"Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan.\"</em> (Lukas 2:11)", "Dalam terang kelahiran-Nya, kami mengundang {$n} untuk bersama memuji dan bersyukur dalam perayaan Natal."),
+                'closing' => "Damai Natal menyertai kita.\nTuhan memberkati.", 'button' => 'Lihat acara',
+            ],
             'lebaran-1' => [
                 'occasion' => 'lebaran', 'name' => 'Lebaran Resmi', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
                 'body' => $p("Di hari yang fitri ini, dengan penuh rasa syukur kami mengundang {$n} untuk hadir dan bersilaturahmi bersama kami.", 'Mohon maaf lahir dan batin.'),
                 'closing' => 'Selamat Hari Raya Idulfitri.', 'button' => 'Lihat acara',
+            ],
+            'lebaran-2' => [
+                'occasion' => 'lebaran', 'name' => 'Lebaran Hangat', 'greeting' => 'Untuk', 'title' => 'Undangan Halalbihalal',
+                'body' => $p("Lebaran terasa lengkap bila kita bisa berkumpul kembali. Kami mengundang {$n} untuk hadir, bersilaturahmi, dan saling memaafkan bersama kami."),
+                'closing' => "Mohon maaf lahir dan batin.", 'button' => 'Lihat acara',
+            ],
+            'lebaran-3' => [
+                'occasion' => 'lebaran', 'name' => 'Lebaran Singkat', 'greeting' => 'Halo', 'title' => 'Yuk, halalbihalal!',
+                'body' => $p("{$n}, kami tunggu kehadiranmu untuk merayakan Lebaran bersama."),
+                'closing' => "Minal aidin wal faizin.", 'button' => 'Lihat acara',
+            ],
+            'lebaran-4' => [
+                'occasion' => 'lebaran', 'name' => 'Lebaran Syahdu', 'greeting' => 'Assalamu\'alaikum', 'title' => 'Undangan',
+                'body' => $p("Setelah sebulan menempa diri di bulan Ramadan, izinkan kami merajut kembali tali silaturahmi. Dengan penuh syukur, kami mengundang {$n} untuk hadir di acara halalbihalal kami.", "<em>Taqabbalallahu minna wa minkum.</em>"),
+                'closing' => "Wassalamu'alaikum.", 'button' => 'Lihat acara',
             ],
             'paskah-1' => [
                 'occasion' => 'paskah', 'name' => 'Paskah Resmi', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
                 'body' => $p("Dalam sukacita kebangkitan Kristus, kami mengundang {$n} untuk hadir dan merayakan Paskah bersama kami.", 'Kiranya damai Paskah menyertai kita semua.'),
                 'closing' => "Selamat Paskah,\nTuhan memberkati.", 'button' => 'Lihat acara',
             ],
+            'paskah-2' => [
+                'occasion' => 'paskah', 'name' => 'Paskah Hangat', 'greeting' => 'Untuk', 'title' => 'Undangan Paskah',
+                'body' => $p("Kabar sukacita Paskah ingin kami bagikan bersama orang-orang terkasih. Kami mengundang {$n} untuk hadir dan merayakan kebangkitan Kristus bersama kami."),
+                'closing' => "Selamat Paskah, salam hangat.", 'button' => 'Lihat acara',
+            ],
+            'paskah-3' => [
+                'occasion' => 'paskah', 'name' => 'Paskah Singkat', 'greeting' => 'Halo', 'title' => 'Kamu diundang!',
+                'body' => $p("{$n}, mari rayakan Paskah bersama kami."),
+                'closing' => "Selamat Paskah!", 'button' => 'Lihat acara',
+            ],
+            'paskah-4' => [
+                'occasion' => 'paskah', 'name' => 'Paskah Rohani', 'greeting' => 'Kepada yang terkasih', 'title' => 'Undangan Paskah',
+                'body' => $p("<em>\"Ia tidak ada di sini, sebab Ia telah bangkit, sama seperti yang telah dikatakan-Nya.\"</em> (Matius 28:6)", "Dalam sukacita kebangkitan-Nya, kami mengundang {$n} untuk bersama memuji dan bersyukur dalam perayaan Paskah."),
+                'closing' => "Kristus telah bangkit.\nTuhan memberkati.", 'button' => 'Lihat acara',
+            ],
             'kemerdekaan-1' => [
                 'occasion' => 'kemerdekaan', 'name' => 'Kemerdekaan Resmi', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
                 'body' => $p("Dalam semangat Hari Kemerdekaan Republik Indonesia, kami mengundang {$n} untuk hadir dan merayakannya bersama kami.", 'Mari rayakan kemerdekaan dengan penuh sukacita.'),
                 'closing' => 'Dirgahayu Republik Indonesia.', 'button' => 'Lihat acara',
+            ],
+            'kemerdekaan-2' => [
+                'occasion' => 'kemerdekaan', 'name' => 'Kemerdekaan Semangat', 'greeting' => 'Untuk', 'title' => 'Undangan 17 Agustus',
+                'body' => $p("Merah putih berkibar, semangat kita menyala! Kami mengundang {$n} untuk ikut memeriahkan perayaan Hari Kemerdekaan bersama kami."),
+                'closing' => "Merdeka!", 'button' => 'Lihat acara',
+            ],
+            'kemerdekaan-3' => [
+                'occasion' => 'kemerdekaan', 'name' => 'Kemerdekaan Singkat', 'greeting' => 'Halo', 'title' => 'Ayo rayakan!',
+                'body' => $p("{$n}, kami tunggu di perayaan 17-an kami."),
+                'closing' => "Dirgahayu Indonesia!", 'button' => 'Lihat acara',
+            ],
+            'kemerdekaan-4' => [
+                'occasion' => 'kemerdekaan', 'name' => 'Kemerdekaan Khidmat', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
+                'body' => $p("Kemerdekaan adalah hadiah dari mereka yang berjuang tanpa pamrih. Untuk mengenang dan mensyukurinya, kami mengundang {$n} hadir dalam perayaan Hari Kemerdekaan Republik Indonesia.", "Mari isi kemerdekaan dengan karya dan kebersamaan."),
+                'closing' => "Dirgahayu Republik Indonesia.", 'button' => 'Lihat acara',
             ],
             'anniversary-1' => [
                 'occasion' => 'anniversary', 'name' => 'Anniversary Resmi', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
                 'body' => $p("Dengan penuh rasa terima kasih, kami mengundang {$n} untuk hadir dan merayakan hari jadi kami.", 'Terima kasih telah menjadi bagian dari perjalanan kami.'),
                 'closing' => 'Sampai jumpa di hari bahagia kami.', 'button' => 'Lihat acara',
             ],
+            'anniversary-2' => [
+                'occasion' => 'anniversary', 'name' => 'Anniversary Hangat', 'greeting' => 'Untuk', 'title' => 'Undangan Anniversary',
+                'body' => $p("Perjalanan kami tidak akan sejauh ini tanpa orang-orang baik di sekitar kami, termasuk {$n}. Datang dan rayakan hari jadi kami bersama, ya!"),
+                'closing' => "Terima kasih sudah tumbuh bersama kami.", 'button' => 'Lihat acara',
+            ],
+            'anniversary-3' => [
+                'occasion' => 'anniversary', 'name' => 'Anniversary Singkat', 'greeting' => 'Halo', 'title' => 'Kamu diundang!',
+                'body' => $p("{$n}, kami tunggu di perayaan hari jadi kami."),
+                'closing' => "Sampai jumpa!", 'button' => 'Lihat acara',
+            ],
+            'anniversary-4' => [
+                'occasion' => 'anniversary', 'name' => 'Anniversary Sakura', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
+                'body' => $p("Seperti bunga sakura yang mekar setiap musim semi, kami bersyukur bisa terus tumbuh bersama. Dengan hormat, kami mengundang {$n} untuk merayakan hari jadi kami.", "Kehadiran Anda adalah hadiah terindah bagi kami."),
+                'closing' => "Arigatou gozaimasu.", 'button' => 'Lihat acara',
+            ],
             'imlek-1' => [
                 'occasion' => 'imlek', 'name' => 'Imlek Resmi', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
                 'body' => $p("Menyambut Tahun Baru Imlek, kami mengundang {$n} untuk hadir dan merayakannya bersama kami.", 'Semoga tahun yang baru membawa kesehatan, kebahagiaan, dan keberuntungan.'),
                 'closing' => 'Gong Xi Fa Cai.', 'button' => 'Lihat acara',
+            ],
+            'imlek-2' => [
+                'occasion' => 'imlek', 'name' => 'Imlek Hangat', 'greeting' => 'Untuk', 'title' => 'Undangan Imlek',
+                'body' => $p("Tahun baru, harapan baru! Kami mengundang {$n} untuk berkumpul dan menyambut Tahun Baru Imlek bersama kami dengan penuh sukacita."),
+                'closing' => "Xin Nian Kuai Le.", 'button' => 'Lihat acara',
+            ],
+            'imlek-3' => [
+                'occasion' => 'imlek', 'name' => 'Imlek Singkat', 'greeting' => 'Halo', 'title' => 'Kamu diundang!',
+                'body' => $p("{$n}, yuk rayakan Imlek bersama kami."),
+                'closing' => "Gong Xi Fa Cai!", 'button' => 'Lihat acara',
+            ],
+            'imlek-4' => [
+                'occasion' => 'imlek', 'name' => 'Imlek Puitis', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
+                'body' => $p("Saat bunga mei bermekaran dan lampion menyala, kami ingin berbagi berkah tahun yang baru. Dengan hormat, kami mengundang {$n} untuk hadir dalam perayaan Tahun Baru Imlek.", "Semoga rezeki melimpah dan kesehatan menyertai kita semua."),
+                'closing' => "Gong Xi Fa Cai,\nWan Shi Ru Yi.", 'button' => 'Lihat acara',
             ],
             'umum-1' => [
                 'occasion' => 'umum', 'name' => 'Umum', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',

@@ -45,17 +45,22 @@ class InvitationTest extends TestCase
         return $concert->invitations()->create(['name' => $name, 'slug' => Invitations::slugFor($name)]);
     }
 
-    public function test_tujuh_template_bawaan_tersedia_per_acara(): void
+    public function test_template_bawaan_empat_per_acara_dan_umum(): void
     {
-        $this->assertSame(7, InvitationTemplate::query()->whereNotNull('key')->count());
+        $this->assertSame(25, InvitationTemplate::query()->whereNotNull('key')->count());
         $groups = Invitations::grouped();
         $this->assertSame(array_keys(Invitations::OCCASIONS), array_keys($groups));
         foreach (InvitationTemplate::all() as $t) {
             $this->assertStringContainsString(Invitations::MARKER, $t->body);
         }
 
+        foreach (Invitations::grouped() as $occ => $g) {
+            $this->assertCount($occ === 'umum' ? 1 : 4, $g['items'], $occ);
+            $this->assertCount($occ === 'umum' ? 1 : 4, array_unique(array_map(fn ($t) => $t->name, $g['items'])));
+        }
+
         Invitations::syncDefaults();
-        $this->assertSame(7, InvitationTemplate::query()->count());
+        $this->assertSame(25, InvitationTemplate::query()->count());
     }
 
     public function test_slug_dari_nama_tanpa_sapaan_dan_unik(): void
@@ -248,7 +253,7 @@ class InvitationTest extends TestCase
         $own = InvitationTemplate::query()->where('name', 'Imlek Keluarga')->firstOrFail();
         $this->assertFalse($own->isDefault());
         $this->assertArrayHasKey('imlek', Invitations::grouped());
-        $this->assertCount(2, Invitations::grouped()['imlek']['items']);
+        $this->assertCount(5, Invitations::grouped()['imlek']['items']);
 
         $concert->forceFill(['invitation_template_id' => $own->id])->save();
         $this->get(route('admin.invitation-templates', ['id' => $own->id]))->assertSee('Hapus template');

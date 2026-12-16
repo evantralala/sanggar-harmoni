@@ -111,14 +111,17 @@
       <h2>{!! __('Tema & <em>warna</em>') !!}</h2>
 
       <h3>{{ __('Tema bawaan') }}</h3>
-      <div class="presets">
-        <template x-for="(p, id) in presets" :key="id">
-          <button type="button" class="preset" :class="data.theme.preset === id && 'on'" @click="applyPreset(p, id)">
-            <span class="swatch" :style="`background:${p.bg};color:${p.accent}`"><b :style="`color:${p.ink};font-family:'${p.headingFont}'`">Aa</b><span class="sw-glyph" x-html="glyphs[p.ornament] || ''"></span></span>
-            <span x-text="p.label"></span>
-          </button>
-        </template>
-      </div>
+      @foreach (\App\Support\ConcertDefaults::presetGroups() as $group => $ids)
+        <p class="preset-group">{{ __($group) }}</p>
+        <div class="presets">
+          <template x-for="id in {{ Js::from($ids) }}" :key="id">
+            <button type="button" class="preset" :class="data.theme.preset === id && 'on'" @click="applyPreset(presets[id], id)">
+              <span class="swatch" :style="`background:${presets[id].bg};color:${presets[id].accent}`"><b :style="`color:${presets[id].ink};font-family:'${presets[id].headingFont}'`">Aa</b><span class="sw-glyph" x-html="glyphs[presets[id].ornament] || ''"></span></span>
+              <span x-text="presets[id].label"></span>
+            </button>
+          </template>
+        </div>
+      @endforeach
 
       <h3>{{ __('Tema saya') }}</h3>
       <div class="presets">

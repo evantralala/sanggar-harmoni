@@ -434,5 +434,5 @@ body.light .hero .orn-bottom { opacity: calc(var(--orn) * .45); }
 .inv .facts { text-align: left; margin: 0 auto 26px; }
 .inv .hero-cta { justify-content: center; }
 .inv-close { font: italic 500 18px/1.5 var(--text); color: rgba(255,255,255,.75); margin: 26px 0 0; }
-.inv-foot { padding: 40px 20px 36px; }
+.inv-foot { padding: 40px 20px clamp(96px, 17vw, 180px); }
 .inv-foot .copy { margin: 0; }

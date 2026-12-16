@@ -601,3 +601,5 @@ h3.tight { margin: 0 0 10px; }
 .tpl-preview .b strong { color: var(--accent); }
 .tpl-preview .btnp { display: inline-block; margin: 6px 0 10px; padding: 9px 20px; border-radius: 999px; background: var(--accent-grad); color: var(--on-accent); font: 500 13px var(--heading); }
 .tpl-preview .c { font: italic 500 14px var(--flourish); color: var(--muted); white-space: pre-line; }
+.preset-group { margin: 4px 0 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.preset-group + .presets { margin-bottom: 14px; }
