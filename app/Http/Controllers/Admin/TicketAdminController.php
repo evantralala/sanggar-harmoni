@@ -10,6 +10,7 @@ use App\Models\Venue;
 use App\Support\Seating;
 use App\Support\Ticketing;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class TicketAdminController extends Controller
 {
@@ -89,6 +90,20 @@ class TicketAdminController extends Controller
         $concert->forceFill(['tickets' => Ticketing::config($next)])->save();
 
         return back()->with('status', __('Pengaturan tiket tersimpan.'));
+    }
+
+    public function destroyOrders(Request $request, Concert $concert)
+    {
+        if (trim((string) $request->input('confirm')) !== $concert->label()) {
+            return back()->withErrors(['confirm' => __('Nama event tidak cocok. Pesanan tidak dihapus.')]);
+        }
+
+        $count = DB::transaction(function () use ($concert) {
+            OrderSeat::query()->where('concert_id', $concert->id)->delete();
+            return Order::query()->where('concert_id', $concert->id)->delete();
+        });
+
+        return back()->with('status', __(':n pesanan dihapus.', ['n' => $count]));
     }
 
     public function applyVenue(Request $request, Concert $concert)

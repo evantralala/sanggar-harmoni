@@ -42,10 +42,10 @@
       add(i) {
         const at = i === undefined ? this.rows.length : i + 1;
         this.rows.splice(at, 0, row());
-        this.$nextTick(() => {
-          const inputs = this.$el.querySelectorAll(".inv-row input");
+        this.$nextTick(() => setTimeout(() => {
+          const inputs = this.$root.querySelectorAll(".inv-row input");
           if (inputs[at]) inputs[at].focus();
-        });
+        }));
       },
       remove(i) {
         this.rows.splice(i, 1);
@@ -134,3 +134,29 @@
     };
   };
 })();
+
+window.inviteDetails = function () {
+  let n = 0;
+  const key = () => "d" + n++;
+  return {
+    d: {},
+    ev: {},
+    rows: [],
+    init() {
+      const boot = JSON.parse(this.$el.querySelector("[data-boot]").textContent);
+      this.d = Object.assign({}, boot.details);
+      this.ev = boot.event;
+      this.rows = (boot.rundown || []).map((r) => ({ k: key(), time: r.time, text: r.text }));
+    },
+    fromEvent() {
+      this.d = Object.assign({}, this.ev);
+    },
+    addRow() {
+      this.rows.push({ k: key(), time: "", text: "" });
+      this.$nextTick(() => setTimeout(() => {
+        const inputs = this.$root.querySelectorAll(".run-row .run-time");
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      }));
+    },
+  };
+};

@@ -221,6 +221,26 @@
     @endif
   </section>
 
+  @php $orderCount = $concert->orders()->count(); @endphp
+  <section class="card danger-card">
+    <h3 class="tight">{{ __('Hapus pesanan') }}</h3>
+    <p class="muted small">{{ __('Menghapus semua pesanan event ini. E-tiket jadi tidak berlaku dan kursi kosong lagi. Tidak bisa dibatalkan.') }}</p>
+    <button class="btn danger" type="button" onclick="document.getElementById('deleteOrders').showModal()" @disabled($orderCount === 0)>{{ __('Hapus semua pesanan') }}</button>
+  </section>
+
+  <dialog id="deleteOrders" class="dialog" onclick="if (event.target === this) this.close()">
+    <form class="card" method="POST" action="{{ route('admin.tickets.destroy-orders', $concert) }}">
+      @csrf
+      <h3>{{ __('Hapus :n pesanan?', ['n' => $orderCount]) }}</h3>
+      <p class="muted small">{{ __('Ketik nama event :name untuk konfirmasi.', ['name' => $concert->label()]) }}</p>
+      <label class="field"><input name="confirm" autocomplete="off" required aria-label="{{ __('Nama event') }}" data-match="{{ $concert->label() }}" oninput="this.form.querySelector('[type=submit]').disabled = this.value.trim() !== this.dataset.match"></label>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" onclick="this.closest('dialog').close()">{{ __('Batal') }}</button>
+        <button class="btn danger" type="submit" disabled>{{ __('Hapus') }}</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     document.addEventListener('click', function (e) {
       document.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });

@@ -42,6 +42,7 @@
   <script id="admin-boot" type="application/json">@json($boot)</script>
   <link rel="stylesheet" href="{{ asset('assets/admin/lib/cropper-1.6.2.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/admin/lib/quill-2.0.3.snow.css') }}">
+  <link rel="stylesheet" href="{{ \App\Support\ConcertDefaults::presetFontsUrl() }}">
   <script src="{{ asset('assets/admin/lib/sortable-1.15.2.min.js') }}"></script>
   <script src="{{ asset('assets/admin/lib/cropper-1.6.2.min.js') }}"></script>
   <script src="{{ asset('assets/admin/lib/quill-2.0.3.min.js') }}"></script>
@@ -113,13 +114,13 @@
       <h3>{{ __('Tema bawaan') }}</h3>
       @foreach (\App\Support\ConcertDefaults::presetGroups() as $group => $ids)
         <p class="preset-group">{{ __($group) }}</p>
-        <div class="presets">
-          <template x-for="id in {{ Js::from($ids) }}" :key="id">
-            <button type="button" class="preset" :class="data.theme.preset === id && 'on'" @click="applyPreset(presets[id], id)">
-              <span class="swatch" :style="`background:${presets[id].bg};color:${presets[id].accent}`"><b :style="`color:${presets[id].ink};font-family:'${presets[id].headingFont}'`">Aa</b><span class="sw-glyph" x-html="glyphs[presets[id].ornament] || ''"></span></span>
-              <span x-text="presets[id].label"></span>
+        <div class="mgrid">
+          @foreach ($ids as $id)
+            @php $p = \App\Support\ConcertDefaults::THEME_PRESETS[$id]; @endphp
+            <button type="button" class="mcard" :class="data.theme.preset === @js($id) && 'on'" :aria-pressed="data.theme.preset === @js($id)" @click="applyPreset(presets[@js($id)], @js($id))">
+              @include('admin.partials.mini-theme', ['t' => $p, 'title' => __('Judul'), 'accent' => __('Aksen'), 'label' => __($p['label'])])
             </button>
-          </template>
+          @endforeach
         </div>
       @endforeach
 

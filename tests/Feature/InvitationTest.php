@@ -81,7 +81,7 @@ class InvitationTest extends TestCase
         $concert = $this->event();
 
         $res = $this->post(route('admin.invitations.store', $concert), ['names' => ['Dina', "Evan\n2. Kevin\n\n- Maria  Santoso ", '']]);
-        $res->assertRedirect(route('admin.invitations', $concert))->assertSessionHas('created');
+        $res->assertRedirect(route('admin.invitations', $concert) . '#link-baru')->assertSessionHas('created');
 
         $this->assertSame(['Dina', 'Evan', 'Kevin', 'Maria Santoso'], $concert->invitations()->orderBy('id')->pluck('name')->all());
         $this->assertSame(['dina', 'evan', 'kevin', 'maria-santoso'], $concert->invitations()->orderBy('id')->pluck('slug')->all());
@@ -225,42 +225,93 @@ class InvitationTest extends TestCase
         $this->get('/u/dina')->assertSee('Mohon maaf lahir dan batin.');
     }
 
-    public function test_kelola_template_bawaan_dan_buatan_sendiri(): void
+    public function test_kelola_template_langsung_di_halaman_undangan(): void
     {
         $this->actingAs($this->admin());
         $concert = $this->event();
         $natal = InvitationTemplate::query()->where('key', 'natal-1')->firstOrFail();
+        $concert->forceFill(['invitation_template_id' => $natal->id])->save();
+        $page = route('admin.invitations', $concert);
 
-        $this->get(route('admin.invitation-templates', ['event' => $concert->id, 'id' => $natal->id]))->assertOk()
-            ->assertSee('Template undangan')->assertSee('+ Nama tamu')->assertSee('Template baru')->assertDontSee('Hapus template');
+        $this->get($page)->assertOk()
+            ->assertSee('Template undangan')->assertSee('+ Template Baru')->assertSee('+ Nama tamu')
+            ->assertSee('value="' . $natal->id . '"', false)->assertSee('class="mi"', false)
+            ->assertDontSee('Kelola')->assertDontSee('Hapus template');
 
         $this->post(route('admin.invitation-templates.update', ['template' => $natal->id, 'event' => $concert->id]), [
             'occasion' => 'natal', 'name' => 'Natal Resmi', 'greeting' => 'Yth.', 'title' => 'Undangan Natal',
             'body' => '<p style="text-align: center;">Halo <strong>[nama tamu]</strong></p><script>x</script>', 'closing' => "Salam,\nPanitia", 'button' => 'Lihat',
-        ])->assertRedirect(route('admin.invitation-templates', ['id' => $natal->id, 'event' => $concert->id]));
+        ])->assertRedirect($page . '#template');
         $natal->refresh();
         $this->assertSame('Undangan Natal', $natal->title);
         $this->assertSame('<p style="text-align: center;">Halo <strong>[nama tamu]</strong></p>', $natal->body);
-        $this->post(route('admin.invitation-templates.destroy', $natal->id))->assertSessionHasErrors('template');
+        $this->post(route('admin.invitation-templates.destroy', ['template' => $natal->id, 'event' => $concert->id]))->assertSessionHasErrors('template');
         $this->assertNotNull($natal->fresh());
 
-        $this->get(route('admin.invitation-templates', ['baru' => 1]))->assertOk()->assertSee('Template baru');
-        $this->post(route('admin.invitation-templates.store'), ['occasion' => 'imlek', 'name' => '', 'body' => ''])->assertSessionHasErrors('name');
-        $this->post(route('admin.invitation-templates.store'), ['occasion' => 'ngawur', 'name' => 'X'])->assertSessionHasErrors('occasion');
-        $this->post(route('admin.invitation-templates.store'), [
+        $this->get(route('admin.invitations', ['concert' => $concert, 'baru' => 1]))->assertOk()->assertSee('Template baru');
+        $this->post(route('admin.invitation-templates.store', ['event' => $concert->id]), ['occasion' => 'imlek', 'name' => '', 'body' => ''])->assertSessionHasErrors('name');
+        $this->post(route('admin.invitation-templates.store', ['event' => $concert->id]), ['occasion' => 'ngawur', 'name' => 'X'])->assertSessionHasErrors('occasion');
+        $this->post(route('admin.invitation-templates.store', ['event' => $concert->id]), [
             'occasion' => 'imlek', 'name' => 'Imlek Keluarga', 'greeting' => 'Untuk', 'title' => 'Undangan', 'body' => 'Halo [nama tamu]', 'closing' => '', 'button' => '',
-        ])->assertRedirect();
+        ])->assertRedirect($page . '#template');
         $own = InvitationTemplate::query()->where('name', 'Imlek Keluarga')->firstOrFail();
         $this->assertFalse($own->isDefault());
-        $this->assertArrayHasKey('imlek', Invitations::grouped());
+        $this->assertSame($own->id, $concert->fresh()->invitation_template_id);
         $this->assertCount(5, Invitations::grouped()['imlek']['items']);
 
-        $concert->forceFill(['invitation_template_id' => $own->id])->save();
-        $this->get(route('admin.invitation-templates', ['id' => $own->id]))->assertSee('Hapus template');
-        $this->post(route('admin.invitation-templates.destroy', $own->id))->assertRedirect();
+        $this->get($page)->assertSee('Hapus template');
+        $this->post(route('admin.invitation-templates.destroy', ['template' => $own->id, 'event' => $concert->id]))->assertRedirect($page . '#template');
         $this->assertNull($own->fresh());
         $this->assertNull($concert->fresh()->invitation_template_id);
         $this->assertSame('umum-1', Invitations::templateFor($concert->fresh())->key);
+    }
+
+    public function test_tampilan_undangan_ikut_website_atau_tema_lain(): void
+    {
+        $this->actingAs($this->admin());
+        $concert = $this->event();
+        $this->guest($concert, 'Dina');
+        $eventAccent = $concert->publishedContent()['theme']['accent'];
+
+        $this->get(route('admin.invitations', $concert))->assertSee('Ikut website')->assertSee('Imlek Simpul');
+        $this->get('/u/dina')->assertSee('--gold: ' . $eventAccent, false);
+
+        $this->post(route('admin.invitations.appearance', $concert), ['theme' => 'imlek-simpul'])->assertRedirect(route('admin.invitations', $concert) . '#tampilan');
+        $this->assertSame('imlek-simpul', Invitations::settings($concert->fresh())['theme']);
+        $this->get('/u/dina')->assertSee('--gold: #b5242c', false);
+        $this->get('/')->assertSee('--gold: ' . $eventAccent, false);
+
+        $this->post(route('admin.invitations.appearance', $concert), ['theme' => 'ngawur'])->assertSessionHasErrors('theme');
+        $this->post(route('admin.invitations.appearance', $concert), ['theme' => ''])->assertRedirect();
+        $this->assertNull(Invitations::settings($concert->fresh())['theme']);
+    }
+
+    public function test_detail_acara_dan_rundown_bisa_diedit(): void
+    {
+        $this->actingAs($this->admin());
+        $concert = $this->event();
+        $this->guest($concert, 'Dina');
+        $meta = $concert->publishedContent()['meta'];
+
+        $this->get(route('admin.invitations', $concert))->assertSee('Detail acara')->assertSee($meta['venue'])->assertSee('+ Tambah rundown');
+
+        $this->post(route('admin.invitations.details', $concert), [
+            'details' => ['title' => 'Malam Natal Paroki', 'subtitle' => 'Ibadah dan konser', 'date' => 'Kamis, 24 Desember 2026', 'time' => '18.00 WIB',
+                'venue' => 'Aula Santo Yusup', 'address' => 'Jl. Pemuda 10', 'mapsUrl' => 'https://maps.app.goo.gl/abc'],
+            'rundown' => [['time' => '18.00', 'text' => 'Pintu dibuka'], ['time' => '', 'text' => ''], ['time' => '19.00', 'text' => '<b>Konser</b> sesi I']],
+        ])->assertRedirect(route('admin.invitations', $concert) . '#detail');
+
+        $s = Invitations::settings($concert->fresh());
+        $this->assertSame('Aula Santo Yusup', $s['details']['venue']);
+        $this->assertSame([['time' => '18.00', 'text' => 'Pintu dibuka'], ['time' => '19.00', 'text' => 'Konser sesi I']], $s['rundown']);
+
+        $this->get('/u/dina')->assertOk()
+            ->assertSee('Malam Natal Paroki')->assertSee('Ibadah dan konser')->assertSee('Kamis, 24 Desember 2026')->assertSee('18.00 WIB')
+            ->assertSee('Aula Santo Yusup')->assertSee('Jl. Pemuda 10')->assertSee('href="https://maps.app.goo.gl/abc"', false)
+            ->assertSee('Rundown')->assertSee('Pintu dibuka')->assertSee('Konser sesi I')
+            ->assertDontSee($meta['date']);
+
+        $this->post(route('admin.invitations.details', $concert), ['details' => ['mapsUrl' => 'javascript:alert(1)']])->assertSessionHasErrors('details.mapsUrl');
     }
 
     public function test_hapus_event_ikut_menghapus_tamu(): void

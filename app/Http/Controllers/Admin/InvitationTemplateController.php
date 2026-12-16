@@ -11,40 +11,20 @@ use Illuminate\Http\Request;
 
 class InvitationTemplateController extends Controller
 {
-    public function edit(Request $request)
-    {
-        $event = $request->integer('event') ? Concert::query()->find($request->integer('event')) : null;
-        $fresh = $request->boolean('baru');
-        $template = $fresh ? null : (InvitationTemplate::query()->find($request->integer('id'))
-            ?? ($event ? Invitations::templateFor($event) : null)
-            ?? InvitationTemplate::query()->where('key', 'umum-1')->first());
-
-        $form = $template ? $template->only(['occasion', 'name', 'greeting', 'title', 'body', 'closing', 'button']) : [
-            'occasion' => 'umum', 'name' => '', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
-            'body' => '<p style="text-align: center;"><strong>' . Invitations::MARKER . '</strong></p>', 'closing' => '', 'button' => 'Lihat acara',
-        ];
-
-        return view('admin.invitations.template', [
-            'theme' => Concert::adminTheme(),
-            'event' => $event,
-            'template' => $template,
-            'form' => $form,
-            'groups' => Invitations::grouped(),
-        ]);
-    }
-
     public function store(Request $request)
     {
         $t = InvitationTemplate::query()->create($this->validated($request));
+        $event = $this->event($request);
+        if ($event) $event->forceFill(['invitation_template_id' => $t->id])->save();
 
-        return redirect()->route('admin.invitation-templates', $this->query($request, $t))->with('status', __('Template tersimpan.'));
+        return $this->back($event)->with('status', __('Template tersimpan.'));
     }
 
     public function update(Request $request, InvitationTemplate $template)
     {
         $template->forceFill($this->validated($request))->save();
 
-        return redirect()->route('admin.invitation-templates', $this->query($request, $template))->with('status', __('Template tersimpan.'));
+        return $this->back($this->event($request))->with('status', __('Template tersimpan.'));
     }
 
     public function destroy(Request $request, InvitationTemplate $template)
@@ -55,7 +35,7 @@ class InvitationTemplateController extends Controller
         Concert::query()->where('invitation_template_id', $template->id)->update(['invitation_template_id' => null]);
         $template->delete();
 
-        return redirect()->route('admin.invitation-templates', array_filter(['event' => $request->integer('event') ?: null]))->with('status', __('Template dihapus.'));
+        return $this->back($this->event($request))->with('status', __('Template dihapus.'));
     }
 
     private function validated(Request $request): array
@@ -85,8 +65,13 @@ class InvitationTemplateController extends Controller
         ];
     }
 
-    private function query(Request $request, InvitationTemplate $t): array
+    private function event(Request $request): ?Concert
     {
-        return array_filter(['id' => $t->id, 'event' => $request->integer('event') ?: null]);
+        return $request->integer('event') ? Concert::query()->find($request->integer('event')) : null;
+    }
+
+    private function back(?Concert $event)
+    {
+        return $event ? redirect()->to(route('admin.invitations', $event) . '#template') : redirect()->route('admin.events');
     }
 }

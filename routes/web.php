@@ -69,6 +69,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/event/{concert}/tiket', [TicketAdminController::class, 'update'])->name('tickets.update');
     Route::post('/event/{concert}/tiket/denah', [TicketAdminController::class, 'applyVenue'])->name('tickets.venue');
     Route::get('/event/{concert}/tiket/unduh', [TicketAdminController::class, 'export'])->name('tickets.export');
+    Route::post('/event/{concert}/tiket/hapus-pesanan', [TicketAdminController::class, 'destroyOrders'])->name('tickets.destroy-orders');
     Route::get('/event/{concert}/checkin', [TicketAdminController::class, 'checkin'])->name('checkin');
     Route::post('/event/{concert}/checkin', [TicketAdminController::class, 'scan'])->name('checkin.scan');
     Route::post('/pesanan/{order}/batalkan', [TicketAdminController::class, 'cancel'])->name('orders.cancel');
@@ -77,11 +78,12 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/event/{concert}/undangan', [InvitationAdminController::class, 'index'])->name('invitations');
     Route::post('/event/{concert}/undangan', [InvitationAdminController::class, 'store'])->name('invitations.store');
     Route::post('/event/{concert}/undangan/template', [InvitationAdminController::class, 'template'])->name('invitations.template');
+    Route::post('/event/{concert}/undangan/tampilan', [InvitationAdminController::class, 'appearance'])->name('invitations.appearance');
+    Route::post('/event/{concert}/undangan/detail', [InvitationAdminController::class, 'details'])->name('invitations.details');
     Route::get('/event/{concert}/undangan/unduh', [InvitationAdminController::class, 'export'])->name('invitations.export');
     Route::post('/undangan/{invitation}', [InvitationAdminController::class, 'update'])->name('invitations.update');
     Route::post('/undangan/{invitation}/hapus', [InvitationAdminController::class, 'destroy'])->name('invitations.destroy');
 
-    Route::get('/template-undangan', [InvitationTemplateController::class, 'edit'])->name('invitation-templates');
     Route::post('/template-undangan', [InvitationTemplateController::class, 'store'])->name('invitation-templates.store');
     Route::post('/template-undangan/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
     Route::post('/template-undangan/{template}/hapus', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');

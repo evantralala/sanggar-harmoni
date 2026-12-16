@@ -7,7 +7,7 @@
     $patterns = ['natal', 'lebaran', 'jepang', 'paskah', 'imlek'];
     $bodyClass = trim((\App\Support\ConcertDefaults::isLight($theme['bg']) ? 'light ' : '') . ($theme['grain'] ? 'grain ' : '') . ($ornOn ? '' : 'no-orn ') . ($ornOn && in_array($orn, $patterns, true) ? 'pat-' . $orn : ''));
     $brand = $m['brandName'] ?: config('app.name');
-    $eventTitle = trim($m['title'] . ' ' . $m['titleAccent']);
+    $eventTitle = trim($ev['title'] . ' ' . $ev['accent']);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
@@ -74,33 +74,42 @@
       @if ($inv['body'] !== '')<div class="inv-body rt" lang="id">{!! $inv['body'] !!}</div>@endif
 
       <div class="inv-event">
-        @if ($m['subtitle'])<p class="eyebrow">{{ $m['subtitle'] }}</p>@endif
-        @if ($eventTitle !== '')<h3>{{ $m['title'] }} @if ($m['titleAccent'])<em>{{ $m['titleAccent'] }}</em>@endif</h3>@endif
+        @if ($ev['subtitle'])<p class="eyebrow">{{ $ev['subtitle'] }}</p>@endif
+        @if ($eventTitle !== '')<h3>{{ $ev['title'] }} @if ($ev['accent'])<em>{{ $ev['accent'] }}</em>@endif</h3>@endif
       </div>
 
+      @if ($ev['date'] || $ev['time'] || $ev['venue'])
       <dl class="facts">
-        @if ($m['date'])
+        @if ($ev['date'])
           <div>
             <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.4"/></svg>{{ __('Tanggal') }}</dt>
-            <dd><span>{{ $m['date'] }}</span></dd>
+            <dd><span>{{ $ev['date'] }}</span></dd>
           </div>
         @endif
-        @if ($m['time'])
+        @if ($ev['time'])
           <div>
             <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>{{ __('Jam') }}</dt>
-            <dd><span>{{ $m['time'] }}</span>@if ($m['doorsOpen'])<small>{{ $m['doorsOpen'] }}</small>@endif</dd>
+            <dd><span>{{ $ev['time'] }}</span>@if ($ev['doors'])<small>{{ $ev['doors'] }}</small>@endif</dd>
           </div>
         @endif
-        @if ($m['venue'])
+        @if ($ev['venue'])
           <div>
             <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>{{ __('Venue') }}</dt>
             <dd>
-              @if ($m['mapsUrl'])<a href="{{ $m['mapsUrl'] }}" target="_blank" rel="noopener">{{ $m['venue'] }}</a>@else<span>{{ $m['venue'] }}</span>@endif
-              @if ($m['venueAddress'])<small>{{ $m['venueAddress'] }}</small>@endif
+              @if ($ev['maps'])<a href="{{ $ev['maps'] }}" target="_blank" rel="noopener">{{ $ev['venue'] }}</a>@else<span>{{ $ev['venue'] }}</span>@endif
+              @if ($ev['address'])<small>{{ $ev['address'] }}</small>@endif
             </dd>
           </div>
         @endif
       </dl>
+      @endif
+
+      @if ($rundown)
+        <p class="inv-run-h">{{ __('Rundown') }}</p>
+        <ul class="inv-run">
+          @foreach ($rundown as $r)<li><b>{{ $r['time'] }}</b><span>{{ $r['text'] }}</span></li>@endforeach
+        </ul>
+      @endif
 
       @if ($eventUrl)<div class="hero-cta"><a class="btn" href="{{ $eventUrl }}">{{ $inv['button'] }}</a></div>@endif
       @if ($inv['closing'] !== '')<p class="inv-close">{!! nl2br(e($inv['closing'])) !!}</p>@endif

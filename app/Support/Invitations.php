@@ -239,6 +239,72 @@ class Invitations
         return $slug;
     }
 
+    public static function settings(Concert $concert): array
+    {
+        $s = is_array($concert->invitation) ? $concert->invitation : [];
+        $theme = is_string($s['theme'] ?? null) && isset(ConcertDefaults::THEME_PRESETS[$s['theme']]) ? $s['theme'] : null;
+        $details = is_array($s['details'] ?? null) ? self::cleanDetails($s['details']) : null;
+
+        return ['theme' => $theme, 'details' => $details, 'rundown' => self::cleanRundown($s['rundown'] ?? [])];
+    }
+
+    public static function eventDetails(array $content): array
+    {
+        $m = $content['meta'];
+
+        return self::cleanDetails([
+            'title' => trim($m['title'] . ' ' . $m['titleAccent']),
+            'subtitle' => $m['subtitle'],
+            'date' => $m['date'],
+            'time' => $m['time'],
+            'venue' => $m['venue'],
+            'address' => $m['venueAddress'],
+            'mapsUrl' => $m['mapsUrl'],
+        ]);
+    }
+
+    public static function cleanDetails(array $d): array
+    {
+        $line = fn ($v, int $max) => trim(mb_substr(preg_replace('/\s+/u', ' ', strip_tags((string) $v)), 0, $max));
+        $url = $line($d['mapsUrl'] ?? '', 500);
+
+        return [
+            'title' => $line($d['title'] ?? '', 160),
+            'subtitle' => $line($d['subtitle'] ?? '', 160),
+            'date' => $line($d['date'] ?? '', 80),
+            'time' => $line($d['time'] ?? '', 80),
+            'venue' => $line($d['venue'] ?? '', 160),
+            'address' => $line($d['address'] ?? '', 240),
+            'mapsUrl' => preg_match('#^https?://#i', $url) ? $url : '',
+        ];
+    }
+
+    public static function cleanRundown($rows): array
+    {
+        $out = [];
+        foreach (is_array($rows) ? $rows : [] as $r) {
+            if (!is_array($r)) continue;
+            $time = trim(mb_substr(strip_tags((string) ($r['time'] ?? '')), 0, 20));
+            $text = trim(mb_substr(preg_replace('/\s+/u', ' ', strip_tags((string) ($r['text'] ?? ''))), 0, 160));
+            if ($time === '' && $text === '') continue;
+            $out[] = ['time' => $time, 'text' => $text];
+            if (count($out) >= 30) break;
+        }
+        return $out;
+    }
+
+    public static function theme(Concert $concert, array $content): array
+    {
+        $id = self::settings($concert)['theme'];
+        return $id ? ConcertDefaults::normalizeTheme(ConcertDefaults::presetTheme($id)) : $content['theme'];
+    }
+
+    public static function excerpt(?InvitationTemplate $t, string $name, int $max = 140): string
+    {
+        $text = RichText::text(self::render($t, $name)['body']);
+        return mb_strlen($text) > $max ? rtrim(mb_substr($text, 0, $max - 1)) . '…' : $text;
+    }
+
     public static function isBot(?string $agent): bool
     {
         return $agent === null || $agent === '' || (bool) preg_match(self::BOTS, $agent);

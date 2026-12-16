@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Concert;
 use App\Models\Invitation;
+use App\Support\ConcertDefaults;
 use App\Support\Invitations;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -27,13 +28,20 @@ class InvitationAdminController extends Controller
         $opened = $concert->invitations()->where('opens', '>', 0)->count();
         $template = Invitations::templateFor($concert);
         $content = $concert->publishedContent();
-        $event = trim($content['meta']['title'] . ' ' . $content['meta']['titleAccent']) ?: $concert->label();
-        $view = Invitations::render($template, '');
+        $settings = Invitations::settings($concert);
+        $event = $settings['details']['title'] ?? '';
+        $event = $event !== '' ? $event : (trim($content['meta']['title'] . ' ' . $content['meta']['titleAccent']) ?: $concert->label());
+        $fresh = $request->boolean('baru');
 
         $created = collect();
         if ($ids = session('created')) {
             $created = Invitation::query()->whereIn('id', (array) $ids)->orderBy('id')->get();
         }
+
+        $form = !$fresh && $template ? $template->only(['occasion', 'name', 'greeting', 'title', 'body', 'closing', 'button']) : [
+            'occasion' => $template->occasion ?? 'umum', 'name' => '', 'greeting' => 'Kepada Yth.', 'title' => 'Undangan',
+            'body' => '<p style="text-align: center;"><strong>' . Invitations::MARKER . '</strong></p>', 'closing' => '', 'button' => 'Lihat acara',
+        ];
 
         return view('admin.invitations.index', [
             'theme' => Concert::adminTheme(),
@@ -46,8 +54,48 @@ class InvitationAdminController extends Controller
             'groups' => Invitations::grouped(),
             'created' => $created,
             'event' => $event,
-            'view' => $view,
+            'view' => Invitations::render($template, ''),
+            'fresh' => $fresh,
+            'form' => $form,
+            'settings' => $settings,
+            'eventTheme' => $content['theme'],
+            'inviteTheme' => Invitations::theme($concert, $content),
+            'details' => $settings['details'] ?? Invitations::eventDetails($content),
+            'fromEvent' => Invitations::eventDetails($content),
+            'rundown' => $settings['rundown'],
         ]);
+    }
+
+    public function appearance(Request $request, Concert $concert)
+    {
+        $theme = (string) $request->input('theme', '');
+        if ($theme !== '' && !isset(ConcertDefaults::THEME_PRESETS[$theme])) {
+            throw ValidationException::withMessages(['theme' => __('Tema tidak ditemukan.')]);
+        }
+        $settings = Invitations::settings($concert);
+        $settings['theme'] = $theme ?: null;
+        $concert->forceFill(['invitation' => $settings])->save();
+
+        return redirect()->to(route('admin.invitations', $concert) . '#tampilan')->with('status', __('Tampilan undangan tersimpan.'));
+    }
+
+    public function details(Request $request, Concert $concert)
+    {
+        $request->validate([
+            'details' => ['nullable', 'array'],
+            'rundown' => ['nullable', 'array', 'max:30'],
+            'details.mapsUrl' => ['nullable', 'string', 'max:500', 'regex:#^https?://#i'],
+        ], [
+            'details.mapsUrl.regex' => __('Link harus diawali http:// atau https://'),
+            'rundown.max' => __('Maksimal :n baris rundown.', ['n' => 30]),
+        ]);
+
+        $settings = Invitations::settings($concert);
+        $settings['details'] = Invitations::cleanDetails((array) $request->input('details', []));
+        $settings['rundown'] = Invitations::cleanRundown(array_values((array) $request->input('rundown', [])));
+        $concert->forceFill(['invitation' => $settings])->save();
+
+        return redirect()->to(route('admin.invitations', $concert) . '#detail')->with('status', __('Detail acara tersimpan.'));
     }
 
     public function store(Request $request, Concert $concert)
@@ -68,7 +116,7 @@ class InvitationAdminController extends Controller
             return $ids;
         });
 
-        return redirect()->route('admin.invitations', $concert)->with('created', $ids);
+        return redirect()->to(route('admin.invitations', $concert) . '#link-baru')->with('created', $ids);
     }
 
     public function template(Request $request, Concert $concert)

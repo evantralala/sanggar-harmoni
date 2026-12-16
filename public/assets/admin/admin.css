@@ -603,3 +603,44 @@ h3.tight { margin: 0 0 10px; }
 .tpl-preview .c { font: italic 500 14px var(--flourish); color: var(--muted); white-space: pre-line; }
 .preset-group { margin: 4px 0 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .preset-group + .presets { margin-bottom: 14px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mrow { display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 10px; margin: 0 -4px; scroll-snap-type: x proximity; }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 46%), 1fr)); gap: 12px 10px; margin-bottom: 14px; }
+.mcard { flex: none; width: 140px; display: grid; gap: 6px; align-content: start; text-align: left; background: none; border: 0; padding: 0; color: var(--ink); font: 500 12.5px/1.3 var(--heading); cursor: pointer; scroll-snap-align: start; }
+.mgrid .mcard { width: auto; }
+.mcard:focus-visible { outline: none; }
+.mcard:focus-visible .mp, .mcard:focus-visible .mi, .mcard:focus-visible .mblank { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mcard.on .mp, .mcard.on .mi, .mcard.on .mblank, .mcard:has(input:checked) .mp, .mcard:has(input:checked) .mblank { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.mcard .lb { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.mcard .lb small { color: var(--faint); font-weight: 400; flex: none; }
+.mp { position: relative; display: block; height: 96px; border-radius: 12px; overflow: hidden; isolation: isolate; border: 1px solid var(--line-strong); background: radial-gradient(90% 70% at 70% 0%, color-mix(in srgb, var(--a) 26%, transparent), transparent 70%), linear-gradient(#000 0 62%, var(--b) 62%); }
+.mp .orn { position: absolute; right: -4px; top: -2px; width: 74px; height: 58px; color: var(--a); opacity: .9; pointer-events: none; }
+.mp .orn.orn-band { left: 0; right: 0; width: 100%; height: 24px; }
+.mp img.orn { object-fit: contain; object-position: top right; }
+.mp .t { position: absolute; left: 9px; top: 26px; right: 30px; color: #fff; font: 400 15px/1.05 var(--hf); letter-spacing: -.01em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mp .t em { font-family: var(--af); font-style: italic; color: var(--a); }
+.mp .bt { position: absolute; left: 9px; top: 68px; width: 38px; height: 11px; border-radius: 9px; background: var(--a); }
+.mp .bt2 { position: absolute; left: 52px; top: 68px; width: 34px; height: 11px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--a) 50%, transparent); }
+.mp .cd { position: absolute; right: 9px; top: 66px; width: 26px; height: 16px; border-radius: 4px; background: var(--c); border: 1px solid color-mix(in srgb, var(--i) 20%, transparent); }
+.mblank { display: grid; place-items: center; height: 96px; border-radius: 12px; border: 1px dashed var(--accent-line); color: var(--accent); font-size: 22px; }
+.mi { position: relative; display: grid; justify-items: center; align-content: start; height: 152px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); text-align: center; padding: 12px 10px; background: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--a) 24%, transparent), transparent 70%), #07070a; color: #fff; }
+.mi .g { font: italic 500 10px var(--bf); color: var(--a); }
+.mi .n { font: italic 400 15px/1.1 var(--af); color: var(--a); margin: 2px 0 5px; }
+.mi .orn-glyph { width: 10px; height: 10px; color: var(--a); margin: 0 0 4px; filter: none; }
+.mi .tt { font: 300 13px/1.1 var(--hf); margin-bottom: 4px; }
+.mi .bd { font: 500 9px/1.45 var(--bf); color: rgba(255, 255, 255, .78); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 12px; padding-bottom: 2px; }
+.chips button { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); font: 400 12.5px var(--heading); cursor: pointer; }
+.chips button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.sec-sub { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 10px; }
+.sec-sub h3 { margin: 0; }
+.split { border: 0; border-top: 1px solid var(--line); margin: 8px 0 14px; }
+.run-row input.run-time { flex: 0 0 84px; }
+.danger-card { border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.danger-card h3 { color: var(--danger); }
+.mgrid-dialog { max-height: min(56vh, 520px); overflow-y: auto; padding: 4px; margin: 0 -4px 10px; }
+.pick-from { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
+.pick-from legend { font-size: 13px; font-weight: 500; color: var(--muted); padding: 0; margin-bottom: 6px; }
+.pick-from .mgrid { margin-bottom: 6px; }
+.pick-from .mcard { position: relative; }

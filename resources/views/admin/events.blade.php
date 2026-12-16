@@ -1,6 +1,10 @@
 @extends('admin.layout')
 @section('title', __('Event'))
 
+@push('head')
+  <link rel="stylesheet" href="{{ \App\Support\ConcertDefaults::presetFontsUrl() }}">
+@endpush
+
 @section('body')
 @include('admin.partials.topnav')
 <main class="page">
@@ -78,20 +82,41 @@
       @csrf
       <h3>{{ __('Event baru') }}</h3>
       <label class="field"><span>{{ __('Nama') }}</span><input name="name" value="{{ old('name') }}" required maxlength="120" placeholder="{{ __('mis. Konser Lebaran 2027') }}"></label>
-      <label class="field"><span>{{ __('Mulai dari') }}</span>
-        <select name="from">
-          <option value="blank">{{ __('Kosong') }}</option>
-          <optgroup label="Template">
-            @foreach (\App\Support\ConcertDefaults::TEMPLATES as $key => $label)<option value="tpl:{{ $key }}" @selected(old('from') === 'tpl:' . $key)>{{ __($label) }}</option>@endforeach
-          </optgroup>
-          @php $copyable = $events->reject(fn ($ev) => str_starts_with($ev->label(), 'Template: ')); @endphp
+      @php
+        $copyable = $events->reject(fn ($ev) => str_starts_with($ev->label(), 'Template: '));
+        $picked = (string) old('from', 'blank');
+      @endphp
+      <fieldset class="field pick-from">
+        <legend>{{ __('Mulai dari') }}</legend>
+        <div class="mgrid-dialog">
+          <div class="mgrid">
+            <label class="mcard">
+              <input class="sr-only" type="radio" name="from" value="blank" @checked($picked === 'blank')>
+              <span class="mblank" aria-hidden="true">+</span>
+              <span class="lb"><span>{{ __('Kosong') }}</span></span>
+            </label>
+            @foreach (\App\Support\ConcertDefaults::TEMPLATES as $key => $label)
+              @php $td = \App\Support\ConcertDefaults::template($key); @endphp
+              <label class="mcard">
+                <input class="sr-only" type="radio" name="from" value="tpl:{{ $key }}" @checked($picked === 'tpl:' . $key)>
+                @include('admin.partials.mini-theme', ['t' => $td['theme'], 'title' => $td['meta']['title'], 'accent' => $td['meta']['titleAccent'], 'label' => __($label)])
+              </label>
+            @endforeach
+          </div>
           @if ($copyable->isNotEmpty())
-            <optgroup label="Salin event">
-              @foreach ($copyable as $ev)<option value="{{ $ev->id }}" @selected(old('from') == $ev->id)>{{ $ev->label() }}</option>@endforeach
-            </optgroup>
+            <p class="preset-group">{{ __('Salin event') }}</p>
+            <div class="mgrid">
+              @foreach ($copyable as $ev)
+                @php $cd = $ev->content(); @endphp
+                <label class="mcard">
+                  <input class="sr-only" type="radio" name="from" value="{{ $ev->id }}" @checked($picked === (string) $ev->id)>
+                  @include('admin.partials.mini-theme', ['t' => $cd['theme'], 'title' => $cd['meta']['title'], 'accent' => $cd['meta']['titleAccent'], 'label' => $ev->label(), 'small' => $ev->is_live ? __('Tayang') : ''])
+                </label>
+              @endforeach
+            </div>
           @endif
-        </select>
-      </label>
+        </div>
+      </fieldset>
       <div class="dialog-actions">
         <button class="btn ghost" type="button" onclick="this.closest('dialog').close()">{{ __('Batal') }}</button>
         <button class="btn primary" type="submit">{{ __('Buat') }}</button>

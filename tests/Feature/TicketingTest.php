@@ -456,4 +456,26 @@ class TicketingTest extends TestCase
             ->assertSessionHasErrors('event');
         $this->assertNotNull($concert->fresh());
     }
+
+    public function test_hapus_semua_pesanan_butuh_ketik_nama_event(): void
+    {
+        $this->actingAs($this->admin());
+        $concert = $this->liveEvent();
+        $other = $this->liveEvent();
+        $other->forceFill(['is_live' => false, 'name' => 'Lain'])->save();
+        $this->post('/tiket', $this->buyer(['A1', 'B2']))->assertRedirect();
+        $this->assertSame(1, Order::query()->where('concert_id', $concert->id)->count());
+        Order::query()->forceCreate(['concert_id' => $other->id, 'code' => 'TKT-LAIN1', 'access_token' => str_repeat('b', 40), 'name' => 'Ani', 'email' => 'a@b.c', 'phone' => '081', 'mode' => 'free', 'status' => 'confirmed', 'total' => 0, 'seats' => ['A1']]);
+
+        $this->get(route('admin.tickets', $concert))->assertSee('Hapus semua pesanan')->assertSee('Hapus 1 pesanan?');
+
+        $this->post(route('admin.tickets.destroy-orders', $concert), ['confirm' => 'salah'])->assertSessionHasErrors('confirm');
+        $this->assertSame(1, Order::query()->where('concert_id', $concert->id)->count());
+
+        $this->post(route('admin.tickets.destroy-orders', $concert), ['confirm' => ' Konser '])->assertSessionHas('status', '1 pesanan dihapus.');
+        $this->assertSame(0, Order::query()->where('concert_id', $concert->id)->count());
+        $this->assertSame(0, OrderSeat::query()->where('concert_id', $concert->id)->count());
+        $this->assertSame(1, Order::query()->where('concert_id', $other->id)->count());
+        $this->get('/tiket')->assertSee('data-seat="A1"', false)->assertDontSee('class="seat taken"', false);
+    }
 }

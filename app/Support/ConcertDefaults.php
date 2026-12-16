@@ -661,9 +661,23 @@ class ConcertDefaults
             . '</svg>';
     }
 
+    public static function presetFontsUrl(): string
+    {
+        $families = [];
+        foreach (self::THEME_PRESETS as $p) {
+            array_push($families, $p['headingFont'], $p['bodyFont'], $p['accentFont']);
+        }
+        return self::familiesUrl($families);
+    }
+
     public static function fontsUrl(array $theme): string
     {
-        $families = array_unique([$theme['headingFont'], $theme['bodyFont'], $theme['accentFont']]);
+        return self::familiesUrl([$theme['headingFont'], $theme['bodyFont'], $theme['accentFont']]);
+    }
+
+    private static function familiesUrl(array $families): string
+    {
+        $families = array_unique($families);
         $parts = [];
         foreach ($families as $name) {
             if (!array_key_exists($name, self::FONTS)) continue;
