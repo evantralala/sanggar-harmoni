@@ -45,7 +45,7 @@
   </style>
 </head>
 <body class="{{ $bodyClass }}">
-  <header class="topbar">
+  <header class="topbar inv-top">
     <span class="brand">
       @if ($m['logo'])
         <img src="{{ $m['logo'] }}" alt="{{ $brand }}">
@@ -109,6 +109,44 @@
         <ul class="inv-run">
           @foreach ($rundown as $r)<li><b>{{ $r['time'] }}</b><span>{{ $r['text'] }}</span></li>@endforeach
         </ul>
+      @endif
+
+      @if ($rsvpOpen || $guest->rsvp !== null)
+        <section class="rsvp" id="rsvp">
+          @if (!$editing || !$rsvpOpen)
+            <div class="rsvp-done">
+              <span class="rsvp-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <h3>{{ __('Terima kasih!') }}</h3>
+              <p class="rsvp-sub">{{ $guest->rsvp === 'yes' ? ($guest->rsvp_count === 1 ? __('Kehadiran untuk 1 orang sudah tercatat.') : __('Kehadiran untuk :n orang sudah tercatat.', ['n' => $guest->rsvp_count])) : __('Kabar tidak hadir sudah tercatat.') }}</p>
+              @if ($rsvpOpen)<a class="rsvp-link" href="{{ route('invitations.show', ['slug' => $guest->slug, 'ubah' => 1]) }}#rsvp">{{ __('Ubah jawaban') }}</a>@endif
+            </div>
+          @else
+            <form method="POST" action="{{ route('invitations.rsvp', $guest->slug) }}">
+              @csrf
+              <h3>{{ __('Konfirmasi kehadiran') }}</h3>
+              <p class="rsvp-sub">{{ $rsvpMax > 1 ? __('Undangan berlaku untuk maksimal :n orang.', ['n' => $rsvpMax]) : __('Undangan berlaku untuk 1 orang.') }}</p>
+              @if ($errors->has('rsvp') || $errors->has('count'))<p class="rsvp-err" role="alert">{{ $errors->first('rsvp') ?: $errors->first('count') }}</p>@endif
+              @php $picked = old('rsvp', $guest->rsvp ?? 'yes'); $count = (int) old('count', $guest->rsvp === 'yes' ? $guest->rsvp_count : $rsvpMax); @endphp
+              <div class="seg" role="radiogroup" aria-label="{{ __('Konfirmasi kehadiran') }}">
+                <label><input type="radio" name="rsvp" value="yes" @checked($picked === 'yes')><span>{{ __('Hadir') }}</span></label>
+                <label><input type="radio" name="rsvp" value="no" @checked($picked === 'no')><span>{{ __('Tidak hadir') }}</span></label>
+              </div>
+              @if ($rsvpMax > 1)
+                <div class="rsvp-count">
+                  <p class="rsvp-lbl">{{ __('Jumlah yang datang') }}</p>
+                  <div class="seg" style="grid-template-columns: repeat({{ min($rsvpMax, 5) }}, minmax(0, 1fr))" role="radiogroup" aria-label="{{ __('Jumlah yang datang') }}">
+                    @for ($i = 1; $i <= $rsvpMax; $i++)
+                      <label><input type="radio" name="count" value="{{ $i }}" @checked(min(max($count, 1), $rsvpMax) === $i)><span>{{ $i === 1 ? __('1 orang') : __(':n orang', ['n' => $i]) }}</span></label>
+                    @endfor
+                  </div>
+                </div>
+              @else
+                <input type="hidden" name="count" value="1">
+              @endif
+              <button class="btn rsvp-send" type="submit">{{ __('Kirim') }}</button>
+            </form>
+          @endif
+        </section>
       @endif
 
       @if ($eventUrl)<div class="hero-cta"><a class="btn" href="{{ $eventUrl }}">{{ $inv['button'] }}</a></div>@endif

@@ -40,6 +40,38 @@ class InvitationController extends Controller
             'fontsUrl' => ConcertDefaults::fontsUrl($theme),
             'inv' => Invitations::render(Invitations::templateFor($concert), $guest->name),
             'eventUrl' => $concert->is_live ? route('home') : null,
+            'rsvpOpen' => Invitations::rsvpOpen($concert, $data),
+            'rsvpMax' => $settings['rsvpMax'],
+            'editing' => $request->boolean('ubah') || $guest->rsvp === null,
         ])->header('Cache-Control', 'no-store')->header('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    public function rsvp(Request $request, string $slug)
+    {
+        $guest = Invitation::query()->where('slug', $slug)->with('concert')->firstOrFail();
+        $concert = $guest->concert;
+        $back = route('invitations.show', $slug) . '#rsvp';
+
+        if (!Invitations::rsvpOpen($concert, $concert->publishedContent())) {
+            return redirect()->to($back)->withErrors(['rsvp' => __('Konfirmasi kehadiran sudah ditutup.')]);
+        }
+
+        $max = Invitations::settings($concert)['rsvpMax'];
+        $data = $request->validate([
+            'rsvp' => ['required', 'in:yes,no'],
+            'count' => ['nullable', 'integer', 'min:1', 'max:' . $max],
+        ], [
+            'rsvp.required' => __('Pilih hadir atau tidak hadir.'),
+            'count.max' => __('Maksimal :n orang.', ['n' => $max]),
+        ]);
+
+        $yes = $data['rsvp'] === 'yes';
+        $guest->forceFill([
+            'rsvp' => $data['rsvp'],
+            'rsvp_count' => $yes ? (int) ($data['count'] ?? 1) : 0,
+            'rsvp_at' => now(),
+        ])->save();
+
+        return redirect()->to($back);
     }
 }

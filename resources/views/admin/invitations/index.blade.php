@@ -167,6 +167,15 @@
     <div class="form-actions"><button class="btn primary" type="submit">{{ __('Simpan') }}</button></div>
   </form>
 
+  <form method="POST" action="{{ route('admin.invitations.rsvp', $concert) }}" class="card" id="rsvp">
+    @csrf
+    <h3 class="tight">{{ __('Konfirmasi kehadiran') }}</h3>
+    <label class="switch"><input type="checkbox" name="rsvp" value="1" @checked($settings['rsvp'])><span></span> {{ __('Tamu bisa konfirmasi hadir') }}</label>
+    <label class="field"><span>{{ __('Maks orang per undangan') }}</span><input type="number" name="rsvpMax" min="1" max="{{ \App\Support\Invitations::RSVP_MAX }}" value="{{ old('rsvpMax', $settings['rsvpMax']) }}" class="num-sm"></label>
+    <p class="muted small">{{ __('Terbuka sampai hari acara.') }}</p>
+    <div class="form-actions"><button class="btn primary" type="submit">{{ __('Simpan') }}</button></div>
+  </form>
+
   <form method="POST" action="{{ route('admin.invitations.store', $concert) }}" class="card" x-data="guestRows()">
     @csrf
     <h3 class="tight">{{ __('Tambah tamu') }}</h3>
@@ -208,11 +217,20 @@
         <button class="btn small" type="submit">{{ __('Cari') }}</button>
       </form>
     </div>
-    <div class="stat-row three">
-      <div><strong>{{ $total }}</strong><span>{{ __('Tamu') }}</span></div>
-      <div><strong>{{ $opened }}</strong><span>{{ __('Dibuka') }}</span></div>
-      <div><strong>{{ $total - $opened }}</strong><span>{{ __('Belum') }}</span></div>
-    </div>
+    @if ($settings['rsvp'])
+      <div class="stat-row">
+        <div><strong>{{ $total }}</strong><span>{{ __('Tamu') }}</span></div>
+        <div><strong>{{ $rsvp['yes'] }}</strong><span>{{ __('Hadir, :n orang', ['n' => $rsvp['people']]) }}</span></div>
+        <div><strong>{{ $rsvp['no'] }}</strong><span>{{ __('Tidak hadir') }}</span></div>
+        <div><strong>{{ $rsvp['none'] }}</strong><span>{{ __('Belum jawab') }}</span></div>
+      </div>
+    @else
+      <div class="stat-row three">
+        <div><strong>{{ $total }}</strong><span>{{ __('Tamu') }}</span></div>
+        <div><strong>{{ $opened }}</strong><span>{{ __('Dibuka') }}</span></div>
+        <div><strong>{{ $total - $opened }}</strong><span>{{ __('Belum') }}</span></div>
+      </div>
+    @endif
 
     <div class="guests">
       @forelse ($guests as $g)
@@ -227,6 +245,7 @@
                 {{ __('Belum dibuka') }}
               @endif
             </small>
+            @if ($settings['rsvp'] || $g->rsvp !== null)<span class="rsvp-chip rsvp-{{ $g->rsvp ?? 'none' }}">{{ $g->rsvpLabel() }}</span>@endif
             <div class="guest-acts">
               <button class="btn small ghost" type="button" data-copy="{{ $g->url() }}">{{ __('Salin link') }}</button>
               <a class="btn small ghost" href="{{ \App\Support\Invitations::whatsapp($g, $view, $event) }}" target="_blank" rel="noopener">{{ __('WhatsApp') }}</a>

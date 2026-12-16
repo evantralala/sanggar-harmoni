@@ -14,6 +14,8 @@ class Invitations
 
     public const MAX_NAMES = 300;
 
+    public const RSVP_MAX = 10;
+
     public const OCCASIONS = [
         'natal' => 'Natal',
         'lebaran' => 'Lebaran',
@@ -245,7 +247,15 @@ class Invitations
         $theme = is_string($s['theme'] ?? null) && isset(ConcertDefaults::THEME_PRESETS[$s['theme']]) ? $s['theme'] : null;
         $details = is_array($s['details'] ?? null) ? self::cleanDetails($s['details']) : null;
 
-        return ['theme' => $theme, 'details' => $details, 'rundown' => self::cleanRundown($s['rundown'] ?? [])];
+        $max = (int) ($s['rsvpMax'] ?? 2);
+
+        return [
+            'theme' => $theme,
+            'details' => $details,
+            'rundown' => self::cleanRundown($s['rundown'] ?? []),
+            'rsvp' => (bool) ($s['rsvp'] ?? true),
+            'rsvpMax' => max(1, min(self::RSVP_MAX, $max)),
+        ];
     }
 
     public static function eventDetails(array $content): array
@@ -303,6 +313,27 @@ class Invitations
     {
         $text = RichText::text(self::render($t, $name)['body']);
         return mb_strlen($text) > $max ? rtrim(mb_substr($text, 0, $max - 1)) . '…' : $text;
+    }
+
+    public static function rsvpOpen(Concert $concert, array $content): bool
+    {
+        if (!self::settings($concert)['rsvp']) return false;
+        $start = $content['meta']['startAt'] ?? '';
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $start)) return true;
+        $end = \Illuminate\Support\Carbon::createFromFormat('Y-m-d\TH:i', $start, config('app.timezone'))->endOfDay();
+        return now()->lte($end);
+    }
+
+    public static function rsvpSummary(Concert $concert): array
+    {
+        $q = fn () => $concert->invitations();
+
+        return [
+            'yes' => $q()->where('rsvp', 'yes')->count(),
+            'people' => (int) $q()->where('rsvp', 'yes')->sum('rsvp_count'),
+            'no' => $q()->where('rsvp', 'no')->count(),
+            'none' => $q()->whereNull('rsvp')->count(),
+        ];
     }
 
     public static function isBot(?string $agent): bool

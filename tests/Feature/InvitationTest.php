@@ -322,4 +322,84 @@ class InvitationTest extends TestCase
 
         $this->assertSame(0, Invitation::query()->count());
     }
+
+    public function test_tamu_konfirmasi_hadir_dengan_batas_orang(): void
+    {
+        $concert = $this->event();
+        $g = $this->guest($concert, 'Dina');
+
+        $this->get('/u/dina')->assertOk()->assertSee('Konfirmasi kehadiran')->assertSee('Undangan berlaku untuk maksimal 2 orang.')
+            ->assertSee('value="2"', false)->assertDontSee('value="3"', false);
+
+        $this->post('/u/dina/konfirmasi', ['rsvp' => 'yes', 'count' => 3])->assertSessionHasErrors('count');
+        $this->assertNull($g->fresh()->rsvp);
+
+        $this->post('/u/dina/konfirmasi', ['rsvp' => 'yes', 'count' => 2])->assertRedirect(route('invitations.show', 'dina') . '#rsvp');
+        $g->refresh();
+        $this->assertSame('yes', $g->rsvp);
+        $this->assertSame(2, $g->rsvp_count);
+        $this->assertNotNull($g->rsvp_at);
+        $this->get('/u/dina')->assertSee('Kehadiran untuk 2 orang sudah tercatat.')->assertSee('Ubah jawaban')->assertDontSee('name="rsvp"', false);
+        $this->get('/u/dina?ubah=1')->assertSee('name="rsvp"', false);
+
+        $this->post('/u/dina/konfirmasi', ['rsvp' => 'no', 'count' => 2])->assertRedirect();
+        $g->refresh();
+        $this->assertSame('no', $g->rsvp);
+        $this->assertSame(0, $g->rsvp_count);
+        $this->get('/u/dina')->assertSee('Kabar tidak hadir sudah tercatat.');
+
+        $this->post('/u/dina/konfirmasi', ['rsvp' => 'mungkin'])->assertSessionHasErrors('rsvp');
+        $this->post('/u/tidak-ada/konfirmasi', ['rsvp' => 'yes', 'count' => 1])->assertNotFound();
+    }
+
+    public function test_konfirmasi_ditutup_setelah_hari_acara_atau_dimatikan(): void
+    {
+        $concert = $this->event();
+        $g = $this->guest($concert, 'Dina');
+        $data = $concert->data;
+        $data['meta']['startAt'] = now()->subDay()->format('Y-m-d\TH:i');
+        $concert->forceFill(['data' => $data, 'published_data' => $data])->save();
+
+        $this->get('/u/dina')->assertDontSee('Konfirmasi kehadiran');
+        $this->post('/u/dina/konfirmasi', ['rsvp' => 'yes', 'count' => 1])->assertSessionHasErrors('rsvp');
+        $this->assertNull($g->fresh()->rsvp);
+
+        $data['meta']['startAt'] = now()->format('Y-m-d') . 'T00:01';
+        $concert->forceFill(['data' => $data, 'published_data' => $data])->save();
+        $this->get('/u/dina')->assertSee('Konfirmasi kehadiran');
+
+        $admin = $this->admin();
+        $this->actingAs($admin);
+        $this->post(route('admin.invitations.rsvp', $concert), ['rsvpMax' => 1])->assertRedirect(route('admin.invitations', $concert) . '#rsvp');
+        $this->assertFalse(Invitations::settings($concert->fresh())['rsvp']);
+        auth()->logout();
+        $this->get('/u/dina')->assertDontSee('Konfirmasi kehadiran');
+
+        $this->actingAs($admin);
+        $this->post(route('admin.invitations.rsvp', $concert), ['rsvp' => '1', 'rsvpMax' => 1])->assertRedirect();
+        $this->post(route('admin.invitations.rsvp', $concert), ['rsvp' => '1', 'rsvpMax' => 99])->assertSessionHasErrors('rsvpMax');
+        $this->assertSame(1, Invitations::settings($concert->fresh())['rsvpMax']);
+        auth()->logout();
+        $this->get('/u/dina')->assertSee('Undangan berlaku untuk 1 orang.')->assertSee('name="count" value="1"', false);
+    }
+
+    public function test_rekap_konfirmasi_di_admin_dan_csv(): void
+    {
+        $this->actingAs($this->admin());
+        $concert = $this->event();
+        $this->guest($concert, 'Dina')->forceFill(['rsvp' => 'yes', 'rsvp_count' => 2, 'rsvp_at' => now()])->save();
+        $this->guest($concert, 'Evan')->forceFill(['rsvp' => 'yes', 'rsvp_count' => 1, 'rsvp_at' => now()])->save();
+        $this->guest($concert, 'Kevin')->forceFill(['rsvp' => 'no', 'rsvp_at' => now()])->save();
+        $this->guest($concert, 'Maria');
+
+        $this->assertSame(['yes' => 2, 'people' => 3, 'no' => 1, 'none' => 1], Invitations::rsvpSummary($concert));
+        $this->get(route('admin.invitations', $concert))->assertOk()
+            ->assertSee('Hadir, 3 orang')->assertSee('Hadir 2 orang')->assertSee('Hadir 1 orang')->assertSee('Tidak hadir')->assertSee('Belum jawab')
+            ->assertSee('Tamu bisa konfirmasi hadir');
+
+        $csv = $this->get(route('admin.invitations.export', $concert))->streamedContent();
+        $this->assertStringContainsString('Konfirmasi', $csv);
+        $this->assertMatchesRegularExpression('/Dina,.*,Hadir,2,/', $csv);
+        $this->assertMatchesRegularExpression('/Kevin,.*,"Tidak hadir",,/', $csv);
+    }
 }

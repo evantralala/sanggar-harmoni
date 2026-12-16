@@ -644,3 +644,8 @@ h3.tight { margin: 0 0 10px; }
 .pick-from legend { font-size: 13px; font-weight: 500; color: var(--muted); padding: 0; margin-bottom: 6px; }
 .pick-from .mgrid { margin-bottom: 6px; }
 .pick-from .mcard { position: relative; }
+.num-sm { max-width: 120px; }
+.rsvp-chip { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.rsvp-yes { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.rsvp-no { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+.rsvp-none { background: var(--surface-2); color: var(--muted); }

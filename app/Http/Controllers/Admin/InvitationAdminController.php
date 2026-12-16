@@ -63,6 +63,7 @@ class InvitationAdminController extends Controller
             'details' => $settings['details'] ?? Invitations::eventDetails($content),
             'fromEvent' => Invitations::eventDetails($content),
             'rundown' => $settings['rundown'],
+            'rsvp' => Invitations::rsvpSummary($concert),
         ]);
     }
 
@@ -77,6 +78,22 @@ class InvitationAdminController extends Controller
         $concert->forceFill(['invitation' => $settings])->save();
 
         return redirect()->to(route('admin.invitations', $concert) . '#tampilan')->with('status', __('Tampilan undangan tersimpan.'));
+    }
+
+    public function rsvp(Request $request, Concert $concert)
+    {
+        $data = $request->validate([
+            'rsvpMax' => ['required', 'integer', 'min:1', 'max:' . Invitations::RSVP_MAX],
+        ], [
+            'rsvpMax.max' => __('Maksimal :n orang.', ['n' => Invitations::RSVP_MAX]),
+        ]);
+
+        $settings = Invitations::settings($concert);
+        $settings['rsvp'] = $request->boolean('rsvp');
+        $settings['rsvpMax'] = (int) $data['rsvpMax'];
+        $concert->forceFill(['invitation' => $settings])->save();
+
+        return redirect()->to(route('admin.invitations', $concert) . '#rsvp')->with('status', __('Konfirmasi kehadiran tersimpan.'));
     }
 
     public function details(Request $request, Concert $concert)
@@ -153,11 +170,14 @@ class InvitationAdminController extends Controller
         return response()->streamDownload(function () use ($concert, $safe) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, [__('Nama'), __('Link'), __('Dibuka'), __('Terakhir dibuka')]);
+            fputcsv($out, [__('Nama'), __('Link'), __('Dibuka'), __('Terakhir dibuka'), __('Konfirmasi'), __('Jumlah orang'), __('Waktu konfirmasi')]);
             foreach ($concert->invitations()->orderBy('id')->cursor() as $g) {
                 fputcsv($out, array_map($safe, [
                     $g->name, $g->url(), $g->opens,
                     $g->opened_at ? $g->opened_at->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
+                    $g->rsvp === 'yes' ? __('Hadir') : ($g->rsvp === 'no' ? __('Tidak hadir') : __('Belum jawab')),
+                    $g->rsvp === 'yes' ? $g->rsvp_count : '',
+                    $g->rsvp_at ? $g->rsvp_at->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
                 ]));
             }
             fclose($out);
