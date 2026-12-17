@@ -649,3 +649,4 @@ h3.tight { margin: 0 0 10px; }
 .rsvp-yes { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
 .rsvp-no { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
 .rsvp-none { background: var(--surface-2); color: var(--muted); }
+main.page.has-savebar { padding-bottom: 104px; }

@@ -273,6 +273,21 @@ class Invitations
         ]);
     }
 
+    public static function cleanTemplate(array $t): array
+    {
+        $line = fn ($v, int $max) => trim(mb_substr(preg_replace('/[ \t]+/', ' ', strip_tags((string) $v)), 0, $max));
+
+        return [
+            'occasion' => isset(self::OCCASIONS[$t['occasion'] ?? '']) ? $t['occasion'] : 'umum',
+            'name' => $line($t['name'] ?? '', 80),
+            'greeting' => $line($t['greeting'] ?? '', 120),
+            'title' => $line($t['title'] ?? '', 120),
+            'body' => RichText::clean((string) ($t['body'] ?? ''), 20000),
+            'closing' => trim(mb_substr(str_replace("\r\n", "\n", strip_tags((string) ($t['closing'] ?? ''))), 0, 300)),
+            'button' => $line($t['button'] ?? '', 40),
+        ];
+    }
+
     public static function cleanDetails(array $d): array
     {
         $line = fn ($v, int $max) => trim(mb_substr(preg_replace('/\s+/u', ' ', strip_tags((string) $v)), 0, $max));

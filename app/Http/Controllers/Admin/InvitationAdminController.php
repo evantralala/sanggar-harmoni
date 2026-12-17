@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Concert;
 use App\Models\Invitation;
+use App\Models\InvitationTemplate;
 use App\Support\ConcertDefaults;
 use App\Support\Invitations;
 use Illuminate\Http\Request;
@@ -67,65 +68,60 @@ class InvitationAdminController extends Controller
         ]);
     }
 
-    public function appearance(Request $request, Concert $concert)
+    public function save(Request $request, Concert $concert)
     {
-        $theme = (string) $request->input('theme', '');
-        if ($theme !== '' && !isset(ConcertDefaults::THEME_PRESETS[$theme])) {
-            throw ValidationException::withMessages(['theme' => __('Tema tidak ditemukan.')]);
-        }
-        $settings = Invitations::settings($concert);
-        $settings['theme'] = $theme ?: null;
-        $concert->forceFill(['invitation' => $settings])->save();
-
-        return redirect()->to(route('admin.invitations', $concert) . '#tampilan')->with('status', __('Tampilan undangan tersimpan.'));
-    }
-
-    public function rsvp(Request $request, Concert $concert)
-    {
-        $data = $request->validate([
-            'rsvpMax' => ['required', 'integer', 'min:1', 'max:' . Invitations::RSVP_MAX],
-        ], [
-            'rsvpMax.max' => __('Maksimal :n orang.', ['n' => Invitations::RSVP_MAX]),
-        ]);
-
-        $settings = Invitations::settings($concert);
-        $settings['rsvp'] = $request->boolean('rsvp');
-        $settings['rsvpMax'] = (int) $data['rsvpMax'];
-        $concert->forceFill(['invitation' => $settings])->save();
-
-        return redirect()->to(route('admin.invitations', $concert) . '#rsvp')->with('status', __('Konfirmasi kehadiran tersimpan.'));
-    }
-
-    public function details(Request $request, Concert $concert)
-    {
+        $max = Invitations::RSVP_MAX;
         $request->validate([
+            'template_id' => ['required', 'string'],
+            'tpl' => ['required', 'array'],
+            'tpl.occasion' => ['required', 'in:' . implode(',', array_keys(Invitations::OCCASIONS))],
+            'tpl.name' => ['required', 'string', 'max:80'],
+            'tpl.greeting' => ['nullable', 'string', 'max:120'],
+            'tpl.title' => ['nullable', 'string', 'max:120'],
+            'tpl.body' => ['nullable', 'string', 'max:60000'],
+            'tpl.closing' => ['nullable', 'string', 'max:300'],
+            'tpl.button' => ['nullable', 'string', 'max:40'],
+            'theme' => ['nullable', 'string', 'in:' . implode(',', array_keys(ConcertDefaults::THEME_PRESETS))],
             'details' => ['nullable', 'array'],
-            'rundown' => ['nullable', 'array', 'max:30'],
             'details.mapsUrl' => ['nullable', 'string', 'max:500', 'regex:#^https?://#i'],
+            'rundown' => ['nullable', 'array', 'max:30'],
+            'rsvpMax' => ['required', 'integer', 'min:1', 'max:' . $max],
+            'names' => ['nullable', 'array'],
         ], [
+            'tpl.name.required' => __('Isi nama template.'),
+            'theme.in' => __('Tema tidak ditemukan.'),
             'details.mapsUrl.regex' => __('Link harus diawali http:// atau https://'),
             'rundown.max' => __('Maksimal :n baris rundown.', ['n' => 30]),
+            'rsvpMax.max' => __('Maksimal :n orang.', ['n' => $max]),
         ]);
 
-        $settings = Invitations::settings($concert);
-        $settings['details'] = Invitations::cleanDetails((array) $request->input('details', []));
-        $settings['rundown'] = Invitations::cleanRundown(array_values((array) $request->input('rundown', [])));
-        $concert->forceFill(['invitation' => $settings])->save();
-
-        return redirect()->to(route('admin.invitations', $concert) . '#detail')->with('status', __('Detail acara tersimpan.'));
-    }
-
-    public function store(Request $request, Concert $concert)
-    {
-        $names = Invitations::splitNames($request->input('names', []));
-        if (!$names) {
-            throw ValidationException::withMessages(['names' => __('Isi minimal satu nama.')]);
+        $templateId = (string) $request->input('template_id');
+        $template = $templateId === 'new' ? null : InvitationTemplate::query()->find((int) $templateId);
+        if ($templateId !== 'new' && !$template) {
+            throw ValidationException::withMessages(['template_id' => __('Template tidak ditemukan.')]);
         }
+
+        $names = Invitations::splitNames($request->input('names', []));
         if (count($names) > Invitations::MAX_NAMES) {
             throw ValidationException::withMessages(['names' => __('Maksimal :n nama sekali simpan.', ['n' => Invitations::MAX_NAMES])]);
         }
 
-        $ids = DB::transaction(function () use ($concert, $names) {
+        $ids = DB::transaction(function () use ($request, $concert, $template, $names) {
+            $fields = Invitations::cleanTemplate((array) $request->input('tpl', []));
+            if ($template) {
+                $template->forceFill($fields)->save();
+            } else {
+                $template = InvitationTemplate::query()->create($fields);
+            }
+
+            $settings = Invitations::settings($concert);
+            $settings['theme'] = $request->input('theme') ?: null;
+            $settings['details'] = Invitations::cleanDetails((array) $request->input('details', []));
+            $settings['rundown'] = Invitations::cleanRundown(array_values((array) $request->input('rundown', [])));
+            $settings['rsvp'] = $request->boolean('rsvp');
+            $settings['rsvpMax'] = (int) $request->input('rsvpMax');
+            $concert->forceFill(['invitation' => $settings, 'invitation_template_id' => $template->id])->save();
+
             $ids = [];
             foreach ($names as $name) {
                 $ids[] = $concert->invitations()->create(['name' => $name, 'slug' => Invitations::slugFor($name)])->id;
@@ -133,15 +129,9 @@ class InvitationAdminController extends Controller
             return $ids;
         });
 
-        return redirect()->to(route('admin.invitations', $concert) . '#link-baru')->with('created', $ids);
-    }
-
-    public function template(Request $request, Concert $concert)
-    {
-        $data = $request->validate(['template_id' => ['required', 'integer', 'exists:invitation_templates,id']]);
-        $concert->forceFill(['invitation_template_id' => (int) $data['template_id']])->save();
-
-        return back()->with('status', __('Template dipakai.'));
+        $url = route('admin.invitations', $concert) . ($ids ? '#link-baru' : '');
+        $redirect = redirect()->to($url)->with('status', __('Tersimpan.'));
+        return $ids ? $redirect->with('created', $ids) : $redirect;
     }
 
     public function update(Request $request, Invitation $invitation)

@@ -77,17 +77,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/pesanan/{order}/kirim-ulang', [TicketAdminController::class, 'resend'])->name('orders.resend');
 
     Route::get('/event/{concert}/undangan', [InvitationAdminController::class, 'index'])->name('invitations');
-    Route::post('/event/{concert}/undangan', [InvitationAdminController::class, 'store'])->name('invitations.store');
-    Route::post('/event/{concert}/undangan/template', [InvitationAdminController::class, 'template'])->name('invitations.template');
-    Route::post('/event/{concert}/undangan/tampilan', [InvitationAdminController::class, 'appearance'])->name('invitations.appearance');
-    Route::post('/event/{concert}/undangan/konfirmasi', [InvitationAdminController::class, 'rsvp'])->name('invitations.rsvp');
-    Route::post('/event/{concert}/undangan/detail', [InvitationAdminController::class, 'details'])->name('invitations.details');
+    Route::post('/event/{concert}/undangan', [InvitationAdminController::class, 'save'])->name('invitations.save');
     Route::get('/event/{concert}/undangan/unduh', [InvitationAdminController::class, 'export'])->name('invitations.export');
     Route::post('/undangan/{invitation}', [InvitationAdminController::class, 'update'])->name('invitations.update');
     Route::post('/undangan/{invitation}/hapus', [InvitationAdminController::class, 'destroy'])->name('invitations.destroy');
 
-    Route::post('/template-undangan', [InvitationTemplateController::class, 'store'])->name('invitation-templates.store');
-    Route::post('/template-undangan/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
     Route::post('/template-undangan/{template}/hapus', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
 
     Route::get('/akun', [AccountController::class, 'show'])->name('account');

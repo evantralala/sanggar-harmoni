@@ -36,9 +36,10 @@
   let seq = 0;
   const row = (v = "") => ({ k: "r" + seq++, v });
 
-  window.guestRows = function () {
+  window.guestRows = function (initial) {
+    const start = (initial || []).map((v) => row(v));
     return {
-      rows: [row()],
+      rows: start.length ? start : [row()],
       add(i) {
         const at = i === undefined ? this.rows.length : i + 1;
         this.rows.splice(at, 0, row());
@@ -83,17 +84,35 @@
 
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-  window.inviteTemplate = function () {
+  window.inviteForm = function () {
+    let quill = null;
     return {
       f: {},
+      templates: {},
+      blank: {},
+      sel: "new",
       marker: "",
       sample: "",
-      q: null,
+      destroyUrl: "",
+      confirmText: "",
+      dirty: false,
+      saving: false,
       init() {
         const boot = JSON.parse(this.$el.querySelector("[data-boot]").textContent);
+        this.templates = boot.templates;
+        this.blank = boot.blank;
+        this.sel = String(boot.selected);
         this.f = Object.assign({}, boot.form);
         this.marker = boot.marker;
         this.sample = boot.sample;
+        this.destroyUrl = boot.destroy;
+        this.confirmText = boot.confirm;
+        this.dirty = !!boot.dirty;
+        window.addEventListener("beforeunload", (e) => {
+          if (!this.dirty || this.saving) return;
+          e.preventDefault();
+          e.returnValue = "";
+        });
         if (!window.Quill) return;
         setupQuill(boot.sizes);
         const mount = this.$el.querySelector(".rte-mount");
@@ -105,11 +124,13 @@
           formats: ["bold", "italic", "underline", "size", "align"],
           modules: { toolbar: { container: bar }, history: { userOnly: true } },
         });
-        q.clipboard.dangerouslyPasteHTML(this.f.body || "", "silent");
-        fixAlign(q, "silent");
-        q.history.clear();
+        quill = q;
+        this.load(this.f.body);
         q.on("text-change", (delta, old, source) => {
-          if (source === "user") fixAlign(q, "api");
+          if (source === "user") {
+            fixAlign(q, "api");
+            this.dirty = true;
+          }
           this.sync();
         });
         bar.querySelector("[data-token]").addEventListener("click", () => {
@@ -120,10 +141,58 @@
           q.setSelection(at + this.marker.length, 0, "silent");
           q.format("bold", false, "silent");
         });
-        this.q = q;
+      },
+      load(html) {
+        if (!quill) return;
+        quill.setContents([], "silent");
+        quill.clipboard.dangerouslyPasteHTML(html || "", "silent");
+        fixAlign(quill, "silent");
+        quill.history.clear();
+        this.sync();
+      },
+      pick(id) {
+        const t = this.templates[id];
+        if (!t) return;
+        this.sel = String(id);
+        this.f = { occasion: t.occasion, name: t.name, greeting: t.greeting, title: t.title, body: t.body, closing: t.closing, button: t.button };
+        this.load(t.body);
+        this.dirty = true;
+      },
+      newTemplate() {
+        this.sel = "new";
+        this.f = Object.assign({}, this.blank, { occasion: this.f.occasion || this.blank.occasion });
+        this.load(this.blank.body);
+        this.dirty = true;
+        this.$nextTick(() => {
+          const el = this.$root.querySelector('input[name="tpl[name]"]');
+          if (el) { el.scrollIntoView({ block: "center" }); el.focus(); }
+        });
+      },
+      own() {
+        return this.sel !== "new" && !!(this.templates[this.sel] || {}).own;
+      },
+      destroy() {
+        if (!this.own()) return;
+        const name = (this.templates[this.sel] || {}).name || "";
+        if (!confirm(this.confirmText.replace(":name", name))) return;
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = this.destroyUrl.replace("__ID__", encodeURIComponent(this.sel));
+        const token = document.createElement("input");
+        token.type = "hidden";
+        token.name = "_token";
+        token.value = document.querySelector('#inviteForm input[name="_token"]').value;
+        form.appendChild(token);
+        document.body.appendChild(form);
+        this.saving = true;
+        form.submit();
+      },
+      submit() {
+        this.sync();
+        this.saving = true;
       },
       sync() {
-        if (this.q) this.f.body = this.q.getText().trim() === "" ? "" : this.q.root.innerHTML;
+        if (quill) this.f.body = quill.getText().trim() === "" ? "" : quill.root.innerHTML;
       },
       fill(s) {
         return String(s || "").split(this.marker).join(this.sample);
