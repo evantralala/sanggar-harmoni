@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Concert;
 use App\Support\ConcertDefaults;
+use App\Support\Ticketing;
 use App\Support\QrCode;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -30,6 +31,7 @@ class EventController extends Controller
 
         $from = $request->input('from', 'blank');
 
+        $tickets = null;
         if ($from === 'blank') {
             $data = Concert::withIdentity(ConcertDefaults::blank());
         } elseif (is_string($from) && str_starts_with($from, 'tpl:')) {
@@ -38,6 +40,7 @@ class EventController extends Controller
                 return back()->withErrors(['from' => __('Template tidak ditemukan.')])->withInput();
             }
             $data = Concert::withIdentity($data);
+            $tickets = ConcertDefaults::templateTickets(substr($from, 4));
         } else {
             $source = Concert::query()->find((int) $from);
             if (!$source) {
@@ -51,6 +54,10 @@ class EventController extends Controller
             'data' => ConcertDefaults::normalize($data),
             'is_live' => false,
         ]);
+        $type = $request->input('type') === 'festival' ? 'festival' : 'seated';
+        if ($type === 'festival' && ($tickets['type'] ?? '') !== 'festival') $tickets = Ticketing::festivalDefault();
+        if ($type === 'seated' && ($tickets['type'] ?? '') === 'festival') $tickets = null;
+        if ($tickets) $event->forceFill(['tickets' => $tickets])->save();
 
         return redirect()->route('admin.edit', $event)->with('status', __('Event dibuat. Belum tayang sampai kamu tekan Tayangkan.'));
     }

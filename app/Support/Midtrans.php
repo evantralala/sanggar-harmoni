@@ -42,7 +42,7 @@ class Midtrans
                 'id' => $item['seat'],
                 'price' => (int) $item['price'],
                 'quantity' => 1,
-                'name' => mb_substr('Kursi ' . $item['seat'] . ' ' . $item['label'], 0, 50),
+                'name' => mb_substr(empty($item['ga']) ? 'Kursi ' . $item['seat'] . ' ' . $item['label'] : 'Tiket ' . $item['label'], 0, 50),
             ];
         }
 

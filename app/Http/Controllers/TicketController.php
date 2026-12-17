@@ -40,6 +40,16 @@ class TicketController extends Controller
 
         $config = $concert->ticketConfig();
 
+        if ($config['type'] === 'festival') {
+            return response()->view('tickets.festival', [
+                'concert' => $concert,
+                'meta' => $content['meta'],
+                'theme' => $content['theme'],
+                'config' => $config,
+                'cats' => Ticketing::festivalState($concert),
+            ])->header('Cache-Control', 'no-store');
+        }
+
         return response()->view('tickets.show', [
             'concert' => $concert,
             'meta' => $content['meta'],
@@ -59,6 +69,11 @@ class TicketController extends Controller
         }
 
         $config = $concert->ticketConfig();
+
+        if ($config['type'] === 'festival') {
+            return $this->storeFestival($request, $concert, $config);
+        }
+
         $available = array_keys(Seating::seats($config['layout']));
 
         $request->merge([
@@ -203,14 +218,18 @@ class TicketController extends Controller
         }
         Ticketing::release($order, 'cancelled');
 
+        $fest = $order->isFestival();
         return redirect()->route('tickets.show')
             ->withInput([
-                'seats' => array_column($order->seats ?? [], 'seat'),
+                'seats' => $fest ? [] : array_column($order->seats ?? [], 'seat'),
+                'qty' => $fest ? array_count_values(array_column($order->seats, 'category')) : [],
                 'name' => $order->name,
                 'email' => $order->email,
                 'phone' => $order->phone,
             ])
-            ->with('status', __('Pesanan :code dibatalkan dan kursinya sudah dilepas.', ['code' => $order->code]));
+            ->with('status', $fest
+                ? __('Pesanan :code dibatalkan dan tiketnya sudah dilepas.', ['code' => $order->code])
+                : __('Pesanan :code dibatalkan dan kursinya sudah dilepas.', ['code' => $order->code]));
     }
 
     public function notify(Request $request)
@@ -253,5 +272,45 @@ class TicketController extends Controller
         } catch (\Throwable $e) {
             report($e);
         }
+    }
+
+    private function storeFestival(Request $request, Concert $concert, array $config)
+    {
+        $keys = array_column($config['categories'], 'key');
+        $qty = [];
+        foreach ((array) $request->input('qty', []) as $k => $v) {
+            if (in_array((string) $k, $keys, true)) $qty[(string) $k] = max(0, (int) $v);
+        }
+
+        $request->merge([
+            'name' => trim((string) $request->input('name')),
+            'email' => strtolower(trim((string) $request->input('email'))),
+            'phone' => preg_replace('/[^\d+]/', '', (string) $request->input('phone')),
+            'qty' => $qty,
+            'count' => array_sum($qty),
+        ]);
+
+        $data = $request->validate([
+            'count' => ['integer', 'min:1', 'max:' . $config['maxPerOrder']],
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:190'],
+            'phone' => ['required', 'regex:/^\+?\d{8,15}$/'],
+        ], [
+            'count.min' => __('Pilih jumlah tiket dulu.'),
+            'count.max' => __('Maksimal :n tiket per pesanan.', ['n' => $config['maxPerOrder']]),
+            'name.required' => __('Isi nama.'),
+            'email.required' => __('Isi email.'),
+            'email.email' => __('Format email tidak valid.'),
+            'phone.required' => __('Isi nomor HP.'),
+            'phone.regex' => __('Nomor HP tidak valid.'),
+        ]);
+
+        $order = Ticketing::createFestivalOrder($concert, $qty, $data);
+
+        if ($order->status === 'confirmed') {
+            Ticketing::sendTicket($order);
+        }
+
+        return redirect($order->url());
     }
 }

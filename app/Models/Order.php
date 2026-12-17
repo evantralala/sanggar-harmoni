@@ -44,8 +44,18 @@ class Order extends Model
         return __(Ticketing::STATUS_LABELS[$this->status] ?? $this->status);
     }
 
+    public function isFestival(): bool
+    {
+        return (bool) (($this->seats ?? [])[0]['ga'] ?? false);
+    }
+
     public function seatList(): string
     {
+        if ($this->isFestival()) {
+            $counts = [];
+            foreach ($this->seats as $s) $counts[$s['label']] = ($counts[$s['label']] ?? 0) + 1;
+            return implode(', ', array_map(fn ($label, $n) => $label . ' x' . $n, array_keys($counts), $counts));
+        }
         return implode(', ', array_column($this->seats ?? [], 'seat'));
     }
 

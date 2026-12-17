@@ -30,6 +30,9 @@ class ConcertDefaults
         'Oswald'            => 'wght@300;400;500;600',
         'Shippori Mincho'   => 'wght@400;500;600;700',
         'Zen Kaku Gothic New' => 'wght@300;400;500;700',
+        'Bebas Neue'        => '',
+        'Righteous'         => '',
+        'Fredoka'           => 'wght@300;400;500;600;700',
     ];
 
     public const TEMPLATES = [
@@ -40,6 +43,10 @@ class ConcertDefaults
         'kemerdekaan' => 'Konser Kemerdekaan',
         'anniversary' => 'Anniversary',
         'imlek' => 'Perayaan Imlek',
+        'festival-pop' => 'Festival Pop: Nyanyi Bareng',
+        'festival-ceria' => 'Festival Musik Ceria',
+        'festival-retro' => 'Festival Lagu Kenangan',
+        'festival-terbuka' => 'Festival Panggung Terbuka',
     ];
 
     public static function template(string $key): ?array
@@ -49,6 +56,15 @@ class ConcertDefaults
         if (!is_file($file)) return null;
         $data = json_decode((string) file_get_contents($file), true);
         return is_array($data) ? self::normalize($data) : null;
+    }
+
+    public static function templateTickets(string $key): ?array
+    {
+        if (!array_key_exists($key, self::TEMPLATES)) return null;
+        $file = resource_path('templates/' . $key . '.json');
+        if (!is_file($file)) return null;
+        $data = json_decode((string) file_get_contents($file), true);
+        return is_array($data['tickets'] ?? null) ? \App\Support\Ticketing::config($data['tickets']) : null;
     }
 
     public const ORNAMENTS = [
@@ -77,6 +93,10 @@ class ConcertDefaults
         'imlek-koin' => 'Koin',
         'imlek-petasan' => 'Petasan',
         'imlek-simpul' => 'Simpul',
+        'festival-neon' => 'Equalizer neon',
+        'festival-pastel' => 'Balon pastel',
+        'festival-retro' => 'Piringan retro',
+        'festival-panggung' => 'Lampu panggung',
         'custom'  => 'Gambar sendiri',
     ];
 
@@ -109,6 +129,10 @@ class ConcertDefaults
         'imlek-koin' => '<g fill="currentColor"><path d="M1.5 12a10.5 10.5 0 1 0 21 0a10.5 10.5 0 1 0 -21 0ZM8.6 8.6L15.4 8.6L15.4 15.4L8.6 15.4Z" fill-rule="evenodd"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="var(--bg)" stroke-width="0.8" opacity=".45"/></g>',
         'imlek-petasan' => '<g fill="currentColor"><g transform="translate(10 14) rotate(20) scale(0.5)"><rect x="-7" y="-16" width="14" height="32" rx="2"/><path d="M-7 -10h14M-7 10h14" stroke="var(--bg)" stroke-width="1.6" opacity=".45"/><rect x="-8.5" y="-18" width="17" height="4" rx="1.5"/><rect x="-8.5" y="14" width="17" height="4" rx="1.5"/></g></g><path d="M11.6 6.6Q13 3 16 2.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M17.5 1.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor"/>',
         'imlek-simpul' => '<g fill="currentColor"><clipPath id="kg129"><path d="M12 2.5L18.9 9.4L12 16.3L5.1 9.4Z"/></clipPath><path d="M12 2.5L18.9 9.4L12 16.3L5.1 9.4Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round"/><path d="M3.1 8.4L13 18.3M13 0.5L3.1 10.4M5.1 6.4L15 16.3M15 2.5L5.1 12.4M7 4.5L16.9 14.4M16.9 4.5L7 14.4M9 2.5L18.9 12.4M18.9 6.4L9 16.3M11 0.5L20.9 10.4M20.9 8.4L11 18.3" clip-path="url(#kg129)" stroke="currentColor" stroke-width="0.8"/><circle cx="17.1" cy="4.3" r="2" fill="none" stroke="currentColor" stroke-width="0.7"/><circle cx="17.1" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="0.7"/><circle cx="6.9" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="0.7"/><circle cx="6.9" cy="4.3" r="2" fill="none" stroke="currentColor" stroke-width="0.7"/><rect x="10.7" y="17.3" width="2.6" height="1.7" rx="0.5"/><path d="M10.7 19L9.9 26.6M11.3 19L10.9 26.6M12 19L12 26.6M12.7 19L13.1 26.6M13.3 19L14.1 26.6" stroke="currentColor" stroke-width="0.5" stroke-linecap="round"/></g>',
+        'festival-neon' => '<rect x="8.6" y="2" width="6.8" height="11.5" rx="3.4" fill="currentColor"/><path d="M5.6 10.4a6.4 6.4 0 0 0 12.8 0M12 16.8V21.5M8.4 21.5h7.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+        'festival-pastel' => '<g fill="currentColor"><g transform="translate(7 3) scale(0.8)" opacity="1"><ellipse cx="0" cy="18" rx="6" ry="4.4" transform="rotate(-20 0 18)"/><ellipse cx="18" cy="14" rx="6" ry="4.4" transform="rotate(-20 18 14)"/><path d="M5 17V-2L23 -6V13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 -2L23 -6V0L5 4Z"/></g></g>',
+        'festival-retro' => '<g fill="currentColor"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--bg)" stroke-width=".5" opacity=".35"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="var(--bg)" stroke-width=".5" opacity=".35"/><circle cx="12" cy="12" r="6.9" fill="none" stroke="var(--bg)" stroke-width=".5" opacity=".35"/><circle cx="12" cy="12" r="5.7" fill="none" stroke="var(--bg)" stroke-width=".5" opacity=".35"/><circle cx="12" cy="12" r="3.1" fill="var(--bg)" opacity=".85"/><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="12" r="0.5" fill="var(--bg)"/><path d="M5.5 6.2A8.8 8.8 0 0 1 14.1 3.4" fill="none" stroke="var(--bg)" stroke-width=".8" opacity=".45"/></g>',
+        'festival-panggung' => '<g fill="currentColor"><path d="M3 4.5L8.5 2.5L10.6 8.2L5.1 10.2Z"/><path d="M9.6 6L21.5 20.5H11.4Z" opacity=".35"/><path d="M16 2.6L16.8 4.9L19.2 4.9L17.2 6.4L18 8.8L16 7.3L14 8.8L14.8 6.4L12.8 4.9L15.2 4.9Z"/></g>',
     ];
 
     public const THEME_PRESETS = [
@@ -262,10 +286,34 @@ class ConcertDefaults
             'headingFont' => 'Playfair Display', 'bodyFont' => 'Lora', 'accentFont' => 'Cormorant Garamond',
             'ornament' => 'imlek-simpul', 'sparkles' => false, 'grain' => false,
         ],
+        'festival-neon' => [
+            'label' => 'Festival Neon Malam',
+            'bg' => '#0b0820', 'bgSoft' => '#120d2e', 'card' => '#1a1440', 'ink' => '#f5f0ff', 'accent' => '#ff3ea5',
+            'headingFont' => 'Bebas Neue', 'bodyFont' => 'Plus Jakarta Sans', 'accentFont' => 'Righteous',
+            'ornament' => 'festival-neon', 'sparkles' => true, 'grain' => true,
+        ],
+        'festival-pastel' => [
+            'label' => 'Festival Pastel Ceria',
+            'bg' => '#fff4f2', 'bgSoft' => '#ffe8ec', 'card' => '#ffffff', 'ink' => '#3b2a4a', 'accent' => '#ff6f91',
+            'headingFont' => 'Fredoka', 'bodyFont' => 'Plus Jakarta Sans', 'accentFont' => 'Fredoka',
+            'ornament' => 'festival-pastel', 'sparkles' => false, 'grain' => false,
+        ],
+        'festival-retro' => [
+            'label' => 'Festival Retro',
+            'bg' => '#f4e6cc', 'bgSoft' => '#ecd9b6', 'card' => '#fff6e4', 'ink' => '#3a2414', 'accent' => '#d9531e',
+            'headingFont' => 'Righteous', 'bodyFont' => 'DM Sans', 'accentFont' => 'Righteous',
+            'ornament' => 'festival-retro', 'sparkles' => false, 'grain' => true,
+        ],
+        'festival-panggung' => [
+            'label' => 'Festival Panggung Terbuka',
+            'bg' => '#120d08', 'bgSoft' => '#1a130b', 'card' => '#241a0f', 'ink' => '#fff7e6', 'accent' => '#ffc83a',
+            'headingFont' => 'Bebas Neue', 'bodyFont' => 'DM Sans', 'accentFont' => 'Bebas Neue',
+            'ornament' => 'festival-panggung', 'sparkles' => true, 'grain' => true,
+        ],
     ];
 
     public const PRESET_GROUPS = [
-        'natal' => 'Natal', 'lebaran' => 'Lebaran', 'paskah' => 'Paskah', 'merdeka' => 'Kemerdekaan', 'jepang' => 'Anniversary Jepang', 'imlek' => 'Imlek',
+        'natal' => 'Natal', 'lebaran' => 'Lebaran', 'paskah' => 'Paskah', 'merdeka' => 'Kemerdekaan', 'jepang' => 'Anniversary Jepang', 'imlek' => 'Imlek', 'festival' => 'Festival',
     ];
 
     public const SECTION_OPTIONS = [

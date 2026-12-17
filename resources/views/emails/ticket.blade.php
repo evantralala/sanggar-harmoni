@@ -13,7 +13,7 @@
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;margin-bottom:18px">
         <tr><td style="padding:8px 0;border-bottom:1px solid #e6e2d8;color:#55504a">{{ __('Kode pesanan') }}</td><td style="padding:8px 0;border-bottom:1px solid #e6e2d8;text-align:right;font-weight:bold">{{ $order->code }}</td></tr>
         @foreach ($tickets as $t)
-          <tr><td style="padding:8px 0;border-bottom:1px solid #e6e2d8">{{ __('Kursi') }} <b>{{ $t->seat }}</b></td><td style="padding:8px 0;border-bottom:1px solid #e6e2d8;text-align:right;font-family:monospace">{{ $t->ticket_code }}</td></tr>
+          <tr><td style="padding:8px 0;border-bottom:1px solid #e6e2d8">@if ($order->isFestival())<b>{{ collect($order->seats)->firstWhere('seat', $t->seat)['label'] ?? $t->category }}</b>@else{{ __('Kursi') }} <b>{{ $t->seat }}</b>@endif</td><td style="padding:8px 0;border-bottom:1px solid #e6e2d8;text-align:right;font-family:monospace">{{ $t->ticket_code }}</td></tr>
         @endforeach
         @if ($order->total > 0)
           <tr><td style="padding:8px 0;color:#55504a">{{ __('Total') }}</td><td style="padding:8px 0;text-align:right;font-weight:bold">{{ \App\Support\Ticketing::rupiah($order->total) }}</td></tr>
@@ -21,7 +21,7 @@
       </table>
 
       <p style="margin:0 0 18px"><a href="{{ $order->url() }}" style="display:inline-block;background:#1d1a14;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:bold">{{ __('Buka e-tiket') }}</a></p>
-      <p style="margin:0;font-size:13px;color:#55504a">{{ __('Tunjukkan QR code di halaman e-tiket saat masuk. Satu QR untuk satu kursi.') }}</p>
+      <p style="margin:0;font-size:13px;color:#55504a">{{ $order->isFestival() ? __('Tunjukkan QR code di halaman e-tiket saat masuk. Satu QR untuk satu orang.') : __('Tunjukkan QR code di halaman e-tiket saat masuk. Satu QR untuk satu kursi.') }}</p>
     </td></tr>
   </table>
 </body>

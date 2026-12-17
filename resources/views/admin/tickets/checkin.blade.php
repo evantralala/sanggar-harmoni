@@ -51,7 +51,7 @@
       result.hidden = false;
       result.className = 'result ' + (data.ok ? 'ok' : 'bad');
       document.getElementById('rTitle').textContent = data.title || '';
-      document.getElementById('rSeat').textContent = data.seat ? data.seat + (data.category ? ' ' + data.category : '') : '';
+      document.getElementById('rSeat').textContent = data.seat ? data.seat + (data.category ? ' ' + data.category : '') : (data.category || '');
       document.getElementById('rName').textContent = data.name || '';
       document.getElementById('rDetail').textContent = data.detail || '';
       if (navigator.vibrate) navigator.vibrate(data.ok ? 80 : [60, 60, 60]);

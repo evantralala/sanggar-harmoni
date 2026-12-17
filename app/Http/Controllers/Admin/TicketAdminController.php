@@ -56,6 +56,8 @@ class TicketAdminController extends Controller
         $config = $concert->ticketConfig();
 
         $data = $request->validate([
+            'type' => ['nullable', 'in:seated,festival'],
+            'categories' => ['nullable', 'array', 'max:12'],
             'mode' => ['required', 'in:free,paid'],
             'maxPerOrder' => ['required', 'integer', 'min:1', 'max:' . Ticketing::MAX_PER_ORDER],
             'buttonLabel' => ['nullable', 'string', 'max:30'],
@@ -73,10 +75,53 @@ class TicketAdminController extends Controller
         }
 
         $open = $request->boolean('open');
+        $type = ($data['type'] ?? $config['type']) === 'festival' ? 'festival' : 'seated';
+
+        if ($type !== $config['type'] && $this->hasActiveOrders($concert)) {
+            return back()->withErrors(['type' => __('Jenis event tidak bisa diganti karena sudah ada pesanan aktif.')])->withInput();
+        }
+
+        $categories = $config['categories'];
+        if ($type === 'festival') {
+            $rows = [];
+            foreach ((array) ($data['categories'] ?? []) as $r) {
+                if (!is_array($r)) continue;
+                $r['active'] = !empty($r['active']);
+                if (trim((string) ($r['label'] ?? '')) === '') {
+                    return back()->withErrors(['categories' => __('Nama kategori wajib diisi.')])->withInput();
+                }
+                if (($r['closesAt'] ?? '') !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', (string) $r['closesAt'])) {
+                    return back()->withErrors(['categories' => __('Waktu tutup tidak valid.')])->withInput();
+                }
+                $rows[] = $r;
+            }
+            $previous = collect($config['categories'])->pluck('key')->all();
+            $categories = Ticketing::festivalCategories(array_map(function ($r) use ($previous) {
+                if (!in_array((string) ($r['key'] ?? ''), $previous, true)) $r['key'] = '';
+                return $r;
+            }, $rows));
+            $used = Ticketing::festivalUsed($concert);
+            $kept = array_column($categories, 'key');
+            foreach ($used as $key => $n) {
+                if ($n > 0 && in_array($key, $previous, true) && !in_array($key, $kept, true)) {
+                    return back()->withErrors(['categories' => __('Kategori yang sudah ada tiketnya tidak bisa dihapus.')])->withInput();
+                }
+            }
+            foreach ($categories as $c) {
+                if ($c['quota'] < ($used[$c['key']] ?? 0)) {
+                    return back()->withErrors(['categories' => __('Kuota :name tidak boleh kurang dari :n tiket yang sudah dipesan.', ['name' => $c['label'], 'n' => $used[$c['key']]])])->withInput();
+                }
+            }
+            if ($open && !$categories) {
+                return back()->withErrors(['categories' => __('Tambah minimal satu kategori tiket.')])->withInput();
+            }
+        }
 
         $next = array_merge($config, [
+            'type' => $type,
+            'categories' => $categories,
             'enabled' => $request->boolean('enabled'),
-            'showMap' => $open || $request->boolean('showMap'),
+            'showMap' => $type === 'seated' && ($open || $request->boolean('showMap')),
             'open' => $open,
             'mapNote' => (string) ($data['mapNote'] ?? ''),
             'mode' => $data['mode'],
@@ -157,15 +202,14 @@ class TicketAdminController extends Controller
                 'order_seats.seat', 'order_seats.category', 'order_seats.price', 'order_seats.ticket_code', 'order_seats.checked_in_at',
             ]);
 
-        $layout = $concert->ticketConfig()['layout'];
+        $fest = $concert->ticketConfig()['type'] === 'festival';
         $out = fopen('php://temp', 'r+');
         fwrite($out, "\xEF\xBB\xBF");
         fputcsv($out, array_map(fn ($h) => __($h), ['Kode pesanan', 'Nama', 'Email', 'HP', 'Status', 'Kursi', 'Kategori', 'Harga', 'Kode tiket', 'Waktu bayar', 'Check-in']));
         foreach ($rows as $r) {
-            $cat = $layout ? Seating::category($layout, $r->category) : null;
             fputcsv($out, [
                 $r->code, $r->name, $r->email, "'" . $r->phone, __(Ticketing::STATUS_LABELS[$r->status] ?? $r->status),
-                $r->seat, $cat['label'] ?? $r->category, $r->price, $r->ticket_code,
+                $fest ? '' : $r->seat, Ticketing::categoryLabel($concert, $r->category), $r->price, $r->ticket_code,
                 $r->paid_at ? \Illuminate\Support\Carbon::parse($r->paid_at)->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
                 $r->checked_in_at ? \Illuminate\Support\Carbon::parse($r->checked_in_at)->timezone(config('app.timezone'))->format('Y-m-d H:i') : '',
             ]);
@@ -204,11 +248,10 @@ class TicketAdminController extends Controller
             return response()->json(['ok' => false, 'title' => __('Tiket tidak valid'), 'detail' => $code ?: __('Kode kosong')]);
         }
 
-        $layout = $concert->ticketConfig()['layout'];
-        $cat = $layout ? Seating::category($layout, $ticket->category) : null;
+        $fest = $ticket->order->isFestival();
         $base = [
-            'seat' => $ticket->seat,
-            'category' => $cat['label'] ?? $ticket->category,
+            'seat' => $fest ? '' : $ticket->seat,
+            'category' => Ticketing::categoryLabel($concert, $ticket->category),
             'name' => $ticket->order->name,
             'code' => $ticket->ticket_code,
         ];

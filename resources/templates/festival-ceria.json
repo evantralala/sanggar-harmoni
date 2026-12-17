@@ -1,0 +1,394 @@
+{
+  "theme": {
+    "preset": "festival-pastel",
+    "bg": "#fff4f2",
+    "bgSoft": "#ffe8ec",
+    "card": "#ffffff",
+    "ink": "#3b2a4a",
+    "accent": "#ff6f91",
+    "headingFont": "Fredoka",
+    "bodyFont": "Plus Jakarta Sans",
+    "accentFont": "Fredoka",
+    "ornament": "festival-pastel",
+    "sparkles": false,
+    "grain": false,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#fff4f2",
+    "iconColor": "#ff6f91"
+  },
+  "meta": {
+    "brandName": "",
+    "logo": "",
+    "presenter": "Mempersembahkan",
+    "title": "Sore",
+    "titleAccent": "Ceria",
+    "subtitle": "Festival musik keluarga dan sing-along lagu riang",
+    "date": "Minggu, 12 September 2027",
+    "time": "15.00 WIB",
+    "doorsOpen": "Open gate 14.00 WIB",
+    "startAt": "2027-09-12T15:00",
+    "durationMinutes": 240,
+    "venue": "Taman Kota Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "none",
+    "video": "",
+    "youtubeUrl": "",
+    "poster": "",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Aturan",
+      "eyebrow": "Sebelum masuk",
+      "title": "Aturan",
+      "titleAccent": "Area",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Jadwal",
+      "eyebrow": "",
+      "title": "Jadwal",
+      "titleAccent": "Panggung",
+      "options": {
+        "showComposer": false,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Tentang",
+      "eyebrow": "Tentang festival",
+      "title": "Satu panggung,",
+      "titleAccent": "ribuan suara",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Sing-along",
+      "eyebrow": "",
+      "title": "Sesi",
+      "titleAccent": "Sing-along",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": false,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": false,
+      "navLabel": "Komposer",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Headliner",
+      "eyebrow": "Headliner",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": false,
+      "navLabel": "Konduktor",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Line-up",
+      "eyebrow": "",
+      "title": "Line",
+      "titleAccent": "Up",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": false,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": false,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Area berdiri tanpa nomor kursi",
+      "text": "Semua penonton masuk ke area festival. Silakan cari posisi yang nyaman dan beri ruang untuk orang di sekitarmu."
+    },
+    {
+      "title": "Satu QR untuk satu orang",
+      "text": "Tunjukkan e-tiket di pintu masuk. Setiap QR hanya bisa dipindai satu kali."
+    },
+    {
+      "title": "Barang yang tidak boleh dibawa",
+      "text": "Senjata tajam, minuman beralkohol, kembang api, tongkat selfie panjang, dan kamera profesional."
+    },
+    {
+      "title": "Jaga satu sama lain",
+      "text": "Jangan mendorong ke arah panggung. Kalau ada yang butuh bantuan, angkat tangan dan panggil petugas berompi oranye."
+    },
+    {
+      "title": "Tetap terhidrasi",
+      "text": "Air minum isi ulang tersedia gratis di dekat pos medis."
+    },
+    {
+      "title": "Keluar masuk area",
+      "text": "Gelang yang dipasang saat masuk wajib dipakai sampai acara selesai."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Pembukaan",
+      "time": "15.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "Sapa penonton",
+          "composer": "",
+          "performer": "Kak Rani",
+          "song": {
+            "show": false
+          }
+        },
+        {
+          "no": "2",
+          "title": "Lagu pembuka",
+          "composer": "",
+          "performer": "Paduan Suara Pelangi",
+          "song": {
+            "show": true,
+            "lyrics": "",
+            "translation": "",
+            "scripture": "Paduan Suara Pelangi",
+            "notes": "Lagu riang tempo cepat. Ikuti gerakan tangan dari panggung."
+          }
+        }
+      ]
+    },
+    {
+      "type": "session",
+      "title": "Sing-along",
+      "time": "16.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "3",
+          "title": "Set ukulele",
+          "composer": "",
+          "performer": "Duo Kertas",
+          "song": {
+            "show": true,
+            "lyrics": "",
+            "translation": "",
+            "scripture": "Duo Kertas",
+            "notes": "Penonton diajak menyanyikan bagian reff berulang."
+          }
+        },
+        {
+          "no": "4",
+          "title": "Permainan musik",
+          "composer": "",
+          "performer": "Kak Rani",
+          "song": {
+            "show": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "session",
+      "title": "Penutup",
+      "time": "17.30 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "5",
+          "title": "Headliner",
+          "composer": "",
+          "performer": "Gelembung Biru",
+          "song": {
+            "show": true,
+            "lyrics": "",
+            "translation": "",
+            "scripture": "Gelembung Biru",
+            "notes": "Lagu-lagu paling ditunggu untuk dinyanyikan bersama keluarga."
+          }
+        },
+        {
+          "no": "6",
+          "title": "Foto bersama",
+          "composer": "",
+          "performer": "Semua penampil dan penonton",
+          "song": {
+            "show": false
+          }
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Festival sore yang ramah untuk semua umur. Bawa keluarga dan teman, gelar tikar di area belakang, lalu ikut bernyanyi lagu-lagu riang bersama.\n\nArea depan panggung disediakan untuk penonton berdiri, area belakang untuk duduk santai."
+  },
+  "composers": [],
+  "choir": {
+    "name": "Gelembung Biru",
+    "photo": "",
+    "bio": "Band pop riang yang lagu-lagunya sering dinyanyikan bersama anak-anak dan orang tua."
+  },
+  "conductors": [],
+  "soloists": [
+    {
+      "name": "Paduan Suara Pelangi",
+      "role": "Pembuka",
+      "photo": "",
+      "bio": "Paduan suara remaja dengan lagu-lagu penuh semangat."
+    },
+    {
+      "name": "Duo Kertas",
+      "role": "Penampil",
+      "photo": "",
+      "bio": "Duo gitar dan ukulele dengan permainan interaktif bersama penonton."
+    },
+    {
+      "name": "Kak Rani",
+      "role": "Pemandu sing-along",
+      "photo": "",
+      "bio": "Mengajak penonton bernyanyi dan bergerak bersama di setiap jeda."
+    }
+  ],
+  "members": [],
+  "accompanists": [],
+  "footer": {
+    "greeting": "Terima kasih sudah datang dan bernyanyi bersama keluarga.",
+    "copyright": "",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "TikTok",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  },
+  "tickets": {
+    "enabled": true,
+    "type": "festival",
+    "mode": "paid",
+    "showMap": false,
+    "open": false,
+    "maxPerOrder": 5,
+    "categories": [
+      {
+        "key": "presale",
+        "label": "Presale",
+        "price": 75000,
+        "quota": 300,
+        "closesAt": "",
+        "active": true
+      },
+      {
+        "key": "reguler",
+        "label": "Reguler",
+        "price": 100000,
+        "quota": 700,
+        "closesAt": "",
+        "active": true
+      }
+    ],
+    "methods": [
+      "qris",
+      "va",
+      "ewallet"
+    ],
+    "buttonLabel": "",
+    "note": "",
+    "mapNote": ""
+  }
+}

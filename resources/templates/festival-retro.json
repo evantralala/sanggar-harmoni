@@ -1,0 +1,394 @@
+{
+  "theme": {
+    "preset": "festival-retro",
+    "bg": "#f4e6cc",
+    "bgSoft": "#ecd9b6",
+    "card": "#fff6e4",
+    "ink": "#3a2414",
+    "accent": "#d9531e",
+    "headingFont": "Righteous",
+    "bodyFont": "DM Sans",
+    "accentFont": "Righteous",
+    "ornament": "festival-retro",
+    "sparkles": false,
+    "grain": true,
+    "ornamentImage": "",
+    "ornamentStrength": 70,
+    "icon": "auto",
+    "iconOwnColor": false,
+    "iconBg": "#f4e6cc",
+    "iconColor": "#d9531e"
+  },
+  "meta": {
+    "brandName": "",
+    "logo": "",
+    "presenter": "Mempersembahkan",
+    "title": "Lagu",
+    "titleAccent": "Kenangan",
+    "subtitle": "Festival sing-along lagu pop lawas",
+    "date": "Sabtu, 9 Oktober 2027",
+    "time": "18.00 WIB",
+    "doorsOpen": "Open gate 17.00 WIB",
+    "startAt": "2027-10-09T18:00",
+    "durationMinutes": 240,
+    "venue": "Lapangan Kota Harmoni",
+    "venueAddress": "",
+    "mapsUrl": ""
+  },
+  "hero": {
+    "videoType": "none",
+    "video": "",
+    "youtubeUrl": "",
+    "poster": "",
+    "showCountdown": true,
+    "showFacts": true,
+    "showButtons": true
+  },
+  "sections": [
+    {
+      "key": "rules",
+      "visible": true,
+      "navLabel": "Aturan",
+      "eyebrow": "Sebelum masuk",
+      "title": "Aturan",
+      "titleAccent": "Area",
+      "options": {
+        "showNumbers": true
+      }
+    },
+    {
+      "key": "program",
+      "visible": true,
+      "navLabel": "Jadwal",
+      "eyebrow": "",
+      "title": "Jadwal",
+      "titleAccent": "Panggung",
+      "options": {
+        "showComposer": false,
+        "showPerformer": true
+      }
+    },
+    {
+      "key": "about",
+      "visible": true,
+      "navLabel": "Tentang",
+      "eyebrow": "Tentang festival",
+      "title": "Satu panggung,",
+      "titleAccent": "ribuan suara",
+      "options": {}
+    },
+    {
+      "key": "songs",
+      "visible": true,
+      "navLabel": "Sing-along",
+      "eyebrow": "",
+      "title": "Sesi",
+      "titleAccent": "Sing-along",
+      "options": {
+        "showNumber": true,
+        "showKind": false,
+        "showTranslation": false,
+        "showScripture": true,
+        "showNotes": true
+      }
+    },
+    {
+      "key": "composer",
+      "visible": false,
+      "navLabel": "Komposer",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true,
+        "showYears": true
+      }
+    },
+    {
+      "key": "choir",
+      "visible": true,
+      "navLabel": "Headliner",
+      "eyebrow": "Headliner",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "conductor",
+      "visible": false,
+      "navLabel": "Konduktor",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhoto": true
+      }
+    },
+    {
+      "key": "soloists",
+      "visible": true,
+      "navLabel": "Line-up",
+      "eyebrow": "",
+      "title": "Line",
+      "titleAccent": "Up",
+      "options": {
+        "showPhoto": true,
+        "showBio": true
+      }
+    },
+    {
+      "key": "members",
+      "visible": false,
+      "navLabel": "Anggota",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    },
+    {
+      "key": "accompanists",
+      "visible": false,
+      "navLabel": "Pengiring",
+      "eyebrow": "",
+      "title": "",
+      "titleAccent": "",
+      "options": {
+        "showPhotos": true,
+        "showCount": true
+      }
+    }
+  ],
+  "houseRules": [
+    {
+      "title": "Area berdiri tanpa nomor kursi",
+      "text": "Semua penonton masuk ke area festival. Silakan cari posisi yang nyaman dan beri ruang untuk orang di sekitarmu."
+    },
+    {
+      "title": "Satu QR untuk satu orang",
+      "text": "Tunjukkan e-tiket di pintu masuk. Setiap QR hanya bisa dipindai satu kali."
+    },
+    {
+      "title": "Barang yang tidak boleh dibawa",
+      "text": "Senjata tajam, minuman beralkohol, kembang api, tongkat selfie panjang, dan kamera profesional."
+    },
+    {
+      "title": "Jaga satu sama lain",
+      "text": "Jangan mendorong ke arah panggung. Kalau ada yang butuh bantuan, angkat tangan dan panggil petugas berompi oranye."
+    },
+    {
+      "title": "Tetap terhidrasi",
+      "text": "Air minum isi ulang tersedia gratis di dekat pos medis."
+    },
+    {
+      "title": "Keluar masuk area",
+      "text": "Gelang yang dipasang saat masuk wajib dipakai sampai acara selesai."
+    }
+  ],
+  "program": [
+    {
+      "type": "session",
+      "title": "Pembukaan",
+      "time": "18.00 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "1",
+          "title": "Pembukaan",
+          "composer": "",
+          "performer": "MC Laras",
+          "song": {
+            "show": false
+          }
+        },
+        {
+          "no": "2",
+          "title": "Medley kenangan",
+          "composer": "",
+          "performer": "Kaset Pita",
+          "song": {
+            "show": true,
+            "lyrics": "",
+            "translation": "",
+            "scripture": "Kaset Pita",
+            "notes": "Rangkaian lagu lawas pendek. Siapkan suara untuk ikut di setiap reff."
+          }
+        }
+      ]
+    },
+    {
+      "type": "session",
+      "title": "Harmoni",
+      "time": "19.15 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "3",
+          "title": "Set harmoni",
+          "composer": "",
+          "performer": "Vokal Grup Senandung",
+          "song": {
+            "show": true,
+            "lyrics": "",
+            "translation": "",
+            "scripture": "Vokal Grup Senandung",
+            "notes": "Penonton diajak mengisi suara dasar sementara vokal grup bernyanyi di atasnya."
+          }
+        },
+        {
+          "no": "4",
+          "title": "Putar piringan hitam",
+          "composer": "",
+          "performer": "DJ Retro",
+          "song": {
+            "show": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "session",
+      "title": "Penutup",
+      "time": "20.30 WIB",
+      "showTime": true,
+      "items": [
+        {
+          "no": "5",
+          "title": "Headliner",
+          "composer": "",
+          "performer": "Orkes Piringan Hitam",
+          "song": {
+            "show": true,
+            "lyrics": "",
+            "translation": "",
+            "scripture": "Orkes Piringan Hitam",
+            "notes": "Set penuh dengan seksi tiup. Lagu terakhir dinyanyikan bersama tanpa musik."
+          }
+        },
+        {
+          "no": "6",
+          "title": "Lagu penutup bersama",
+          "composer": "",
+          "performer": "Semua penampil dan penonton",
+          "song": {
+            "show": false
+          }
+        }
+      ]
+    }
+  ],
+  "about": {
+    "body": "Malam untuk mengenang lagu-lagu pop yang menemani masa sekolah dan masa muda. Semua penampil membawakan lagu lawas dengan aransemen baru, dan penonton jadi paduan suaranya.\n\nPakai baju bergaya retro favoritmu dan datang bersama teman lama."
+  },
+  "composers": [],
+  "choir": {
+    "name": "Orkes Piringan Hitam",
+    "photo": "",
+    "bio": "Band sembilan personel dengan seksi tiup yang membawakan lagu pop lawas dengan semangat baru."
+  },
+  "conductors": [],
+  "soloists": [
+    {
+      "name": "Kaset Pita",
+      "role": "Pembuka",
+      "photo": "",
+      "bio": "Band akustik yang membuka malam dengan medley lagu kenangan."
+    },
+    {
+      "name": "Vokal Grup Senandung",
+      "role": "Penampil",
+      "photo": "",
+      "bio": "Grup vokal dengan harmoni rapat ala era lama."
+    },
+    {
+      "name": "DJ Retro",
+      "role": "Jeda",
+      "photo": "",
+      "bio": "Memutar piringan hitam di antara penampil."
+    }
+  ],
+  "members": [],
+  "accompanists": [],
+  "footer": {
+    "greeting": "Terima kasih sudah bernostalgia bersama malam ini.",
+    "copyright": "",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "TikTok",
+        "url": ""
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Instagram",
+        "value": "",
+        "url": ""
+      },
+      {
+        "label": "WhatsApp",
+        "value": "0812-0000-0000",
+        "url": ""
+      }
+    ],
+    "sponsors": [
+      {
+        "name": "Mitra Sponsor",
+        "logo": "",
+        "url": "",
+        "visible": true
+      },
+      {
+        "name": "Media Partner",
+        "logo": "",
+        "url": "",
+        "visible": true
+      }
+    ],
+    "showGreeting": true,
+    "showSocials": true,
+    "showContacts": true,
+    "showSponsors": true
+  },
+  "tickets": {
+    "enabled": true,
+    "type": "festival",
+    "mode": "paid",
+    "showMap": false,
+    "open": false,
+    "maxPerOrder": 5,
+    "categories": [
+      {
+        "key": "presale",
+        "label": "Presale",
+        "price": 75000,
+        "quota": 300,
+        "closesAt": "",
+        "active": true
+      },
+      {
+        "key": "reguler",
+        "label": "Reguler",
+        "price": 100000,
+        "quota": 700,
+        "closesAt": "",
+        "active": true
+      }
+    ],
+    "methods": [
+      "qris",
+      "va",
+      "ewallet"
+    ],
+    "buttonLabel": "",
+    "note": "",
+    "mapNote": ""
+  }
+}

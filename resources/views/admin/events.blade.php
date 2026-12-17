@@ -86,6 +86,14 @@
         $copyable = $events->reject(fn ($ev) => str_starts_with($ev->label(), 'Template: '));
         $picked = (string) old('from', 'blank');
       @endphp
+      @php $pickedType = old('type', 'seated') === 'festival' ? 'festival' : 'seated'; @endphp
+      <div class="field">
+        <span>{{ __('Jenis event') }}</span>
+        <div class="type-seg" id="newType">
+          <label class="{{ $pickedType === 'seated' ? 'on' : '' }}"><input type="radio" name="type" value="seated" @checked($pickedType === 'seated')><b>{{ __('Konser') }}</b><small>{{ __('Pilih kursi di denah') }}</small></label>
+          <label class="{{ $pickedType === 'festival' ? 'on' : '' }}"><input type="radio" name="type" value="festival" @checked($pickedType === 'festival')><b>{{ __('Festival') }}</b><small>{{ __('Berdiri, tanpa denah') }}</small></label>
+        </div>
+      </div>
       <fieldset class="field pick-from">
         <legend>{{ __('Mulai dari') }}</legend>
         <div class="mgrid-dialog">
@@ -98,7 +106,7 @@
             @foreach (\App\Support\ConcertDefaults::TEMPLATES as $key => $label)
               @php $td = \App\Support\ConcertDefaults::template($key); @endphp
               <label class="mcard">
-                <input class="sr-only" type="radio" name="from" value="tpl:{{ $key }}" @checked($picked === 'tpl:' . $key)>
+                <input class="sr-only" type="radio" name="from" value="tpl:{{ $key }}" data-type="{{ (\App\Support\ConcertDefaults::templateTickets($key)['type'] ?? 'seated') }}" @checked($picked === 'tpl:' . $key)>
                 @include('admin.partials.mini-theme', ['t' => $td['theme'], 'title' => $td['meta']['title'], 'accent' => $td['meta']['titleAccent'], 'label' => __($label)])
               </label>
             @endforeach
@@ -135,6 +143,19 @@
     </div>
   </dialog>
   <script>
+    (function () {
+      var seg = document.getElementById('newType');
+      if (!seg) return;
+      var sync = function () { seg.querySelectorAll('label').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); }); };
+      seg.addEventListener('change', sync);
+      document.querySelectorAll('#newEvent input[name="from"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          var t = r.dataset.type || 'seated';
+          var box = seg.querySelector('input[value="' + t + '"]');
+          if (box) { box.checked = true; sync(); }
+        });
+      });
+    })();
     document.addEventListener('click', function (e) {
       document.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
     });

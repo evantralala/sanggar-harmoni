@@ -2,6 +2,7 @@
 @section('title', __('Tiket') . ' ' . $concert->label())
 
 @push('head')
+  <script src="{{ asset('assets/admin/tiket-admin.js') }}?v={{ filemtime(public_path('assets/admin/tiket-admin.js')) }}"></script>
   <script defer src="{{ asset('assets/admin/lib/alpine-3.14.1.min.js') }}"></script>
 @endpush
 
@@ -13,6 +14,17 @@
   $totalCap = array_sum(array_column($summary['rows'], 'capacity'));
   $totalAmount = array_sum(array_column($summary['rows'], 'amount'));
   $totalInside = array_sum(array_column($summary['rows'], 'inside'));
+  $isFest = $config['type'] === 'festival';
+  $used = \App\Support\Ticketing::festivalUsed($concert);
+  $catRows = collect(old('categories', $config['categories']))->values()->map(fn ($c) => [
+      'key' => (string) ($c['key'] ?? ''),
+      'label' => (string) ($c['label'] ?? ''),
+      'price' => (string) ($c['price'] ?? '0'),
+      'quota' => (string) ($c['quota'] ?? '0'),
+      'closesAt' => (string) ($c['closesAt'] ?? ''),
+      'active' => (bool) ($c['active'] ?? false),
+      'used' => $used[$c['key'] ?? ''] ?? 0,
+  ])->all();
 @endphp
 
 @section('body')
@@ -36,6 +48,7 @@
 
   <div class="ticket-layout">
     <div>
+      @if (!$isFest)
       <section class="card">
         <h3 class="tight">{{ __('Denah kursi') }}</h3>
         @if ($layout)
@@ -59,18 +72,31 @@
           @if ($layout)<p class="muted small">{{ __('Denah disalin ke event ini. Perubahan denah di menu Denah baru berlaku setelah dipilih lagi di sini.') }}</p>@endif
         @endif
       </section>
+      @endif
 
-      <form method="POST" action="{{ route('admin.tickets.update', $concert) }}" class="card" x-data="{ mode: @js($config['mode']), map: @js($config['showMap']), open: @js($config['open']) }">
+      <form method="POST" action="{{ route('admin.tickets.update', $concert) }}" class="card" x-data="festivalAdmin({ type: @js(old('type', $config['type'])), mode: @js($config['mode']), map: @js($config['showMap']), open: @js($config['open']), cats: @js($catRows) })">
         @csrf
         <h3 class="tight">{{ __('Pengaturan') }}</h3>
         <label class="switch"><input type="checkbox" name="enabled" value="1" @checked($config['enabled'])><span></span> {{ __('Fitur tiket aktif') }}</label>
-        <label class="switch"><input type="checkbox" name="showMap" value="1" x-model="map" @change="if (!map) open = false" @checked($config['showMap'])><span></span> {{ __('Tampilkan denah') }}</label>
-        <label class="switch"><input type="checkbox" name="open" value="1" x-model="open" @change="if (open) map = true" @checked($config['open'])><span></span> {{ __('Pemesanan dibuka') }}</label>
-        <label class="field" x-show="map && !open" x-cloak><span>{{ __('Catatan di atas denah') }}</span><textarea name="mapNote" rows="2" maxlength="500" placeholder="{{ __('Tiket dijual di tempat') }}">{{ $config['mapNote'] }}</textarea></label>
 
-        <div class="radio-row">
-          <label><input type="radio" name="mode" value="free" x-model="mode"> {{ __('Gratis') }}</label>
-          <label><input type="radio" name="mode" value="paid" x-model="mode"> {{ __('Berbayar') }}</label>
+        <div class="field">
+          <span>{{ __('Jenis event') }}</span>
+          <div class="type-seg" role="radiogroup">
+            <label :class="{ on: type === 'seated' }"><input type="radio" name="type" value="seated" x-model="type" @disabled($hasOrders && $isFest)><b>{{ __('Konser') }}</b><small>{{ __('Pilih kursi di denah') }}</small></label>
+            <label :class="{ on: type === 'festival' }"><input type="radio" name="type" value="festival" x-model="type" @disabled($hasOrders && !$isFest)><b>{{ __('Festival') }}</b><small>{{ __('Berdiri, tanpa denah') }}</small></label>
+          </div>
+          @if ($hasOrders)<small class="muted">{{ __('Jenis event dikunci karena sudah ada pesanan aktif.') }}</small>@endif
+        </div>
+
+        <label class="switch" x-show="type === 'seated'"><input type="checkbox" name="showMap" value="1" x-model="map" @change="if (!map) open = false" @checked($config['showMap'])><span></span> {{ __('Tampilkan denah') }}</label>
+        <label class="switch"><input type="checkbox" name="open" value="1" x-model="open" @change="if (open && type === 'seated') map = true" @checked($config['open'])><span></span> {{ __('Pemesanan dibuka') }}</label>
+        <label class="switch" x-show="type === 'festival'" x-cloak><input type="checkbox" :checked="mode === 'paid'" @change="mode = $event.target.checked ? 'paid' : 'free'"><span></span> {{ __('Tiket berbayar (Midtrans)') }}</label>
+        <input type="hidden" name="mode" :value="mode" :disabled="type !== 'festival'">
+        <label class="field" x-show="type === 'seated' && map && !open" x-cloak><span>{{ __('Catatan di atas denah') }}</span><textarea name="mapNote" rows="2" maxlength="500" placeholder="{{ __('Tiket dijual di tempat') }}">{{ $config['mapNote'] }}</textarea></label>
+
+        <div class="radio-row" x-show="type === 'seated'">
+          <label><input type="radio" name="mode" value="free" x-model="mode" :disabled="type !== 'seated'"> {{ __('Gratis') }}</label>
+          <label><input type="radio" name="mode" value="paid" x-model="mode" :disabled="type !== 'seated'"> {{ __('Berbayar') }}</label>
         </div>
 
         <div x-show="mode === 'paid'" x-cloak>
@@ -80,7 +106,7 @@
             <p class="alert warn small-alert">{{ __('Midtrans mode Sandbox (uji coba). Pembayaran tidak sungguhan.') }}</p>
           @endif
           @if ($layout)
-            <div class="price-list">
+            <div class="price-list" x-show="type === 'seated'">
               @foreach ($layout['categories'] as $c)
                 <label class="field price-field">
                   <span><i class="dot" style="--c: {{ $c['color'] }}"></i>{{ $c['label'] }}</span>
@@ -102,9 +128,31 @@
         </div>
 
         <div class="grid">
-          <label class="field"><span>{{ __('Maks kursi per pesanan') }}</span><input type="number" name="maxPerOrder" min="1" max="{{ \App\Support\Ticketing::MAX_PER_ORDER }}" value="{{ $config['maxPerOrder'] }}"></label>
-          <label class="field"><span>{{ __('Teks tombol') }}</span><input name="buttonLabel" maxlength="30" value="{{ $config['buttonLabel'] }}" :placeholder="mode === 'paid' ? {{ Js::from(__('Beli tiket')) }} : {{ Js::from(__('Pesan tiket')) }}"></label>
+          <label class="field"><span x-text="type === 'festival' ? {{ Js::from(__('Maks per pesanan')) }} : {{ Js::from(__('Maks kursi per pesanan')) }}">{{ $isFest ? __('Maks per pesanan') : __('Maks kursi per pesanan') }}</span><input type="number" name="maxPerOrder" min="1" max="{{ \App\Support\Ticketing::MAX_PER_ORDER }}" value="{{ $config['maxPerOrder'] }}"></label>
+          <label class="field"><span>{{ __('Teks tombol') }}</span><input name="buttonLabel" maxlength="30" value="{{ $config['buttonLabel'] }}" :placeholder="mode === 'paid' ? {{ Js::from(__('Beli tiket')) }} : (type === 'festival' ? {{ Js::from(__('Daftar')) }} : {{ Js::from(__('Pesan tiket')) }})"></label>
         </div>
+        <div class="fest-cats" x-show="type === 'festival'" x-cloak>
+          <h3 class="tight">{{ __('Kategori tiket') }}</h3>
+          <template x-for="(c, i) in cats" :key="c.uid">
+            <div class="fest-cat">
+              <div class="fest-cat-head">
+                <b x-text="c.label || {{ Js::from(__('Kategori baru')) }}"></b>
+                <button type="button" class="icon-btn" @click="remove(i)" :disabled="c.used > 0" :title="c.used > 0 ? {{ Js::from(__('Sudah ada tiket di kategori ini')) }} : {{ Js::from(__('Hapus')) }}" aria-label="{{ __('Hapus') }}">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <input type="hidden" :name="`categories[${i}][key]`" :value="c.key">
+              <label class="field"><span>{{ __('Nama kategori') }}</span><input :name="`categories[${i}][label]`" x-model="c.label" maxlength="60" :disabled="type !== 'festival'"></label>
+              <label class="field" x-show="mode === 'paid'"><span>{{ __('Harga') }}</span><div class="rp"><em>Rp</em><input :name="`categories[${i}][price]`" x-model="c.price" inputmode="numeric" :disabled="type !== 'festival'"></div></label>
+              <label class="field"><span>{{ __('Kuota') }}</span><input type="number" min="0" :name="`categories[${i}][quota]`" x-model="c.quota" :disabled="type !== 'festival'"></label>
+              <small class="muted" x-show="c.used > 0" x-text="{{ Js::from(__(':n tiket sudah dipesan')) }}.replace(':n', c.used)"></small>
+              <label class="field"><span>{{ __('Tutup otomatis (WIB, opsional)') }}</span><input type="datetime-local" :name="`categories[${i}][closesAt]`" x-model="c.closesAt" :disabled="type !== 'festival'"></label>
+              <label class="switch"><input type="checkbox" :name="`categories[${i}][active]`" value="1" x-model="c.active" :disabled="type !== 'festival'"><span></span> {{ __('Dijual') }}</label>
+            </div>
+          </template>
+          <button type="button" class="btn small add" @click="add()">{{ __('+ Tambah kategori') }}</button>
+        </div>
+
         <label class="field"><span>{{ __('Catatan untuk pemesan') }}</span><textarea name="note" rows="3" maxlength="2000">{{ $config['note'] }}</textarea></label>
         <div class="form-actions"><button class="btn primary" type="submit">{{ __('Simpan') }}</button></div>
       </form>
@@ -113,6 +161,23 @@
     <div>
       <section class="card">
         <h3 class="tight">{{ __('Ringkasan') }}</h3>
+        @if ($isFest)
+          @if ($summary['rows'])
+          <table class="mini-table fest-sum">
+            <thead><tr><th>{{ __('Kategori') }}</th><th>{{ __('Kuota') }}</th><th>{{ __('Terjual') }}</th><th>{{ __('Sisa') }}</th><th>{{ __('Masuk') }}</th></tr></thead>
+            <tbody>
+              @foreach ($summary['rows'] as $r)
+                <tr><td>{{ $r['label'] }}</td><td>{{ number_format($r['capacity'], 0, ',', '.') }}</td><td>{{ number_format($r['sold'], 0, ',', '.') }}</td><td>{{ number_format($r['left'], 0, ',', '.') }}</td><td>{{ number_format($r['inside'], 0, ',', '.') }}</td></tr>
+              @endforeach
+              <tr class="total"><td>{{ __('Total') }}</td><td>{{ number_format($totalCap, 0, ',', '.') }}</td><td>{{ number_format($totalSold, 0, ',', '.') }}</td><td>{{ number_format(array_sum(array_column($summary['rows'], 'left')), 0, ',', '.') }}</td><td>{{ number_format($totalInside, 0, ',', '.') }}</td></tr>
+            </tbody>
+          </table>
+          @else
+            <p class="muted small">{{ __('Belum ada kategori tiket.') }}</p>
+          @endif
+          @if ($config['mode'] === 'paid' || $totalAmount > 0)<p class="muted small">{{ __('Pendapatan :amount', ['amount' => \App\Support\Ticketing::rupiah($totalAmount)]) }}</p>@endif
+          @if ($summary['pending'])<p class="muted small">{{ __(':n tiket sedang ditahan menunggu pembayaran.', ['n' => $summary['pending']]) }}</p>@endif
+        @else
         <div class="stat-row">
           <div><strong>{{ $totalSold }}</strong><span>{{ __('dari') }} {{ $totalCap }} {{ __('kursi') }}</span></div>
           <div><strong>{{ $totalInside }}</strong><span>{{ __('sudah masuk') }}</span></div>
@@ -132,9 +197,10 @@
           </table>
         @endif
         @if ($summary['pending'])<p class="muted small">{{ $summary['pending'] }} {{ __('kursi sedang ditahan menunggu pembayaran.') }}</p>@endif
+        @endif
       </section>
 
-      @if ($layout)
+      @if ($layout && !$isFest)
         <section class="card">
           <h3 class="tight">{{ __('Kursi terisi') }}</h3>
           <div class="admin-seatmap">
@@ -183,7 +249,7 @@
             <div class="order-title"><strong>{{ $o->name }}</strong><span class="status-chip s-{{ $o->status }}">{{ $o->statusLabel() }}</span></div>
             <p class="order-meta">
               <span>{{ $o->code }}</span>
-              <span>{{ __('Kursi') }} {{ $o->seatList() }}</span>
+              <span>@if ($o->isFestival()){{ $o->seatList() }}@else{{ __('Kursi') }} {{ $o->seatList() }}@endif</span>
               @if ($o->total > 0)<span>{{ \App\Support\Ticketing::rupiah($o->total) }}</span>@endif
             </p>
             <p class="order-meta faint">
@@ -200,7 +266,7 @@
                 <form method="POST" action="{{ route('admin.orders.resend', $o) }}">@csrf<button type="submit">{{ __('Kirim ulang e-tiket') }}</button></form>
               @endif
               @if (in_array($o->status, ['pending', 'paid', 'confirmed'], true))
-                <form method="POST" action="{{ route('admin.orders.cancel', $o) }}" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan :code? Kursi akan dilepas.', ['code' => $o->code]) . ($o->status === 'paid' ? ' ' . __('Pengembalian dana dilakukan manual.') : '')) }})">
+                <form method="POST" action="{{ route('admin.orders.cancel', $o) }}" onsubmit="return confirm({{ Js::from(($o->isFestival() ? __('Batalkan pesanan :code? Tiket akan dilepas.', ['code' => $o->code]) : __('Batalkan pesanan :code? Kursi akan dilepas.', ['code' => $o->code])) . ($o->status === 'paid' ? ' ' . __('Pengembalian dana dilakukan manual.') : '')) }})">
                   @csrf<button type="submit" class="danger">{{ __('Batalkan') }}</button>
                 </form>
               @endif

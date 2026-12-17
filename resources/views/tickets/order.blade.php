@@ -7,6 +7,7 @@
   $left = $order->expires_at ? max(0, (int) now()->diffInSeconds($order->expires_at, false)) : 0;
   $current = in_array($order->pay_method, $methods, true) ? $order->pay_method : $methods[0];
   $amount = \App\Support\Ticketing::rupiah($order->total);
+  $fest = $order->isFestival();
 @endphp
 @section('body')
   <div data-order-status="{{ $order->status }}">
@@ -19,7 +20,7 @@
   @if ($paying)
     <section class="tk-hold">
       <div class="tk-hold-row">
-        <span>@include('tickets.partials.icon', ['name' => 'clock']){{ __('Kursi ditahan selama') }}</span>
+        <span>@include('tickets.partials.icon', ['name' => 'clock']){{ $fest ? __('Tiket ditahan selama') : __('Kursi ditahan selama') }}</span>
         <b id="deadline" data-at="{{ $order->expires_at?->toIso8601String() }}" data-total="{{ $holdTotal }}">{{ sprintf('%d:%02d', intdiv($left, 60), $left % 60) }}</b>
       </div>
       <div class="tk-track"><i id="holdBar" style="width: {{ round($left / $holdTotal * 100, 1) }}%"></i></div>
@@ -29,7 +30,7 @@
       <summary>
         <span class="tk-ico-box">@include('tickets.partials.icon', ['name' => 'seat'])</span>
         <span class="tk-sum-main">
-          <strong>{{ __(':n kursi: :seats', ['n' => count($order->seats ?? []), 'seats' => $order->seatList()]) }}</strong>
+          <strong>{{ $fest ? __(':n tiket: :seats', ['n' => count($order->seats), 'seats' => $order->seatList()]) : __(':n kursi: :seats', ['n' => count($order->seats ?? []), 'seats' => $order->seatList()]) }}</strong>
           <span>{{ $eventTitle }}@if ($meta['date']), {{ $meta['date'] }}@endif</span>
         </span>
         <b>{{ $amount }}</b>
@@ -39,7 +40,7 @@
         <div><dt>{{ __('Kode pesanan') }}</dt><dd>{{ $order->code }}</dd></div>
         <div><dt>{{ __('Nama') }}</dt><dd>{{ $order->name }}</dd></div>
         @foreach ($order->seats ?? [] as $s)
-          <div><dt>{{ __('Kursi :seat', ['seat' => $s['seat']]) }}, {{ $s['label'] }}</dt><dd>{{ \App\Support\Ticketing::rupiah((int) $s['price']) }}</dd></div>
+          <div><dt>@if ($fest){{ $s['label'] }}@else{{ __('Kursi :seat', ['seat' => $s['seat']]) }}, {{ $s['label'] }}@endif</dt><dd>{{ \App\Support\Ticketing::rupiah((int) $s['price']) }}</dd></div>
         @endforeach
         <div><dt>{{ __('Total') }}</dt><dd>{{ $amount }}</dd></div>
       </dl>
@@ -61,7 +62,7 @@
     </div>
 
     @if ($cancellable)
-      <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel-link" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
+      <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel-link" onsubmit="return confirm({{ Js::from($fest ? __('Batalkan pesanan ini? Tiket dilepas dan kamu bisa memesan ulang.') : __('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
         @csrf
         <input type="hidden" name="t" value="{{ $order->access_token }}">
         <button type="submit">{{ __('Batalkan pesanan') }}</button>
@@ -86,22 +87,22 @@
       </div>
       <dl class="tk-dl">
         <div><dt>{{ __('Nama') }}</dt><dd>{{ $order->name }}</dd></div>
-        <div><dt>{{ __('Kursi') }}</dt><dd>{{ $order->seatList() }}</dd></div>
+        <div><dt>{{ $fest ? __('Tiket') : __('Kursi') }}</dt><dd>{{ $order->seatList() }}</dd></div>
         @if ($order->total > 0)<div><dt>{{ __('Total') }}</dt><dd>{{ $amount }}</dd></div>@endif
       </dl>
 
       @if ($order->status === 'expired')
-        <p>{{ __('Waktu pembayaran habis dan kursi sudah dilepas.') }}</p>
+        <p>{{ $fest ? __('Waktu pembayaran habis dan tiket sudah dilepas.') : __('Waktu pembayaran habis dan kursi sudah dilepas.') }}</p>
         <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
       @elseif ($order->status === 'cancelled')
         <p>{{ __('Pesanan ini dibatalkan.') }}</p>
         <a class="tk-btn wide" href="{{ route('tickets.show') }}">{{ __('Pesan lagi') }}</a>
       @elseif ($order->status === 'refund')
-        <p>{{ __('Pembayaran diterima, tetapi kursi sudah tidak tersedia. Panitia akan menghubungi kamu untuk pengembalian dana.') }}</p>
+        <p>{{ $fest ? __('Pembayaran diterima, tetapi kuota tiket sudah habis. Panitia akan menghubungi kamu untuk pengembalian dana.') : __('Pembayaran diterima, tetapi kursi sudah tidak tersedia. Panitia akan menghubungi kamu untuk pengembalian dana.') }}</p>
       @endif
 
       @if ($cancellable)
-        <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel" onsubmit="return confirm({{ Js::from(__('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
+        <form method="POST" action="{{ route('tickets.cancel', $order->code) }}" class="tk-cancel" onsubmit="return confirm({{ Js::from($fest ? __('Batalkan pesanan ini? Tiket dilepas dan kamu bisa memesan ulang.') : __('Batalkan pesanan ini? Kursi dilepas dan kamu bisa memilih ulang.')) }})">
           @csrf
           <input type="hidden" name="t" value="{{ $order->access_token }}">
           <button class="tk-btn ghost wide" type="submit">{{ __('Batalkan pesanan') }}</button>
@@ -110,16 +111,22 @@
     </section>
 
     @if ($order->isValid())
-      <p class="tk-muted tk-center">{{ __('Tunjukkan QR saat masuk. Satu QR untuk satu kursi.') }}</p>
+      <p class="tk-muted tk-center">{{ $fest ? __('Tunjukkan QR saat masuk. Satu QR untuk satu orang.') : __('Tunjukkan QR saat masuk. Satu QR untuk satu kursi.') }}</p>
       <div class="tk-tickets">
         @foreach ($tickets as $t)
           @php $cat = collect($order->seats)->firstWhere('seat', $t->seat); @endphp
           <article class="tk-ticket">
             <div class="tk-qr">{!! \App\Support\QrCode::svg($t->ticket_code, '#111111', '#ffffff', 2) !!}</div>
             <div class="tk-ticket-info">
+              @if ($fest)
+              <span class="tk-muted small">{{ __('Tiket :i dari :n', ['i' => $loop->iteration, 'n' => $loop->count]) }}</span>
+              <strong class="tk-seat">{{ $cat['label'] ?? $t->category }}</strong>
+              <span>{{ __('Festival, berdiri') }}</span>
+              @else
               <span class="tk-muted small">{{ __('Kursi') }}</span>
               <strong class="tk-seat">{{ $t->seat }}</strong>
               <span>{{ $cat['label'] ?? $t->category }}</span>
+              @endif
               <code>{{ $t->ticket_code }}</code>
               @if ($t->checked_in_at)<span class="tk-status s-confirmed">{{ __('Sudah masuk') }}</span>@endif
             </div>

@@ -13,7 +13,7 @@ class Lang
             'Sesi :n: :title', 'Sesi :n',
         ],
         'ticket' => [
-            'Belum ada kursi', 'Maksimal :n kursi', ':n kursi: :seats', 'Gratis', 'Memproses',
+            'Belum ada kursi', 'Maksimal :n kursi', ':n kursi: :seats', 'Gratis', 'Memproses', 'Belum ada tiket', ':n tiket',
             'Bayar :amount dengan :method', 'Pilih cara bayar', 'Pembayaran sedang bermasalah. Coba lagi beberapa saat lagi.',
             'Gagal terhubung, cek koneksi internet.', 'Halaman sudah terlalu lama dibuka. Muat ulang halaman lalu coba lagi.',
         ],

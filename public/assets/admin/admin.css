@@ -650,3 +650,22 @@ h3.tight { margin: 0 0 10px; }
 .rsvp-no { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
 .rsvp-none { background: var(--surface-2); color: var(--muted); }
 main.page.has-savebar { padding-bottom: 104px; }
+.type-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.type-seg label { display: grid; gap: 2px; text-align: center; padding: 10px 8px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.type-seg label.on { border-color: var(--accent); background: var(--accent-soft); }
+.type-seg label:has(input:disabled):not(.on) { opacity: .45; cursor: not-allowed; }
+.type-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.type-seg small { color: var(--muted); font-size: 12px; }
+.fest-cats { display: grid; gap: 12px; margin: 6px 0 14px; }
+.fest-cat { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+.fest-cat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fest-cat-head b { overflow-wrap: anywhere; }
+.fest-cat .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+.fest-cats .btn.add { justify-self: start; }
+.fest-sum th, .fest-sum td { text-align: right; }
+.fest-sum th:first-child, .fest-sum td:first-child { text-align: left; }
+.fest-sum tr.total td { font-weight: 700; }
+.fest-cat .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.fest-cat .icon-btn svg { width: 16px; height: 16px; }
+.fest-sum th { font-weight: 500; color: var(--muted); font-size: 13px; padding-bottom: 6px; }
+.fest-sum th + th, .fest-sum td + td { padding-left: 10px; }

@@ -25,7 +25,9 @@ class TemplateEvents extends Command
                 $this->error("Template rusak: {$key}");
                 continue;
             }
-            Concert::create(['name' => $name, 'data' => Concert::withIdentity($data), 'is_live' => false]);
+            $event = Concert::create(['name' => $name, 'data' => Concert::withIdentity($data), 'is_live' => false]);
+            $tickets = ConcertDefaults::templateTickets($key);
+            if ($tickets) $event->forceFill(['tickets' => $tickets])->save();
             $this->info("Dibuat: {$name}");
         }
         return self::SUCCESS;

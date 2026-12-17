@@ -17,6 +17,7 @@ class ThemePresetsTest extends TestCase
         'natal-lonceng', 'natal-salju', 'natal-betlehem', 'lebaran-ketupat', 'lebaran-geometri', 'lebaran-bulan',
         'paskah-lili', 'paskah-kupu', 'paskah-fajar', 'merdeka-pita', 'merdeka-parang', 'merdeka-garuda',
         'jepang-fuji', 'jepang-kipas', 'jepang-tsuru', 'imlek-koin', 'imlek-petasan', 'imlek-simpul',
+        'festival-neon', 'festival-pastel', 'festival-retro', 'festival-panggung',
     ];
 
     public function test_empat_tema_bawaan_per_acara(): void
@@ -26,7 +27,7 @@ class ThemePresetsTest extends TestCase
         foreach ($groups as $label => $ids) {
             $this->assertCount($label === 'Natal' ? 5 : 4, $ids, $label);
         }
-        $this->assertCount(25, ConcertDefaults::THEME_PRESETS);
+        $this->assertCount(29, ConcertDefaults::THEME_PRESETS);
     }
 
     public function test_tema_baru_punya_ornamen_lengkap_dan_berbeda(): void
