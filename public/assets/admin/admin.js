@@ -177,7 +177,7 @@ window.concertAdmin = function () {
       return {
         rules: t("Tata Tertib"), program: t("Program"), about: t("Tentang Karya"), songs: t("Lagu & Makna"),
         composer: t("Komposer"), choir: t("Profil Choir"), conductor: t("Konduktor"), soloists: t("Solois"),
-        members: t("Anggota Choir"), accompanists: t("Pengiring"),
+        members: t("Anggota Choir"), accompanists: t("Pengiring"), officials: t("Official"),
       }[k] || k;
     },
     optKeys(s) { return Object.keys(s.options || {}).filter((k) => k !== "_k"); },
@@ -190,7 +190,7 @@ window.concertAdmin = function () {
       }[name] || name;
     },
     nameTitled(k) { return ["composer", "choir", "conductor"].includes(k); },
-    autoEyebrow(k) { return ["program", "songs", "soloists", "members", "accompanists"].includes(k); },
+    autoEyebrow(k) { return ["program", "songs", "soloists", "members", "accompanists", "officials"].includes(k); },
 
     applyPreset(p, id) {
       if (!p) return;

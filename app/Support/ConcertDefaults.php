@@ -6,7 +6,7 @@ class ConcertDefaults
 {
     public const SECTION_KEYS = [
         'rules', 'program', 'about', 'songs', 'composer', 'choir',
-        'conductor', 'soloists', 'members', 'accompanists',
+        'conductor', 'soloists', 'members', 'accompanists', 'officials',
     ];
 
     public const NAME_TITLED = ['composer', 'choir', 'conductor'];
@@ -327,6 +327,7 @@ class ConcertDefaults
         'soloists'     => ['showPhoto' => true, 'showBio' => true],
         'members'      => ['showPhotos' => true, 'showCount' => true],
         'accompanists' => ['showPhotos' => true, 'showCount' => true],
+        'officials'    => ['showPhotos' => true, 'showCount' => true],
     ];
 
     public const HERO_OPTIONS = ['showCountdown' => true, 'showFacts' => true, 'showButtons' => true];
@@ -345,6 +346,7 @@ class ConcertDefaults
             ['key' => 'soloists',     'visible' => true, 'navLabel' => 'Solois',        'eyebrow' => '', 'title' => 'Para', 'titleAccent' => 'Solois'],
             ['key' => 'members',      'visible' => true, 'navLabel' => 'Anggota',       'eyebrow' => '', 'title' => 'Anggota', 'titleAccent' => 'Choir'],
             ['key' => 'accompanists', 'visible' => true, 'navLabel' => 'Pengiring',     'eyebrow' => '', 'title' => 'Para', 'titleAccent' => 'Pengiring'],
+            ['key' => 'officials',    'visible' => true, 'navLabel' => 'Official',      'eyebrow' => '', 'title' => 'Tim', 'titleAccent' => 'Official'],
         ];
         return array_map(fn ($sec) => $sec + ['options' => self::SECTION_OPTIONS[$sec['key']]], $rows);
     }
@@ -370,6 +372,7 @@ class ConcertDefaults
             'soloists' => [],
             'members' => [],
             'accompanists' => [],
+            'officials' => [],
             'footer' => ['greeting' => '', 'copyright' => '', 'socials' => [], 'contacts' => [], 'sponsors' => []] + self::FOOTER_OPTIONS,
         ];
     }
@@ -484,6 +487,7 @@ class ConcertDefaults
         };
         $d['members'] = self::list($in['members'] ?? [], $roster);
         $d['accompanists'] = self::list($in['accompanists'] ?? [], $roster);
+        $d['officials'] = self::list($in['officials'] ?? [], $roster);
 
         $f = self::arr($in['footer'] ?? null);
         $d['footer'] = [

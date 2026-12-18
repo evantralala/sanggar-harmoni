@@ -68,6 +68,8 @@ class Ticketing
             'open' => ($festival || $showMap) && (bool) ($t['open'] ?? false),
             'categories' => self::festivalCategories($t['categories'] ?? []),
             'mapNote' => trim(mb_substr(strip_tags((string) ($t['mapNote'] ?? '')), 0, 500)),
+            'mapInfo' => trim(mb_substr(strip_tags((string) ($t['mapInfo'] ?? '')), 0, 500)),
+            'mapInfoPos' => ($t['mapInfoPos'] ?? 'bottom') === 'top' ? 'top' : 'bottom',
             'venueId' => isset($t['venueId']) ? (int) $t['venueId'] : null,
             'venueName' => mb_substr((string) ($t['venueName'] ?? ''), 0, 120),
             'layout' => $layout,

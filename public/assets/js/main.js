@@ -79,6 +79,7 @@
       soloists: list((data.soloists || []).map((s) => s.role).filter(Boolean)),
       members: (data.members || []).length && opt("members", "showCount") ? t(":n penyanyi dalam :m kelompok suara", { n: people(data.members), m: data.members.length }) : "",
       accompanists: (data.accompanists || []).length && opt("accompanists", "showCount") ? t(":n pemusik", { n: people(data.accompanists) }) : "",
+      officials: (data.officials || []).length && opt("officials", "showCount") ? t(":n orang", { n: people(data.officials) }) : "",
     };
     document.querySelectorAll(".eyebrow[data-auto]").forEach((el) => {
       const key = el.dataset.auto;
@@ -278,18 +279,19 @@
   }
 
   const initials = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
-  const memberGroup = (g, showPhotos) => {
+  const memberGroup = (g, showPhotos, hideEmpty) => {
     const people = g.people || [];
+    const head = hideEmpty && !String(g.group || "").trim() ? "" : `<h3>${esc(g.group)} <small>${esc(t(":n orang", { n: people.length }))}</small></h3>`;
     if (!showPhotos) {
       return `
         <div class="m-group plain-names">
-          <h3>${esc(g.group)} <small>${esc(t(":n orang", { n: people.length }))}</small></h3>
+          ${head}
           <ul class="plain">${people.map((p) => `<li>${esc(p.name)}${p.leader ? ` <span class="star" aria-label="${esc(t("pemimpin"))}">*</span>` : ""}${notes(p)}</li>`).join("")}</ul>
         </div>`;
     }
     return `
       <div class="m-group">
-        <h3>${esc(g.group)} <small>${esc(t(":n orang", { n: people.length }))}</small></h3>
+        ${head}
         <ul class="m-grid">
           ${people.map((p) => `
             <li class="m-card${p.leader ? " is-lead" : ""}">
@@ -304,12 +306,12 @@
   };
 
   function renderRosters() {
-    ["members", "accompanists"].forEach((key) => {
-      const box = $(key === "members" ? "memberList" : "accompList");
+    ["members", "accompanists", "officials"].forEach((key) => {
+      const box = $({ members: "memberList", accompanists: "accompList", officials: "officialList" }[key]);
       if (!box) return;
       const showPhotos = opt(key, "showPhotos");
       box.classList.toggle("names-only", !showPhotos);
-      box.innerHTML = (data[key] || []).map((g) => memberGroup(g, showPhotos)).join("");
+      box.innerHTML = (data[key] || []).map((g) => memberGroup(g, showPhotos, key === "officials")).join("");
     });
   }
 

@@ -13,6 +13,7 @@
     <h2>{{ __('Denah kursi') }}</h2>
     <p class="tk-muted">{{ __('Pemesanan online belum dibuka.') }}</p>
     @if ($config['mapNote'])<div class="tk-note tk-map-note">{!! nl2br(e($config['mapNote'])) !!}</div>@endif
+    @if ($config['mapInfo'] && $config['mapInfoPos'] === 'top')<div class="tk-note tk-map-note">{!! nl2br(e($config['mapInfo'])) !!}</div>@endif
     <ul class="legend">
       @foreach ($layout['categories'] as $c)
         @if (($counts[$c['key']] ?? 0) > 0)
@@ -23,6 +24,7 @@
       <li><i class="is-taken"></i><span>{{ __('Sudah dipesan') }}</span></li>
     </ul>
     @include('tickets.partials.seatmap', ['readonly' => true])
+    @if ($config['mapInfo'] && $config['mapInfoPos'] === 'bottom')<div class="tk-note tk-map-note below">{!! nl2br(e($config['mapInfo'])) !!}</div>@endif
   </section>
 
   <a class="tk-btn ghost wide" href="{{ route('home') }}">{{ __('Kembali ke halaman acara') }}</a>

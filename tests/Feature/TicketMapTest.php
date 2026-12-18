@@ -188,4 +188,26 @@ class TicketMapTest extends TestCase
         $concert->forceFill(['tickets' => array_merge($concert->tickets, ['showMap' => false])])->save();
         $this->get(route('admin.preview', $concert))->assertDontSee('Lihat denah');
     }
+
+    public function test_keterangan_denah_di_bawah_atau_atas(): void
+    {
+        $concert = $this->liveEvent(['mapInfo' => 'Yang tidak dapat kursi berdiri.']);
+        $this->assertSame('bottom', $concert->ticketConfig()['mapInfoPos']);
+        $html = $this->get('/tiket')->assertOk()->assertSee('Yang tidak dapat kursi berdiri.')->getContent();
+        $this->assertGreaterThan(strpos($html, 'data-seat='), strpos($html, 'tk-map-note below'));
+
+        $concert->forceFill(['tickets' => array_merge($concert->tickets, ['mapInfoPos' => 'top', 'open' => false, 'mapNote' => 'Tiket di tempat'])])->save();
+        $html = $this->get('/tiket')->assertOk()->assertSee('Tiket di tempat')->assertSee('Yang tidak dapat kursi berdiri.')->getContent();
+        $this->assertLessThan(strpos($html, 'data-seat='), strpos($html, 'Yang tidak dapat kursi berdiri.'));
+        $this->assertStringNotContainsString('tk-map-note below', $html);
+
+        $this->actingAs($this->admin());
+        $this->post(route('admin.tickets.update', $concert), [
+            'enabled' => '1', 'showMap' => '1', 'mode' => 'free', 'maxPerOrder' => 3,
+            'mapNote' => 'Catatan lama', 'mapInfo' => 'Berdiri di belakang', 'mapInfoPos' => 'bottom',
+        ])->assertSessionHasNoErrors();
+        $config = $concert->fresh()->ticketConfig();
+        $this->assertSame(['Catatan lama', 'Berdiri di belakang', 'bottom'], [$config['mapNote'], $config['mapInfo'], $config['mapInfoPos']]);
+        $this->get(route('admin.tickets', $concert))->assertSee('Keterangan denah')->assertSee('Di bawah denah');
+    }
 }

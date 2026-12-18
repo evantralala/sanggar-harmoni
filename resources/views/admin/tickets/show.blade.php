@@ -93,6 +93,14 @@
         <label class="switch" x-show="type === 'festival'" x-cloak><input type="checkbox" :checked="mode === 'paid'" @change="mode = $event.target.checked ? 'paid' : 'free'"><span></span> {{ __('Tiket berbayar (Midtrans)') }}</label>
         <input type="hidden" name="mode" :value="mode" :disabled="type !== 'festival'">
         <label class="field" x-show="type === 'seated' && map && !open" x-cloak><span>{{ __('Catatan di atas denah') }}</span><textarea name="mapNote" rows="2" maxlength="500" placeholder="{{ __('Tiket dijual di tempat') }}">{{ $config['mapNote'] }}</textarea></label>
+        <div class="field" x-show="type === 'seated' && map" x-cloak>
+          <span>{{ __('Keterangan denah') }}</span>
+          <textarea name="mapInfo" rows="2" maxlength="500" placeholder="{{ __('Penonton yang tidak mendapat kursi tetap bisa menonton sambil berdiri.') }}">{{ $config['mapInfo'] }}</textarea>
+          <div class="radio-row">
+            <label><input type="radio" name="mapInfoPos" value="top" @checked($config['mapInfoPos'] === 'top')> {{ __('Di atas denah') }}</label>
+            <label><input type="radio" name="mapInfoPos" value="bottom" @checked($config['mapInfoPos'] === 'bottom')> {{ __('Di bawah denah') }}</label>
+          </div>
+        </div>
 
         <div class="radio-row" x-show="type === 'seated'">
           <label><input type="radio" name="mode" value="free" x-model="mode" :disabled="type !== 'seated'"> {{ __('Gratis') }}</label>

@@ -6,7 +6,7 @@
     'acara' => 'Info acara', 'tampilan' => 'Tema & warna', 'hero' => 'Video & poster', 'urutan' => 'Urutan section',
     'tertib' => 'Tata tertib', 'program' => 'Program', 'tentang' => 'Tentang karya', 'lagu' => 'Lagu & makna',
     'komposer' => 'Komposer', 'choir' => 'Profil choir', 'konduktor' => 'Konduktor', 'solois' => 'Solois',
-    'anggota' => 'Anggota choir', 'pengiring' => 'Pengiring', 'footer' => 'Footer & sponsor', 'riwayat' => 'Riwayat',
+    'anggota' => 'Anggota choir', 'pengiring' => 'Pengiring', 'official' => 'Official', 'footer' => 'Footer & sponsor', 'riwayat' => 'Riwayat',
   ];
   $tabs = array_map(fn ($l) => __($l), $tabs);
   $glyphs = [];
@@ -442,6 +442,7 @@
     @foreach ([
       'anggota' => ['data.members', 'Anggota choir', 'Nama suara (mis. Sopran)', 'pemimpin suara', 'anggota'],
       'pengiring' => ['data.accompanists', 'Pengiring', 'Instrumen (mis. Violin I)', 'leader / concert master', 'pemusik'],
+      'official' => ['data.officials', 'Official', 'Nama kelompok (boleh kosong)', 'ketua', 'orang'],
     ] as $tabId => [$list, $title, $groupLabel, $starLabel, $person])
       <section x-show="tab === '{{ $tabId }}'">
         <h2><em>{{ __($title) }}</em></h2>

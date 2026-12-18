@@ -22,6 +22,7 @@
     <section class="tk-card">
       <h2>{{ __('Pilih kursi') }}</h2>
       <p class="tk-muted">{{ __('Maksimal :n kursi per pesanan.', ['n' => $config['maxPerOrder']]) }}</p>
+      @if ($config['mapInfo'] && $config['mapInfoPos'] === 'top')<div class="tk-note tk-map-note">{!! nl2br(e($config['mapInfo'])) !!}</div>@endif
       <ul class="legend">
         @foreach ($layout['categories'] as $c)
           @if (($counts[$c['key']] ?? 0) > 0)
@@ -32,6 +33,7 @@
         <li><i class="is-taken"></i><span>{{ __('Sudah dipesan') }}</span></li>
       </ul>
       @include('tickets.partials.seatmap', ['mapId' => 'seatMap'])
+      @if ($config['mapInfo'] && $config['mapInfoPos'] === 'bottom')<div class="tk-note tk-map-note below">{!! nl2br(e($config['mapInfo'])) !!}</div>@endif
     </section>
 
     <section class="tk-card" id="buyer">
