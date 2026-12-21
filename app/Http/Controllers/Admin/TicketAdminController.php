@@ -22,6 +22,7 @@ class TicketAdminController extends Controller
         $status = (string) $request->query('status', '');
         $search = trim((string) $request->query('q', ''));
         $orders = $concert->orders()
+            ->where('mode', '!=', 'invite')
             ->when($status !== '', fn ($q) => $q->where('status', $status))
             ->when($search !== '', function ($q) use ($search) {
                 $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $search) . '%';
@@ -148,8 +149,9 @@ class TicketAdminController extends Controller
         }
 
         $count = DB::transaction(function () use ($concert) {
-            OrderSeat::query()->where('concert_id', $concert->id)->delete();
-            return Order::query()->where('concert_id', $concert->id)->delete();
+            $ids = Order::query()->where('concert_id', $concert->id)->where('mode', '!=', 'invite')->pluck('id');
+            OrderSeat::query()->whereIn('order_id', $ids)->delete();
+            return Order::query()->whereIn('id', $ids)->delete();
         });
 
         return back()->with('status', __(':n pesanan dihapus.', ['n' => $count]));
@@ -269,24 +271,33 @@ class TicketAdminController extends Controller
         }
 
         $fest = $ticket->order->isFestival();
+        $invite = $ticket->order->isInvite();
         $base = [
-            'seat' => $fest ? '' : $ticket->seat,
-            'category' => Ticketing::categoryLabel($concert, $ticket->category),
+            'seat' => $fest || ($invite && $ticket->seat === $ticket->ticket_code) ? '' : $ticket->seat,
+            'category' => $invite ? '' : Ticketing::categoryLabel($concert, $ticket->category),
             'name' => $ticket->order->name,
             'code' => $ticket->ticket_code,
         ];
+        $extra = '';
+        if ($invite) {
+            $ids = OrderSeat::query()->where('order_id', $ticket->order_id)->orderBy('id')->pluck('id')->all();
+            $extra = __('Tamu undangan, :i dari :n', ['i' => array_search($ticket->id, $ids) + 1, 'n' => count($ids)]);
+            if ($base['seat'] === '') $extra .= ', ' . __('kursi belum diatur');
+        }
 
-        if ($ticket->checked_in_at) {
+        $won = !$ticket->checked_in_at && OrderSeat::query()->whereKey($ticket->id)->whereNull('checked_in_at')->update(['checked_in_at' => now()]) === 1;
+
+        if (!$won) {
+            $at = OrderSeat::query()->whereKey($ticket->id)->value('checked_in_at');
+            $at = $at ? \Illuminate\Support\Carbon::parse($at)->timezone(config('app.timezone'))->format('H.i') : '';
             return response()->json($base + [
                 'ok' => false,
                 'title' => __('Sudah masuk'),
-                'detail' => __('Dipakai pukul :time', ['time' => $ticket->checked_in_at->timezone(config('app.timezone'))->format('H.i')]),
+                'detail' => trim(__('Dipakai pukul :time', ['time' => $at]) . ($extra !== '' ? '. ' . $extra : '')),
             ]);
         }
 
-        $ticket->forceFill(['checked_in_at' => now()])->save();
-
-        return response()->json($base + ['ok' => true, 'title' => __('Silakan masuk'), 'detail' => '']);
+        return response()->json($base + ['ok' => true, 'title' => __('Silakan masuk'), 'detail' => $extra]);
     }
 
     private function hasActiveOrders(Concert $concert): bool

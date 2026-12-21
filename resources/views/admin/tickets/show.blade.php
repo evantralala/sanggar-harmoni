@@ -325,7 +325,7 @@
     });
   </script>
 
-  @php $orderCount = $concert->orders()->count(); @endphp
+  @php $orderCount = $concert->orders()->where('mode', '!=', 'invite')->count(); @endphp
   <section class="card danger-card">
     <h3 class="tight">{{ __('Hapus pesanan') }}</h3>
     <p class="muted small">{{ __('Menghapus semua pesanan event ini. E-tiket jadi tidak berlaku dan kursi kosong lagi. Tidak bisa dibatalkan.') }}</p>

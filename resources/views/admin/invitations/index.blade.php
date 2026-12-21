@@ -183,17 +183,17 @@
     <section class="card" id="rsvp">
       <h3 class="tight">{{ __('Konfirmasi kehadiran') }}</h3>
       <label class="switch"><input type="checkbox" name="rsvp" value="1" @checked($rsvpOn)><span></span> {{ __('Tamu bisa konfirmasi hadir') }}</label>
-      <label class="field"><span>{{ __('Maks orang per undangan') }}</span><input type="number" name="rsvpMax" min="1" max="{{ \App\Support\Invitations::RSVP_MAX }}" value="{{ old('rsvpMax', $settings['rsvpMax']) }}" class="num-sm"></label>
-      <p class="muted small">{{ __('Terbuka sampai hari acara.') }}</p>
+      <p class="muted small">{{ __('Jumlah orang diatur per tamu di Tambah tamu. Terbuka sampai hari acara.') }}</p>
     </section>
 
     <section class="card" id="tamu-baru" x-data="guestRows(@js($nameBoot))">
       <h3 class="tight">{{ __('Tambah tamu') }}</h3>
-      <p class="muted small">{{ __('Tempel daftar nama, satu nama per baris.') }}</p>
+      <p class="muted small">{{ __('Tempel daftar nama, satu nama per baris. Isi jumlah orang tiap tamu.') }}</p>
       <div class="inv-rows">
         <template x-for="(row, i) in rows" :key="row.k">
-          <div class="inv-row">
+          <div class="inv-row with-slot">
             <input name="names[]" maxlength="120" x-model="row.v" placeholder="{{ __('Nama tamu') }}" @paste="paste($event, i); dirty = true" @keydown.enter.prevent="add(i)" aria-label="{{ __('Nama tamu') }}">
+            <label class="slot"><input type="number" name="slots[]" min="1" max="{{ \App\Support\Invitations::RSVP_MAX }}" x-model="row.s" inputmode="numeric" aria-label="{{ __('Jumlah orang') }}"><small>{{ __('orang') }}</small></label>
             <button class="icon" type="button" @click="remove(i); dirty = true" aria-label="{{ __('Hapus baris') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
           </div>
         </template>
@@ -260,8 +260,19 @@
                 {{ __('Belum dibuka') }}
               @endif
             </small>
-            @if ($settings['rsvp'] || $g->rsvp !== null)<span class="rsvp-chip rsvp-{{ $g->rsvp ?? 'none' }}">{{ $g->rsvpLabel() }}</span>@endif
+            @if ($settings['rsvp'] || $g->rsvp !== null)<span class="rsvp-chip rsvp-{{ $g->rsvp ?? 'none' }}">{{ $g->statusLabel() }}</span>@endif
+            @php $si = $seatInfo[$g->id] ?? null; $canSeat = $seated && $g->rsvp === 'yes' && $si; @endphp
+            @if ($canSeat)
+              @if (count($si['seats']) >= $si['count'])
+                <span class="seat-chip ok">{{ __('Kursi :seats', ['seats' => implode(', ', $si['seats'])]) }}</span>
+              @elseif ($si['seats'])
+                <span class="seat-chip warn">{{ __('Kursi :seats, :n belum diatur', ['seats' => implode(', ', $si['seats']), 'n' => $si['count'] - count($si['seats'])]) }}</span>
+              @else
+                <span class="seat-chip warn">{{ __('Kursi belum diatur') }}</span>
+              @endif
+            @endif
             <div class="guest-acts">
+              @if ($canSeat)<a class="btn small" href="{{ route('admin.invitations.seats', $g) }}">{{ __('Atur kursi') }}</a>@endif
               <button class="btn small ghost" type="button" data-copy="{{ $g->url() }}">{{ __('Salin link') }}</button>
               <a class="btn small ghost" href="{{ \App\Support\Invitations::whatsapp($g, $view, $event) }}" target="_blank" rel="noopener">{{ __('WhatsApp') }}</a>
             </div>
@@ -272,7 +283,8 @@
               <form method="POST" action="{{ route('admin.invitations.update', $g) }}" class="more-edit">
                 @csrf
                 <input name="name" value="{{ $g->name }}" maxlength="120" required aria-label="{{ __('Nama tamu') }}">
-                <button type="submit">{{ __('Simpan nama') }}</button>
+                <label class="slot"><input type="number" name="slots" value="{{ $g->slots }}" min="1" max="{{ \App\Support\Invitations::RSVP_MAX }}" aria-label="{{ __('Jumlah orang') }}"><small>{{ __('orang') }}</small></label>
+                <button type="submit">{{ __('Simpan') }}</button>
               </form>
               <form method="POST" action="{{ route('admin.invitations.destroy', $g) }}" onsubmit="return confirm({{ Js::from(__('Hapus tamu :name? Link undangannya tidak bisa dibuka lagi.', ['name' => $g->name])) }})">
                 @csrf<button type="submit" class="danger">{{ __('Hapus') }}</button>

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Order extends Model
 {
     protected $fillable = [
-        'concert_id', 'code', 'access_token', 'name', 'email', 'phone', 'mode', 'status', 'total',
+        'concert_id', 'invitation_id', 'code', 'access_token', 'name', 'email', 'phone', 'mode', 'status', 'total',
         'seats', 'expires_at', 'paid_at', 'payment_type', 'pay_method', 'pay_attempt', 'gateway_ref', 'snap_token', 'gateway_status',
     ];
 
@@ -42,6 +42,11 @@ class Order extends Model
     public function statusLabel(): string
     {
         return __(Ticketing::STATUS_LABELS[$this->status] ?? $this->status);
+    }
+
+    public function isInvite(): bool
+    {
+        return $this->mode === 'invite';
     }
 
     public function isDeletable(): bool

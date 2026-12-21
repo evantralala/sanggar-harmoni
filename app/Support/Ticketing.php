@@ -538,7 +538,7 @@ class Ticketing
         return ['rows' => $rows, 'pending' => $pending];
     }
 
-    private static function uniqueCode(): string
+    public static function uniqueCode(): string
     {
         do {
             $code = 'TKT-' . self::randomCode(8);
@@ -546,7 +546,7 @@ class Ticketing
         return $code;
     }
 
-    private static function uniqueTicketCode(): string
+    public static function uniqueTicketCode(): string
     {
         do {
             $code = self::randomCode(10);

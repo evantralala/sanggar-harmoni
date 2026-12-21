@@ -119,6 +119,25 @@
               <h3>{{ __('Terima kasih!') }}</h3>
               <p class="rsvp-sub">{{ $guest->rsvp === 'yes' ? ($guest->rsvp_count === 1 ? __('Kehadiran untuk 1 orang sudah tercatat.') : __('Kehadiran untuk :n orang sudah tercatat.', ['n' => $guest->rsvp_count])) : __('Kabar tidak hadir sudah tercatat.') }}</p>
               @if ($rsvpOpen)<a class="rsvp-link" href="{{ route('invitations.show', ['slug' => $guest->slug, 'ubah' => 1]) }}#rsvp">{{ __('Ubah jawaban') }}</a>@endif
+              @if ($tickets->isNotEmpty())
+                <div class="inv-qr">
+                  <h4>{{ __('Tiket masuk') }}</h4>
+                  <p class="hint">{{ __('Tunjukkan QR di pintu masuk. Satu QR untuk satu orang.') }}</p>
+                  <div class="qr-list">
+                    @foreach ($tickets as $t)
+                      @php $assigned = \App\Support\InviteTickets::isAssigned($t); $png = route('invitations.qr', [$guest->slug, $t->ticket_code]); @endphp
+                      <div class="qr-card">
+                        <div class="who">{{ __('Tamu :i dari :n', ['i' => $loop->iteration, 'n' => $loop->count]) }}</div>
+                        {!! \App\Support\QrCode::svg($t->ticket_code, '#111111', '#ffffff', 2) !!}
+                        @if ($assigned)<div class="seatl">{{ __('Kursi :seat', ['seat' => $t->seat]) }}</div>@else<div class="seatl wait">{{ __('Kursi menyusul') }}</div>@endif
+                        <code>{{ $t->ticket_code }}</code>
+                        <a class="qr-one" href="{{ $png }}" download data-qr-png>{{ __('Unduh QR') }}</a>
+                      </div>
+                    @endforeach
+                  </div>
+                  @if ($tickets->count() > 1)<button type="button" class="qr-dl" id="qrAll">{{ __('Unduh semua QR') }}</button>@endif
+                </div>
+              @endif
             </div>
           @else
             <form method="POST" action="{{ route('invitations.rsvp', $guest->slug) }}">
@@ -160,5 +179,13 @@
     @endif
     <p class="copy">{{ __('Undangan ini khusus untuk :name.', ['name' => $guest->name]) }}</p>
   </footer>
+@if ($tickets->count() > 1)
+<script>
+  document.getElementById('qrAll').addEventListener('click', function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-qr-png]'));
+    links.forEach(function (a, i) { setTimeout(function () { a.click(); }, i * 700); });
+  });
+</script>
+@endif
 </body>
 </html>

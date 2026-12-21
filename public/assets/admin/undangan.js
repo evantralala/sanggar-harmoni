@@ -34,7 +34,7 @@
   });
 
   let seq = 0;
-  const row = (v = "") => ({ k: "r" + seq++, v });
+  const row = (v = "", s = 2) => ({ k: "r" + seq++, v, s });
 
   window.guestRows = function (initial) {
     const start = (initial || []).map((v) => row(v));
@@ -42,7 +42,7 @@
       rows: start.length ? start : [row()],
       add(i) {
         const at = i === undefined ? this.rows.length : i + 1;
-        this.rows.splice(at, 0, row());
+        this.rows.splice(at, 0, row("", (this.rows[at - 1] || {}).s || 2));
         this.$nextTick(() => setTimeout(() => {
           const inputs = this.$root.querySelectorAll(".inv-row input");
           if (inputs[at]) inputs[at].focus();
@@ -59,8 +59,9 @@
         const names = text.split(/\r\n|\r|\n/).map((s) => s.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, "").trim()).filter(Boolean);
         if (!names.length) return;
         const current = this.rows[i].v.trim();
-        const first = current ? [row(current)] : [];
-        this.rows.splice(i, 1, ...first, ...names.map((n) => row(n)));
+        const s = this.rows[i].s || 2;
+        const first = current ? [row(current, s)] : [];
+        this.rows.splice(i, 1, ...first, ...names.map((n) => row(n, s)));
       },
     };
   };

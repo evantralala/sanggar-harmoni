@@ -52,7 +52,6 @@ class InvitationTest extends TestCase
             'theme' => $set['theme'] ?? '',
             'details' => $set['details'] ?? Invitations::eventDetails($concert->publishedContent()),
             'rundown' => $set['rundown'],
-            'rsvpMax' => $set['rsvpMax'],
             'names' => [''],
         ];
         if ($set['rsvp']) $base['rsvp'] = '1';
@@ -396,7 +395,7 @@ class InvitationTest extends TestCase
 
         $admin = $this->admin();
         $this->actingAs($admin);
-        $form = $this->form($concert, ['rsvpMax' => 1]);
+        $form = $this->form($concert);
         unset($form['rsvp']);
         $this->post(route('admin.invitations.save', $concert), $form)->assertRedirect(route('admin.invitations', $concert));
         $this->assertFalse(Invitations::settings($concert->fresh())['rsvp']);
@@ -404,9 +403,8 @@ class InvitationTest extends TestCase
         $this->get('/u/dina')->assertDontSee('Konfirmasi kehadiran');
 
         $this->actingAs($admin);
-        $this->save($concert, ['rsvp' => '1', 'rsvpMax' => 1])->assertRedirect();
-        $this->save($concert, ['rsvp' => '1', 'rsvpMax' => 99])->assertSessionHasErrors('rsvpMax');
-        $this->assertSame(1, Invitations::settings($concert->fresh())['rsvpMax']);
+        $this->save($concert, ['rsvp' => '1'])->assertRedirect();
+        $concert->invitations()->where('slug', 'dina')->update(['slots' => 1]);
         auth()->logout();
         $this->get('/u/dina')->assertSee('Undangan berlaku untuk 1 orang.')->assertSee('name="count" value="1"', false);
     }
@@ -422,7 +420,7 @@ class InvitationTest extends TestCase
 
         $this->assertSame(['yes' => 2, 'people' => 3, 'no' => 1, 'none' => 1], Invitations::rsvpSummary($concert));
         $this->get(route('admin.invitations', $concert))->assertOk()
-            ->assertSee('Hadir, 3 orang')->assertSee('Hadir 2 orang')->assertSee('Hadir 1 orang')->assertSee('Tidak hadir')->assertSee('Belum jawab')
+            ->assertSee('Hadir, 3 orang')->assertSee('Hadir 2 dari 2 orang')->assertSee('Hadir 1 dari 2 orang')->assertSee('Tidak hadir')->assertSee('Belum jawab, slot 2 orang')
             ->assertSee('Tamu bisa konfirmasi hadir');
 
         $csv = $this->get(route('admin.invitations.export', $concert))->streamedContent();
@@ -443,8 +441,8 @@ class InvitationTest extends TestCase
             'theme' => 'natal-salju',
             'details' => ['title' => 'Natal Bersama', 'subtitle' => '', 'date' => 'Kamis, 24 Desember 2026', 'time' => '18.00 WIB', 'venue' => 'Aula', 'address' => '', 'mapsUrl' => ''],
             'rundown' => [['time' => '18.00', 'text' => 'Ibadah']],
-            'rsvpMax' => 3,
             'names' => ["Dina\nEvan"],
+            'slots' => [3],
         ])->assertRedirect(route('admin.invitations', $concert) . '#link-baru')->assertSessionHas('created')->assertSessionHas('status', 'Tersimpan.');
 
         $concert->refresh();
@@ -455,13 +453,11 @@ class InvitationTest extends TestCase
         $this->assertSame('Natal Bersama', $s['details']['title']);
         $this->assertSame([['time' => '18.00', 'text' => 'Ibadah']], $s['rundown']);
         $this->assertTrue($s['rsvp']);
-        $this->assertSame(3, $s['rsvpMax']);
-        $this->assertSame(['Dina', 'Evan'], $concert->invitations()->orderBy('id')->pluck('name')->all());
+        $this->assertSame(['Dina' => 3, 'Evan' => 3], $concert->invitations()->orderBy('id')->pluck('slots', 'name')->all());
 
         $this->get('/u/dina')->assertSee('Datang ya!')->assertSee('Natal Bersama')->assertSee('Ibadah')->assertSee('maksimal 3 orang');
 
-        $this->save($concert, ['rsvpMax' => 99, 'names' => ['Kevin']])->assertSessionHasErrors('rsvpMax');
+        $this->save($concert, ['names' => ['Kevin'], 'slots' => [99]])->assertSessionHasErrors('slots.0');
         $this->assertSame(2, $concert->invitations()->count());
-        $this->assertSame(3, Invitations::settings($concert->fresh())['rsvpMax']);
     }
 }

@@ -33,6 +33,26 @@ class QrCode
         return (new self())->build($text);
     }
 
+    public static function png(string $text, int $scale = 16, int $quiet = 4): string
+    {
+        $matrix = self::matrix($text);
+        $size = (count($matrix) + $quiet * 2) * $scale;
+        $img = imagecreate($size, $size);
+        imagecolorallocate($img, 255, 255, 255);
+        $black = imagecolorallocate($img, 0, 0, 0);
+        foreach ($matrix as $y => $row) {
+            foreach ($row as $x => $on) {
+                if (!$on) continue;
+                $px = ($x + $quiet) * $scale;
+                $py = ($y + $quiet) * $scale;
+                imagefilledrectangle($img, $px, $py, $px + $scale - 1, $py + $scale - 1, $black);
+            }
+        }
+        ob_start();
+        imagepng($img);
+        return (string) ob_get_clean();
+    }
+
     public static function svg(string $text, string $dark = '#000000', string $light = '#ffffff', int $quiet = 4): string
     {
         $m = self::matrix($text);
