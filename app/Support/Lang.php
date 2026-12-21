@@ -38,7 +38,7 @@ class Lang
             ':n orang', 'orang ini', 'Sponsor baru', 'Menyimpan…', 'Simpan', 'Menayangkan…', 'Tayangkan',
             'Kategori :n', ':n kursi', ':n kursi kategori ini akan dihapus dari denah. Lanjut?', 'Menyimpan', 'Gagal menyimpan',
             'Tersimpan', 'Panggung', 'Lorong', 'Gagal terhubung', 'Coba lagi',
-            'Izin kamera ditolak. Ketik kode tiket di bawah.',
+            'Izin kamera ditolak. Ketik kode tiket di bawah.', 'Kamera tidak bisa membaca QR di browser ini. Ketik kode tiket di bawah.',
             'Bebas', 'Foto gagal diproses.', ':n dari :m tampil', 'Nama juga diganti di :n baris Program.',
         ],
     ];

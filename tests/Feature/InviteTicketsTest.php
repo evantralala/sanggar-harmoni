@@ -192,4 +192,12 @@ class InviteTicketsTest extends TestCase
         $this->post(route('admin.tickets.destroy-orders', $concert), ['confirm' => $concert->label()])->assertSessionHas('status', '1 pesanan dihapus.');
         $this->assertCount(2, InviteTickets::tickets($g->fresh()));
     }
+
+    public function test_halaman_checkin_punya_pembaca_qr_cadangan(): void
+    {
+        $concert = $this->event();
+        $this->actingAs($this->admin());
+        $this->get(route('admin.checkin', $concert))->assertOk()->assertSee('jsqr-1.4.0.js')->assertSee('playsinline', false);
+        $this->assertFileExists(public_path('assets/admin/lib/jsqr-1.4.0.js'));
+    }
 }

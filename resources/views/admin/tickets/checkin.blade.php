@@ -80,30 +80,85 @@
       input.value = '';
     });
 
+    var jsqrUrl = @json(asset('assets/admin/lib/jsqr-1.4.0.js'));
+
+    function nativeDetector() {
+      if (!('BarcodeDetector' in window)) return Promise.resolve(null);
+      var make = function () { return new window.BarcodeDetector({ formats: ['qr_code'] }); };
+      if (!window.BarcodeDetector.getSupportedFormats) {
+        try { return Promise.resolve(make()); } catch (e) { return Promise.resolve(null); }
+      }
+      return window.BarcodeDetector.getSupportedFormats().then(function (f) {
+        return f.indexOf('qr_code') !== -1 ? make() : null;
+      }).catch(function () { return null; });
+    }
+
+    function loadJsQR() {
+      if (window.jsQR) return Promise.resolve(window.jsQR);
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = jsqrUrl;
+        s.onload = function () { window.jsQR ? resolve(window.jsQR) : reject(); };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    function fallbackReader() {
+      return loadJsQR().then(function (jsQR) {
+        var canvas = document.createElement('canvas');
+        var ctx = canvas.getContext('2d', { willReadFrequently: true });
+        return {
+          detect: function (v) {
+            var w = v.videoWidth, h = v.videoHeight;
+            if (!w || !h) return Promise.resolve([]);
+            var scale = Math.min(1, 720 / Math.max(w, h));
+            canvas.width = Math.round(w * scale);
+            canvas.height = Math.round(h * scale);
+            ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+            var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            var found = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+            return Promise.resolve(found && found.data ? [{ rawValue: found.data }] : []);
+          }
+        };
+      });
+    }
+
+    function fail(text) {
+      var note = document.getElementById('camNote');
+      note.hidden = false;
+      if (text) note.textContent = text;
+    }
+
     btn.addEventListener('click', function () {
-      if (!('BarcodeDetector' in window) || !navigator.mediaDevices) {
-        document.getElementById('camNote').hidden = false;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        fail();
         btn.hidden = true;
         return;
       }
-      var detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
+      btn.disabled = true;
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (stream) {
+        video.setAttribute('playsinline', '');
+        video.muted = true;
         video.srcObject = stream;
-        video.play();
+        var started = video.play();
+        if (started && started.catch) started.catch(function () {});
         btn.hidden = true;
         document.getElementById('scanner').classList.add('on');
-        var loop = function () {
-          if (video.readyState >= 2) {
-            detector.detect(video).then(function (codes) {
-              if (codes.length) check(codes[0].rawValue);
-            }).catch(function () {});
-          }
-          setTimeout(loop, 350);
-        };
-        loop();
-      }).catch(function () {
-        document.getElementById('camNote').hidden = false;
-        document.getElementById('camNote').textContent = t('Izin kamera ditolak. Ketik kode tiket di bawah.');
+        return nativeDetector().then(function (d) { return d || fallbackReader(); }).then(function (reader) {
+          var loop = function () {
+            if (video.readyState >= 2 && !busy) {
+              reader.detect(video).then(function (codes) {
+                if (codes.length) check(codes[0].rawValue);
+              }).catch(function () {});
+            }
+            setTimeout(loop, 300);
+          };
+          loop();
+        });
+      }).catch(function (err) {
+        btn.disabled = false;
+        fail(err && err.name === 'NotAllowedError' ? t('Izin kamera ditolak. Ketik kode tiket di bawah.') : t('Kamera tidak bisa membaca QR di browser ini. Ketik kode tiket di bawah.'));
       });
     });
   })();
