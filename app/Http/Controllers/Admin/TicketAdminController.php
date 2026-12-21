@@ -155,6 +155,22 @@ class TicketAdminController extends Controller
         return back()->with('status', __(':n pesanan dihapus.', ['n' => $count]));
     }
 
+    public function destroyOrder(Concert $concert, Order $order)
+    {
+        abort_unless($order->concert_id === $concert->id, 404);
+
+        if (!$order->isDeletable()) {
+            return back()->withErrors(['order' => __('Batalkan pesanan dulu sebelum dihapus.')]);
+        }
+
+        DB::transaction(function () use ($order) {
+            OrderSeat::query()->where('order_id', $order->id)->delete();
+            $order->delete();
+        });
+
+        return back()->with('status', __('Pesanan :code dihapus.', ['code' => $order->code]));
+    }
+
     public function applyVenue(Request $request, Concert $concert)
     {
         $data = $request->validate(['venue_id' => ['required', 'integer', 'exists:venues,id']], ['venue_id.required' => __('Pilih denah.')]);

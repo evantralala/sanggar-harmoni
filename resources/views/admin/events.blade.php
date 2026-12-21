@@ -12,6 +12,7 @@
   <div class="page-head">
     <h1 class="page-title"><em>{{ __('Event') }}</em></h1>
     <div class="head-actions">
+      <a class="btn ghost" href="{{ route('admin.popup') }}">{{ __('Iklan pop-up') }}</a>
       <button type="button" class="btn ghost" onclick="document.getElementById('qrDialog').showModal()">{{ __('QR code') }}</button>
       <button type="button" class="btn primary" onclick="document.getElementById('newEvent').showModal()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

@@ -31,6 +31,7 @@ class InvitationTest extends TestCase
     private function event(bool $live = true): Concert
     {
         $data = ConcertDefaults::template('natal-messiah');
+        $data['meta']['startAt'] = now()->addMonth()->format('Y-m-d') . 'T19:00';
 
         return Concert::query()->create([
             'name' => 'Konser',

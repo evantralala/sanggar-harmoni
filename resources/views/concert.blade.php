@@ -18,10 +18,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="{{ $theme['bg'] }}">
   @if ($preview)<meta name="robots" content="noindex, nofollow">@endif
-  <title>{{ $fullTitle }} · {{ $brand }}</title>
+  <title>{{ $fullTitle }} | {{ $brand }}</title>
   <meta name="description" content="{{ __('Buku program :title oleh :brand: susunan acara, lirik dan terjemahan, serta para pengisi acara.', ['title' => $fullTitle, 'brand' => $brand]) }}">
 
-  <meta property="og:title" content="{{ $fullTitle }} · {{ $brand }}">
+  <meta property="og:title" content="{{ $fullTitle }} | {{ $brand }}">
   <meta property="og:description" content="{{ trim($m['date'] . ' ' . $m['venue']) }}">
   @if ($poster)<meta property="og:image" content="{{ url($poster) }}">@endif
   <meta property="og:type" content="website">
@@ -174,8 +174,10 @@
   </footer>
 
   @if ($preview)
-    <div class="preview-chip">{{ __('Pratinjau, belum tayang') }} @if ($backUrl)<a href="{{ $backUrl }}">{{ __('Kembali ke admin') }}</a>@endif</div>
+    <div class="preview-chip">{{ $previewLabel ?? __('Pratinjau, belum tayang') }} @if ($backUrl)<a href="{{ $backUrl }}">{{ __('Kembali ke admin') }}</a>@endif</div>
   @endif
+
+  @if (!empty($popup))@include('partials.popup')@endif
 
   <a class="to-top" id="toTop" href="#top" aria-label="{{ __('Kembali ke atas') }}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>

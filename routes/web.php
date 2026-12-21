@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\InvitationAdminController;
 use App\Http\Controllers\Admin\InvitationTemplateController;
 use App\Http\Controllers\Admin\PasswordResetController;
+use App\Http\Controllers\Admin\PopupController;
 use App\Http\Controllers\Admin\TicketAdminController;
 use App\Http\Controllers\Admin\VenueController;
 use App\Http\Controllers\ConcertController;
@@ -71,6 +72,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/event/{concert}/tiket/denah', [TicketAdminController::class, 'applyVenue'])->name('tickets.venue');
     Route::get('/event/{concert}/tiket/unduh', [TicketAdminController::class, 'export'])->name('tickets.export');
     Route::post('/event/{concert}/tiket/hapus-pesanan', [TicketAdminController::class, 'destroyOrders'])->name('tickets.destroy-orders');
+    Route::post('/event/{concert}/pesanan/{order}/hapus', [TicketAdminController::class, 'destroyOrder'])->name('orders.destroy');
     Route::get('/event/{concert}/checkin', [TicketAdminController::class, 'checkin'])->name('checkin');
     Route::post('/event/{concert}/checkin', [TicketAdminController::class, 'scan'])->name('checkin.scan');
     Route::post('/pesanan/{order}/batalkan', [TicketAdminController::class, 'cancel'])->name('orders.cancel');
@@ -83,6 +85,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/undangan/{invitation}/hapus', [InvitationAdminController::class, 'destroy'])->name('invitations.destroy');
 
     Route::post('/template-undangan/{template}/hapus', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
+
+    Route::get('/iklan', [PopupController::class, 'show'])->name('popup');
+    Route::post('/iklan', [PopupController::class, 'update'])->name('popup.update');
+    Route::post('/iklan/contoh', [PopupController::class, 'preview'])->name('popup.preview');
 
     Route::get('/akun', [AccountController::class, 'show'])->name('account');
     Route::post('/akun', [AccountController::class, 'update'])->name('account.update');

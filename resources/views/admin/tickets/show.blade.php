@@ -257,7 +257,7 @@
             <div class="order-title"><strong>{{ $o->name }}</strong><span class="status-chip s-{{ $o->status }}">{{ $o->statusLabel() }}</span></div>
             <p class="order-meta">
               <span>{{ $o->code }}</span>
-              <span>@if ($o->isFestival()){{ $o->seatList() }}@else{{ __('Kursi') }} {{ $o->seatList() }}@endif</span>
+              <span>@if ($o->isFestival()){{ $o->seatList() }}@elseif (count($o->seats ?? []) > 1){{ __('Kursi :seats', ['seats' => $o->seatList()]) }}@else{{ __('Kursi :seat', ['seat' => $o->seatList()]) }}@endif</span>
               @if ($o->total > 0)<span>{{ \App\Support\Ticketing::rupiah($o->total) }}</span>@endif
             </p>
             <p class="order-meta faint">
@@ -278,6 +278,9 @@
                   @csrf<button type="submit" class="danger">{{ __('Batalkan') }}</button>
                 </form>
               @endif
+              @if ($o->isDeletable())
+                <button type="button" class="danger" data-delete-order="{{ route('admin.orders.destroy', [$concert, $o]) }}" data-title="{{ __('Hapus pesanan :code?', ['code' => $o->code]) }}" data-name="{{ $o->name }}" data-detail="{{ $o->statusLabel() }}, {{ $o->isFestival() ? $o->seatList() : (count($o->seats ?? []) > 1 ? __('Kursi :seats', ['seats' => $o->seatList()]) : __('Kursi :seat', ['seat' => $o->seatList()])) }}">{{ __('Hapus pesanan ini') }}</button>
+              @endif
             </div>
           </details>
         </article>
@@ -294,6 +297,33 @@
       </nav>
     @endif
   </section>
+
+  <dialog id="deleteOrder" class="dialog" aria-labelledby="deleteOrderTitle">
+    <form class="card" method="POST" action="">
+      @csrf
+      <h3 id="deleteOrderTitle"></h3>
+      <p class="del-who"><strong></strong><br><span class="muted small"></span></p>
+      <p class="muted small">{{ __('E-tiket jadi tidak berlaku dan kursinya kosong lagi. Tidak bisa dibatalkan.') }}</p>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" onclick="this.closest('dialog').close()">{{ __('Batal') }}</button>
+        <button class="btn danger" type="submit">{{ __('Hapus') }}</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-delete-order]');
+      if (!b) return;
+      var d = document.getElementById('deleteOrder');
+      d.querySelector('form').action = b.dataset.deleteOrder;
+      d.querySelector('h3').textContent = b.dataset.title;
+      d.querySelector('.del-who strong').textContent = b.dataset.name;
+      d.querySelector('.del-who span').textContent = b.dataset.detail;
+      var m = b.closest('details');
+      if (m) m.removeAttribute('open');
+      d.showModal();
+    });
+  </script>
 
   @php $orderCount = $concert->orders()->count(); @endphp
   <section class="card danger-card">

@@ -518,6 +518,8 @@ class ConcertDefaults
 
     public const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     public const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    public const DAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    public const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     public const ZONES = ['Asia/Jakarta' => 'WIB', 'Asia/Pontianak' => 'WIB', 'Asia/Makassar' => 'WITA', 'Asia/Jayapura' => 'WIT'];
 
     public static function display(array $d): array
@@ -526,7 +528,9 @@ class ConcertDefaults
         if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/', $start, $m)) return $d;
         if (($d['meta']['date'] ?? '') === '') {
             $dow = (int) date('w', mktime(12, 0, 0, (int) $m[2], (int) $m[3], (int) $m[1]));
-            $d['meta']['date'] = self::DAYS[$dow] . ', ' . (int) $m[3] . ' ' . self::MONTHS[(int) $m[2] - 1] . ' ' . $m[1];
+            $d['meta']['date'] = str_starts_with(app()->getLocale(), 'en')
+                ? self::DAYS_EN[$dow] . ', ' . (int) $m[3] . ' ' . self::MONTHS_EN[(int) $m[2] - 1] . ' ' . $m[1]
+                : self::DAYS[$dow] . ', ' . (int) $m[3] . ' ' . self::MONTHS[(int) $m[2] - 1] . ' ' . $m[1];
         }
         if (($d['meta']['time'] ?? '') === '') {
             $zone = self::ZONES[config('app.timezone')] ?? '';

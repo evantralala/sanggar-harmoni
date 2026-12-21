@@ -1,5 +1,5 @@
 <div class="seatmap" @isset($mapId) id="{{ $mapId }}" @endisset>
-  <div class="stage">{{ $layout['stage'] ?: __('Panggung') }}</div>
+  <div class="stage">{{ in_array(trim($layout['stage']), ['', 'Panggung'], true) ? __('Panggung') : $layout['stage'] }}</div>
   <div class="seat-scroll">
     <div class="seat-grid" style="--cols: {{ $layout['cols'] }}">
       @foreach ($grid as $row)

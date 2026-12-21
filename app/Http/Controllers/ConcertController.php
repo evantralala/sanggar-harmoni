@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Concert;
 use App\Support\ConcertDefaults;
 use App\Support\ConcertPage;
+use App\Support\Popup;
 use App\Support\Ticketing;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,7 @@ class ConcertController extends Controller
                 ->header('Cache-Control', 'no-cache, must-revalidate');
         }
 
-        return ConcertPage::response($live->publishedContent(), false, null, Ticketing::button($live));
+        return ConcertPage::response($live->publishedContent(), false, null, Ticketing::button($live), null, Popup::get());
     }
 
     public function icon(Request $request)

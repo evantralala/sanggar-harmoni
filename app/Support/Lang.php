@@ -8,7 +8,7 @@ class Lang
         'public' => [
             'dan', 'Foto :name', ':n lagu dalam :m sesi', ':n penyanyi dalam :m kelompok suara', ':n pemusik',
             'Video bumper', ':n hari lagi', 'Besok', 'Hari ini, :n jam lagi', ':n menit lagi', 'Konser sedang berlangsung',
-            'Istirahat', 'mulai :time', 'Lirik', 'Terjemahan', 'Tutup semua', 'Buka semua',
+            'Istirahat', ':n menit', 'mulai :time', 'Lirik', 'Terjemahan', 'Tutup semua', 'Buka semua',
             'Geser untuk melihat solois lainnya', ':n orang', 'pemimpin', 'pemimpin suara',
             'Sesi :n: :title', 'Sesi :n',
         ],

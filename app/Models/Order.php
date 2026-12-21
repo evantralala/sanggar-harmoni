@@ -44,6 +44,11 @@ class Order extends Model
         return __(Ticketing::STATUS_LABELS[$this->status] ?? $this->status);
     }
 
+    public function isDeletable(): bool
+    {
+        return in_array($this->status, ['cancelled', 'expired'], true);
+    }
+
     public function isFestival(): bool
     {
         return (bool) (($this->seats ?? [])[0]['ga'] ?? false);

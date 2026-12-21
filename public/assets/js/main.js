@@ -144,7 +144,10 @@
     const showComposer = opt("program", "showComposer"), showPerformer = opt("program", "showPerformer");
     set("programList", (data.program || []).map((b) => {
       if (b.type === "intermission") {
-        return `<div class="prog-break">${esc(b.title || t("Istirahat"))}${b.time && b.showTime !== false ? ` <small>${esc(b.time)}</small>` : ""}</div>`;
+        const bt = !b.title || b.title.trim() === "Istirahat" ? t("Istirahat") : b.title;
+        const mins = /^\s*(\d+)\s*menit\s*$/.exec(b.time || "");
+        const bTime = mins ? t(":n menit", { n: mins[1] }) : b.time;
+        return `<div class="prog-break">${esc(bt)}${b.time && b.showTime !== false ? ` <small>${esc(bTime)}</small>` : ""}</div>`;
       }
       n += 1;
       return `

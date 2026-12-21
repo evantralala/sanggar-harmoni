@@ -67,7 +67,10 @@ class ConcertAdminController extends Controller
             ? ['label' => Ticketing::buttonLabel($config), 'url' => $concert->is_live ? route('tickets.show') : '#']
             : null;
 
-        return ConcertPage::response($concert->content(), true, route('admin.edit', $concert), $ticket);
+        $label = !$concert->is_live ? __('Pratinjau, belum tayang')
+            : ($concert->hasUnpublished() ? __('Pratinjau, ada perubahan belum tayang') : __('Pratinjau'));
+
+        return ConcertPage::response($concert->content(), true, route('admin.edit', $concert), $ticket, $label);
     }
 
     public function saveTheme(Request $request)

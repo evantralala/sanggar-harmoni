@@ -310,8 +310,9 @@ window.concertAdmin = function () {
     autoDate() {
       const p = this.startParts();
       if (!p) return "";
-      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-      const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const en = /^en/.test(document.documentElement.lang);
+      const days = en ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const months = en ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] : ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
       return `${days[new Date(p[0], p[1] - 1, p[2], 12).getDay()]}, ${p[2]} ${months[p[1] - 1]} ${p[0]}`;
     },
     autoTime() {
