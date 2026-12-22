@@ -97,14 +97,59 @@
       const p = v.play(); if (p && p.catch) p.catch(() => {});
     }
     const yt = $("heroYt");
-    if (yt && !reduceMotion && !saveData) {
-      const id = encodeURIComponent(yt.dataset.id);
-      const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
-      yt.innerHTML = `<iframe src="${src}" title="${esc(t("Video bumper"))}" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe>`;
-
-      yt.querySelector("iframe").addEventListener("load", () => setTimeout(() => yt.classList.add("ready"), 2200));
-    }
+    if (yt && !reduceMotion && !saveData) heroYoutube(yt);
     if (theme.sparkles !== false && !reduceMotion) { sparkles($("sparkles"), 22); sparkles($("sparkles2"), 12); }
+  }
+
+  function heroYoutube(box) {
+    const id = box.dataset.id;
+    const holder = document.createElement("div");
+    box.appendChild(holder);
+    let player = null;
+    let timer = null;
+    let shown = false;
+    const show = (on) => {
+      if (on === shown) return;
+      shown = on;
+      clearTimeout(timer);
+      if (on) timer = setTimeout(() => box.classList.add("ready"), 500);
+      else box.classList.remove("ready");
+    };
+    const watch = () => {
+      if (!player || !player.getDuration) return;
+      const d = player.getDuration();
+      const c = player.getCurrentTime();
+      if (d > 2 && d - c < 0.7) { show(false); player.seekTo(0, true); player.playVideo(); }
+    };
+    const start = () => {
+      player = new YT.Player(holder, {
+        videoId: id,
+        host: "https://www.youtube-nocookie.com",
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
+        events: {
+          onReady: (e) => {
+            const f = e.target.getIframe();
+            f.setAttribute("tabindex", "-1");
+            f.setAttribute("title", t("Video bumper"));
+            e.target.mute();
+            e.target.playVideo();
+            setInterval(watch, 250);
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) show(true);
+            else show(false);
+            if (e.data === YT.PlayerState.ENDED) e.target.seekTo(0, true);
+            if (e.data === YT.PlayerState.ENDED || e.data === YT.PlayerState.PAUSED) e.target.playVideo();
+          },
+        },
+      });
+    };
+    if (window.YT && window.YT.Player) return start();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); start(); };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
   }
 
   function sparkles(box, n) {

@@ -96,6 +96,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/iklan', [PopupController::class, 'show'])->name('popup');
     Route::post('/iklan', [PopupController::class, 'update'])->name('popup.update');
     Route::post('/iklan/contoh', [PopupController::class, 'preview'])->name('popup.preview');
+    Route::get('/iklan/contoh/{template}', [PopupController::class, 'thumb'])->name('popup.thumb');
 
     Route::get('/akun', [AccountController::class, 'show'])->name('account');
     Route::post('/akun', [AccountController::class, 'update'])->name('account.update');

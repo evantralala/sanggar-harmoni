@@ -717,3 +717,11 @@ main.page.has-savebar { padding-bottom: 104px; }
 .bk-top .switch { margin-left: 4px; }
 .bk-body { padding: 4px 12px 10px; border-top: 1px solid var(--line); }
 .bk-body .field:first-child { margin-top: 10px; }
+.pp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pp-card { display: grid; gap: 7px; justify-items: center; text-align: center; cursor: pointer; font-size: 13px; }
+.pp-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pp-thumb { position: relative; width: 100%; height: 158px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: radial-gradient(80% 60% at 50% 30%, rgba(255, 255, 255, .08), transparent), #0b0b0d; }
+.pp-thumb iframe { position: absolute; left: 50%; top: 50%; width: 380px; height: 560px; border: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.27); }
+.pp-card.on .pp-thumb { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pp-card.on b { color: var(--accent); }
+.pp-card:focus-within .pp-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }

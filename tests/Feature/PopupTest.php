@@ -121,4 +121,24 @@ class PopupTest extends TestCase
         $this->assertFalse(Popup::get()['enabled']);
         $this->assertNull(Setting::query()->where('key', 'popup')->first());
     }
+
+    public function test_kartu_template_bergambar(): void
+    {
+        $this->setUpEvent();
+        $this->get(route('admin.popup.thumb', 'promo'))->assertRedirect(route('login'));
+        $this->actingAs($this->admin());
+        $page = $this->get(route('admin.popup'))->assertOk();
+        foreach (array_keys(Popup::TEMPLATES) as $key) {
+            $page->assertSee(route('admin.popup.thumb', $key), false);
+            $this->get(route('admin.popup.thumb', $key))->assertOk()->assertSee('ad-tpl ad-' . $key, false);
+        }
+        $this->get(route('admin.popup.thumb', 'palsu'))->assertNotFound();
+    }
+
+    public function test_video_youtube_tanpa_playlist(): void
+    {
+        $js = file_get_contents(public_path('assets/js/main.js'));
+        $this->assertStringContainsString('YT.Player', $js);
+        $this->assertStringNotContainsString('playlist=', $js);
+    }
 }

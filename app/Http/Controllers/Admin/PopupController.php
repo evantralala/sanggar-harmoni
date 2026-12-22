@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Concert;
 use App\Models\Setting;
+use App\Support\ConcertDefaults;
 use App\Support\ConcertPage;
 use App\Support\Popup;
 use Illuminate\Http\Request;
@@ -50,6 +51,19 @@ class PopupController extends Controller
         abort_unless($live, 404);
 
         return ConcertPage::response($live->publishedContent(), true, route('admin.popup'), null, __('Contoh iklan pop-up'), $popup);
+    }
+
+    public function thumb(string $template)
+    {
+        abort_unless(array_key_exists($template, Popup::TEMPLATES), 404);
+        $popup = Popup::get();
+        $popup['kind'] = 'template';
+        $popup['template'] = $template;
+        $popup['link'] = '';
+        $live = Concert::live() ?? Concert::query()->latest('updated_at')->first();
+        $theme = $live ? $live->publishedContent()['theme'] : ConcertDefaults::blank()['theme'];
+
+        return response()->view('admin.popup.thumb', ['popup' => $popup, 'theme' => $theme])->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     private function read(Request $request): array

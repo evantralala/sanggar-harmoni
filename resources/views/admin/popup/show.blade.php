@@ -55,9 +55,9 @@
     <div x-show="kind === 'template'" x-cloak>
       <div class="field">
         <span>{{ __('Template') }}</span>
-        <div class="type-seg three">
+        <div class="pp-cards">
           @foreach (\App\Support\Popup::TEMPLATES as $key => $label)
-            <label :class="{ on: tpl === '{{ $key }}' }"><input type="radio" name="template" value="{{ $key }}" x-model="tpl"><b>{{ __($label) }}</b></label>
+            <label class="pp-card" :class="{ on: tpl === '{{ $key }}' }"><input type="radio" name="template" value="{{ $key }}" x-model="tpl"><span class="pp-thumb"><iframe src="{{ route('admin.popup.thumb', $key) }}" title="{{ __($label) }}" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></span><b>{{ __($label) }}</b></label>
           @endforeach
         </div>
       </div>
