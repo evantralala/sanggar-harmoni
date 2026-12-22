@@ -51,6 +51,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/event/{concert}', [ConcertAdminController::class, 'edit'])->name('edit');
     Route::post('/event/{concert}/simpan', [ConcertAdminController::class, 'update'])->name('update');
     Route::get('/event/{concert}/pratinjau', [ConcertAdminController::class, 'preview'])->name('preview');
+    Route::get('/event/{concert}/booklet', [ConcertAdminController::class, 'bookletSettings'])->name('booklet');
+    Route::post('/event/{concert}/booklet', [ConcertAdminController::class, 'bookletSave'])->name('booklet.save');
+    Route::get('/event/{concert}/booklet/lihat', [ConcertAdminController::class, 'booklet'])->name('booklet.view');
+    Route::post('/event/{concert}/booklet/lihat', [ConcertAdminController::class, 'bookletPreview'])->name('booklet.preview');
     Route::post('/event/{concert}/tayangkan', [EventController::class, 'publish'])->name('publish');
     Route::post('/event/{concert}/hentikan', [EventController::class, 'unpublish'])->name('unpublish');
     Route::get('/qr.{format}', [EventController::class, 'qr'])->whereIn('format', ['svg', 'png'])->name('qr');

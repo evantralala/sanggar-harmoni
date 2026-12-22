@@ -9,13 +9,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Concert extends Model
 {
-    protected $fillable = ['name', 'data', 'published_data', 'tickets', 'is_live', 'published_at', 'invitation_template_id', 'invitation'];
+    protected $fillable = ['name', 'data', 'published_data', 'tickets', 'is_live', 'published_at', 'invitation_template_id', 'invitation', 'booklet'];
 
     protected $casts = [
         'data' => 'array',
         'published_data' => 'array',
         'tickets' => 'array',
         'invitation' => 'array',
+        'booklet' => 'array',
         'is_live' => 'boolean',
         'published_at' => 'datetime',
     ];

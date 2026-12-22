@@ -1,0 +1,163 @@
+(function () {
+  var cfg = window.BOOKLET;
+  var src = document.getElementById('bkSource');
+  var out = document.getElementById('bkOut');
+  if (!cfg || !src || !out) return;
+  var brand = src.getAttribute('data-brand') || '';
+  var glyphTpl = document.getElementById('bkGlyph');
+  var glyph = glyphTpl ? glyphTpl.innerHTML : '';
+
+  function page(tone) {
+    var p = document.createElement('section');
+    p.className = 'pg tone-' + (tone || 'alt');
+    var deco = document.createElement('div');
+    deco.className = 'pg-frame';
+    deco.innerHTML = '<i class="fg t">' + glyph + '</i>';
+    p.appendChild(deco);
+    var bg = document.createElement('div');
+    bg.className = 'pg-deco';
+    p.insertBefore(bg, deco);
+    var body = document.createElement('div');
+    body.className = 'pg-body';
+    p.appendChild(body);
+    return p;
+  }
+
+  var dense = {};
+  var tries = 0;
+  var stuck = {};
+
+  function run() {
+    var stage = document.createElement('div');
+    stage.className = 'bk-stage';
+    document.body.appendChild(stage);
+
+    var pages = [];
+    var cur = null;
+    var tone = 'alt';
+    var chapter = 0;
+    var sec = 0;
+    var open = function (t) { tone = t || tone; cur = page(tone); stage.appendChild(cur); pages.push(cur); return cur; };
+    var body = function () { return cur.querySelector('.pg-body'); };
+    var fits = function () { var b = body(); return b.scrollHeight <= b.clientHeight + 1; };
+
+    Array.prototype.forEach.call(src.children, function (el) {
+      var node = el.cloneNode(true);
+      if (el.hasAttribute('data-fixed')) {
+        stage.appendChild(node);
+        pages.push(node);
+        cur = null;
+        return;
+      }
+      var t = el.getAttribute('data-tone');
+      if (el.hasAttribute('data-new')) sec++;
+      node.setAttribute('data-s', sec);
+      if (dense[sec] && !el.hasAttribute('data-new')) node.classList.add(['dense', 'denser', 'densest'][dense[sec] - 1]);
+      if (el.hasAttribute('data-new')) {
+        chapter++;
+        var no = node.querySelector('.h-no');
+        if (no) no.textContent = String(chapter).padStart(2, '0');
+        if (!cur || t !== tone) open(t);
+        else if (body().children.length) {
+          var b = body();
+          var used = b.lastElementChild.offsetTop + b.lastElementChild.offsetHeight;
+          if (used > b.clientHeight * 0.62) open(t);
+          else node.classList.add('gap');
+        }
+      } else if (!cur) open();
+      body().appendChild(node);
+      if (fits()) return;
+      var moved = [node];
+      body().removeChild(node);
+      node.classList.remove('gap');
+      var prev = body().lastElementChild;
+      while (prev && prev.classList.contains('keep') && body().children.length > 1) {
+        moved.unshift(prev);
+        body().removeChild(prev);
+        prev = body().lastElementChild;
+      }
+      var head = body().lastElementChild;
+      if (head && head.classList.contains('h')) {
+        moved.unshift(head);
+        body().removeChild(head);
+        head.classList.remove('gap');
+        if (!body().children.length) { stage.removeChild(cur); pages.pop(); }
+      }
+      open();
+      moved.forEach(function (n) { body().appendChild(n); });
+    });
+
+    if (tries < 6) {
+      var again = false;
+      pages.forEach(function (p, i) {
+        var b = p.querySelector('.pg-body');
+        if (!b || !b.children.length || b.firstElementChild.classList.contains('h')) return;
+        var used = b.lastElementChild.offsetTop + b.lastElementChild.offsetHeight;
+        var s = b.firstElementChild.getAttribute('data-s');
+        var ids = {};
+        Array.prototype.forEach.call(b.children, function (c) { ids[c.getAttribute('data-s')] = true; });
+        if (used >= b.clientHeight * 0.42 || Object.keys(ids).length !== 1 || stuck[s]) return;
+        if ((dense[s] || 0) < 3) dense[s] = (dense[s] || 0) + 1;
+        else { dense[s] = 0; stuck[s] = true; }
+        again = true;
+      });
+      if (again) {
+        tries++;
+        stage.remove();
+        return run();
+      }
+    }
+
+    var print = cfg.size === 'a5';
+    var last = cfg.back && pages.length && pages[pages.length - 1].hasAttribute('data-last') ? pages.pop() : null;
+    var pad = print ? (4 - ((pages.length + (last ? 1 : 0)) % 4)) % 4 : 0;
+    for (var i = 0; i < pad; i++) {
+      var blank = page('alt');
+      blank.classList.add('blank');
+      blank.querySelector('.pg-body').innerHTML = '<p class="blank-t">' + cfg.blank + '</p><div class="lines"></div>';
+      pages.push(blank);
+    }
+    if (last) pages.push(last);
+
+    pages.forEach(function (p, i) {
+      if (p.hasAttribute('data-fixed')) return;
+      var f = document.createElement('div');
+      f.className = 'pg-foot';
+      f.innerHTML = '<span></span><b></b><span></span>';
+      f.children[i % 2 ? 2 : 0].textContent = brand;
+      f.children[1].textContent = String(i + 1).padStart(2, '0');
+      p.appendChild(f);
+      var first = p.querySelector('.pg-body > .blk.h:first-child');
+      if (first) p.classList.add('opener');
+    });
+
+    out.innerHTML = '';
+    if (print) {
+      var n = pages.length;
+      for (var s = 0; s < n / 4; s++) {
+        [[n - 1 - 2 * s, 2 * s], [2 * s + 1, n - 2 - 2 * s]].forEach(function (pair) {
+          var sheet = document.createElement('div');
+          sheet.className = 'sheet';
+          pair.forEach(function (idx) { sheet.appendChild(pages[idx]); });
+          out.appendChild(sheet);
+        });
+      }
+    } else if (cfg.size === 'a4') {
+      pages.forEach(function (p) {
+        var a4 = document.createElement('div');
+        a4.className = 'a4';
+        a4.appendChild(p);
+        out.appendChild(a4);
+      });
+    } else {
+      pages.forEach(function (p) { out.appendChild(p); });
+    }
+    stage.remove();
+    var info = document.getElementById('bkCount');
+    if (info) info.textContent = cfg.pages.replace(':n', pages.length) + (print ? ', ' + cfg.sheets.replace(':n', pages.length / 4) : '');
+    document.body.classList.add('ready');
+  }
+
+  var go = function () { setTimeout(run, 50); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener('load', go);
+})();

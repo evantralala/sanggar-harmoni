@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Concert;
 use App\Models\ConcertRevision;
 use App\Models\Setting;
+use App\Support\Booklet;
 use App\Support\ConcertDefaults;
 use App\Support\ConcertPage;
 use App\Support\Ticketing;
@@ -58,6 +59,45 @@ class ConcertAdminController extends Controller
             'unpublished' => $concert->hasUnpublished(),
             'name' => $concert->label(),
         ]);
+    }
+
+    public function bookletSettings(Concert $concert)
+    {
+        return view('admin.booklet', ['concert' => $concert, 'booklet' => Booklet::normalize($concert->booklet)]);
+    }
+
+    public function bookletSave(Request $request, Concert $concert)
+    {
+        $concert->booklet = $this->bookletInput($request);
+        $concert->save();
+
+        return redirect()->route('admin.booklet', $concert)->with('status', __('Booklet disimpan.'));
+    }
+
+    public function booklet(Concert $concert)
+    {
+        return $this->bookletView($concert, Booklet::normalize($concert->booklet));
+    }
+
+    public function bookletPreview(Request $request, Concert $concert)
+    {
+        return $this->bookletView($concert, $this->bookletInput($request));
+    }
+
+    private function bookletInput(Request $request): array
+    {
+        $raw = json_decode((string) $request->input('booklet'), true);
+
+        return Booklet::normalize(is_array($raw) ? $raw : []);
+    }
+
+    private function bookletView(Concert $concert, array $settings)
+    {
+        return response()->view('booklet', [
+            'content' => $concert->is_live ? $concert->publishedContent() : $concert->content(),
+            'bk' => $settings,
+            'backUrl' => route('admin.booklet', $concert),
+        ])->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     public function preview(Concert $concert)

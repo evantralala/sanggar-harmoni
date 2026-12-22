@@ -65,6 +65,7 @@
     <div class="top-actions">
       <a class="btn small ghost" href="{{ route('admin.tickets', $concert) }}">{{ __('Tiket') }}</a>
       <a class="btn small ghost" href="{{ route('admin.invitations', $concert) }}">{{ __('Undangan') }}</a>
+      <a class="btn small ghost" href="{{ route('admin.booklet', $concert) }}">{{ __('Booklet') }}</a>
       <a class="btn small ghost hide-sm" href="{{ route('home') }}" target="_blank" rel="noopener">{{ __('Lihat website') }}</a>
       @include('partials.lang-switch')
       <form class="hide-sm" method="POST" action="{{ route('logout') }}">@csrf<button class="btn small ghost" type="submit">{{ __('Keluar') }}</button></form>

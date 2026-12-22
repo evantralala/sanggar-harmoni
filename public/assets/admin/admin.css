@@ -694,3 +694,26 @@ main.page.has-savebar { padding-bottom: 104px; }
 .admin-seatmap .vcell.pick { background: #fff; color: #111; box-shadow: 0 0 0 2px #111, 0 0 0 4px var(--gold); }
 .seat-key i.pick { background: #fff; }
 .pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.bk-set .field > small { font-size: 12.5px; }
+.bk-tpls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bk-tpls label { display: grid; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--field); }
+.bk-tpls input, .bk-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bk-tpls i { display: block; height: 58px; }
+.bk-tpls b { padding: 7px 6px; font-size: 12.5px; font-weight: 600; text-align: center; }
+.bk-tpls label.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.bk-seg { display: flex; padding: 3px; gap: 3px; border: 1px solid var(--line-strong); border-radius: 11px; background: var(--field); }
+.bk-seg label { flex: 1; padding: 8px 6px; text-align: center; border-radius: 8px; font-size: 13.5px; color: var(--muted); cursor: pointer; }
+.bk-seg label.on { background: var(--accent-grad); color: var(--on-accent); font-weight: 600; }
+.bk-sec { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; background: var(--field); }
+.bk-sec.off .bk-name { opacity: .5; }
+.bk-top { display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 12px; min-height: 52px; }
+.bk-top > b { flex: 1; font-size: 14px; }
+.bk-name { flex: 1; min-width: 0; display: grid; gap: 1px; text-align: left; background: none; border: 0; padding: 4px 0; color: var(--ink); font: inherit; cursor: pointer; }
+.bk-name b { font-size: 14px; }
+.bk-name small { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-top .icon { width: 30px; height: 30px; font-size: 10px; flex: none; }
+.bk-top .icon:disabled { opacity: .3; cursor: default; }
+.bk-top .switch { margin-left: 4px; }
+.bk-body { padding: 4px 12px 10px; border-top: 1px solid var(--line); }
+.bk-body .field:first-child { margin-top: 10px; }
