@@ -70,7 +70,7 @@
     var squeeze = function (node) {
       if (!node.classList.contains('person')) return;
       if (node.classList.contains('wide') && !node.classList.contains('landscape')) node.classList.remove('wide');
-      ['tight', 'snug', 'tighter'].forEach(function (c) { if (!fits()) node.classList.add(c); });
+      ['tight', 'snug', 'tighter', 'snugger'].forEach(function (c) { if (!fits()) node.classList.add(c); });
       if (fits()) return;
       var spill = [];
       var ps = node.querySelectorAll('.pt p');
