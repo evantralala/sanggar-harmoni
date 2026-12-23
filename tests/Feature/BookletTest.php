@@ -216,4 +216,16 @@ class BookletTest extends TestCase
         $this->assertArrayHasKey('text', $web[0]);
         $this->assertStringNotContainsString('<p>', $web[0]['text']);
     }
+
+    public function test_ukuran_tetap_benar_walau_ada_foto_orang(): void
+    {
+        $c = $this->event();
+        $this->login();
+        $c->booklet = ['size' => 'a5', 'sections' => $this->sections([
+            'conductor' => ['mode' => 'own', 'content' => [['name' => 'A', 'role' => '', 'text' => 'Teks.', 'photo' => '/uploads/x.jpg', 'size' => 'big']]],
+        ])];
+        $c->save();
+        $this->get(route('admin.booklet.view', $c))->assertOk()
+            ->assertSee('size: "a5"', false)->assertSee('size-a5', false);
+    }
 }

@@ -163,13 +163,13 @@
           {!! $heading($key, $fb, $lb) !!}
           @foreach ($list as $p)
             @php
-              $size = $p['photo'] === '' ? 'none' : $p['size'];
+              $psize = $p['photo'] === '' ? 'none' : $p['size'];
               $land = $p['photo'] !== '' && $wide($p['photo']);
-              $cls = match ($size) { 'none' => $p['photo'] === '' && $p['size'] !== 'none' ? '' : 'noph', 'small' => '', 'big' => 'big wide', default => 'big' . ($land ? ' wide' : '') } . ($land ? ' landscape' : '');
+              $cls = match ($psize) { 'none' => $p['photo'] === '' && $p['size'] !== 'none' ? '' : 'noph', 'small' => '', 'big' => 'big wide', default => 'big' . ($land ? ' wide' : '') } . ($land ? ' landscape' : '');
               $inCard = \App\Support\Booklet::paragraphs($p['text']);
             @endphp
             <div class="blk person {{ $cls }} {{ $loop->even ? 'flip' : '' }}">
-              @if ($cls !== 'noph')<div class="ph">@if ($p['photo'] !== '' && $size !== 'none')<img src="{{ $p['photo'] }}" alt="">@else<span>{{ $initials($p['name']) }}</span>@endif</div>@endif
+              @if ($cls !== 'noph')<div class="ph">@if ($p['photo'] !== '' && $psize !== 'none')<img src="{{ $p['photo'] }}" alt="">@else<span>{{ $initials($p['name']) }}</span>@endif</div>@endif
               <div class="pt">
                 <div class="pn">@if ($p['role'] !== '')<span class="role">{{ $p['role'] }}</span>@endif<strong>{{ $p['name'] }}</strong></div>
                 @foreach ($inCard as $para)<p>{{ $para }}</p>@endforeach
