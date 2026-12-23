@@ -57,7 +57,7 @@
         chapter++;
         var no = node.querySelector('.h-no');
         if (no) no.textContent = String(chapter).padStart(2, '0');
-        if (!cur || t !== tone) open(t);
+        if (!cur || t !== tone || (el.hasAttribute('data-break') && body().children.length)) open(t);
         else if (body().children.length) {
           var b = body();
           var used = b.lastElementChild.offsetTop + b.lastElementChild.offsetHeight;

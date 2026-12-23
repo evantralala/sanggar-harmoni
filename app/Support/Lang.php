@@ -17,7 +17,8 @@ class Lang
             'Bayar :amount dengan :method', 'Pilih cara bayar', 'Pembayaran sedang bermasalah. Coba lagi beberapa saat lagi.',
             'Gagal terhubung, cek koneksi internet.', 'Halaman sudah terlalu lama dibuka. Muat ulang halaman lalu coba lagi.',
         ],
-        'admin' => [
+        'admin' => [ 'Orang', 'Lagu',
+            'Halaman tambahan', 'Belum ada judul', 'Edit sendiri', 'Mengupload...', 'Ganti foto', 'Upload foto',
             'Tersalin', 'item ini', 'Hapus :what?', ':n anggota ditambahkan. Jangan lupa Simpan.', 'Tata Tertib', 'Program',
             'Tentang Karya', 'Lagu & Makna', 'Komposer', 'Profil Choir', 'Konduktor', 'Solois', 'Anggota Choir',
             'Pengiring', 'Nomor urut', 'Nama komposer', 'Nama pengisi', 'Nomor lagu', 'Jenis & suara (Chorus, SATB)',

@@ -6,12 +6,9 @@
   $tpl = $bk['template'];
   $size = $bk['size'];
   $print = $size === 'a5';
-  $plain = fn ($html) => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '<br/>', '<br />'], ' ', (string) $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
-  $paras = fn ($html) => array_values(array_filter(array_map('trim', preg_split('/<\/p>|<br\s*\/?>/i', (string) $html)), fn ($p) => trim(strip_tags($p)) !== ''));
   $web = collect($d['sections'])->keyBy('key');
   $set = collect($bk['sections'])->keyBy('key');
   $people = fn ($groups) => collect($groups)->sum(fn ($g) => count($g['people'] ?? []));
-  $songs = collect($d['program'])->flatMap(fn ($b) => collect($b['items'] ?? [])->filter(fn ($i) => !empty($i['song']['show'])))->values();
   $order = collect($bk['sections'])->filter(fn ($s) => $s['on'])->pluck('key')->all();
   $sponsors = collect($d['footer']['sponsors'] ?? [])->filter(fn ($s) => ($s['visible'] ?? true) && trim($s['name'] ?? '') !== '')->values();
   $contacts = collect($d['footer']['contacts'] ?? [])->filter(fn ($c) => trim($c['value'] ?? '') !== '')->values();
@@ -22,6 +19,7 @@
   $pageSize = ['a5' => 'A4 landscape', 'a4' => 'A4 portrait', 'digital' => '148mm 210mm'][$size];
   $tone = ['welcome' => 'alt', 'rules' => 'accent', 'program' => 'dark', 'about' => 'alt', 'songs' => 'alt', 'composer' => 'dark', 'choir' => 'dark', 'conductor' => 'dark', 'soloists' => 'dark', 'members' => 'alt', 'accompanists' => 'dark', 'officials' => 'accent'];
   $glyph = trim(view('booklet.deco', ['tpl' => $tpl, 'place' => 'glyph', 'orn' => $orn, 'uid' => 'g'])->render());
+  $src = fn ($key) => \App\Support\Booklet::source($d, $set[$key]);
   $heading = function ($key, $fallback, $label) use ($web, $set, $tone, $glyph) {
       $custom = trim($set[$key]['title'] ?? '');
       if ($custom !== '') {
@@ -38,13 +36,20 @@
           }
       }
       $eyebrow = trim($set[$key]['eyebrow'] ?? '') ?: (trim($web[$key]['eyebrow'] ?? '') ?: $label);
-      return '<div class="blk h" data-new data-tone="' . $tone[$key] . '"><span class="h-no"></span><div class="h-glyph">' . $glyph . '</div><span class="eyebrow">' . e($eyebrow) . '</span><h2>' . e($main) . ($accent !== '' ? ' <em>' . e($accent) . '</em>' : '') . '</h2></div>';
+      return '<div class="blk h" data-new' . (!empty($set[$key]['newPage']) ? ' data-break' : '') . ' data-tone="' . ($tone[$key] ?? 'alt') . '"><span class="h-no"></span><div class="h-glyph">' . $glyph . '</div><span class="eyebrow">' . e($eyebrow) . '</span><h2>' . e($main) . ($accent !== '' ? ' <em>' . e($accent) . '</em>' : '') . '</h2></div>';
   };
   $initials = function ($name) {
       $w = array_values(array_filter(preg_split('/\s+/u', preg_replace('/[^\p{L}\s]/u', '', (string) $name))));
       return mb_strtoupper(mb_substr($w[0] ?? '', 0, 1) . mb_substr($w[count($w) - 1] ?? '', 0, count($w) > 1 ? 1 : 0));
   };
   $poster = trim((string) ($d['hero']['poster'] ?? ''));
+  $wide = function ($src) {
+      $src = (string) $src;
+      if (!str_starts_with($src, '/uploads/')) return false;
+      $file = public_path(ltrim(parse_url($src, PHP_URL_PATH) ?: '', '/'));
+      $size = is_file($file) ? @getimagesize($file) : false;
+      return $size && $size[0] > $size[1] * 1.1;
+  };
   $silhouette = '<svg class="sil" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="44" r="21" fill="currentColor"/><path d="M8 120c3-26 20-40 42-40s39 14 42 40z" fill="currentColor"/></svg>';
   $deco = fn ($place, $uid = 'bk') => trim(view('booklet.deco', ['tpl' => $tpl, 'place' => $place, 'orn' => $orn, 'uid' => $uid, 'img' => $theme['ornamentImage'] ?? ''])->render());
 @endphp
@@ -114,10 +119,10 @@
         {!! $heading('welcome', __('Sambutan'), __('Kata pengantar')) !!}
         @foreach ($welcome as $p)<div class="blk para"><p>{{ $p }}</p></div>@endforeach
         @if ($bk['welcome']['name'] !== '')<div class="blk sign"><b>{{ $bk['welcome']['name'] }}</b>@if ($bk['welcome']['role'] !== '')<span>{{ $bk['welcome']['role'] }}</span>@endif</div>@endif
-      @elseif ($key === 'rules' && $d['houseRules'])
+      @elseif ($key === 'rules' && ($rules = $src('rules')))
         {!! $heading('rules', __('Tata Tertib'), __('Sebelum konser')) !!}
-        @foreach ($d['houseRules'] as $r)
-          <div class="blk rule"><span class="dot">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><div><strong>{{ $r['title'] }}</strong>@if ($plain($r['text']))<p>{{ $plain($r['text']) }}</p>@endif</div></div>
+        @foreach ($rules as $r)
+          <div class="blk rule"><span class="dot">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><div><strong>{{ $r['title'] }}</strong>@foreach (\App\Support\Booklet::paragraphs($r['text']) as $rp)<p>{{ $rp }}</p>@endforeach</div></div>
         @endforeach
       @elseif ($key === 'program' && $d['program'])
         @php $progHead = $heading('program', __('Susunan Acara'), __('Malam ini')); $sessNo = 0; @endphp
@@ -133,37 +138,65 @@
             @endforeach
           @endif
         @endforeach
-      @elseif ($key === 'about' && $plain($d['about']['body'] ?? ''))
+      @elseif ($key === 'about' && ($aboutP = \App\Support\Booklet::paragraphs($src('about')['text'] ?? '')))
         {!! $heading('about', __('Tentang Konser'), __('Catatan')) !!}
-        @foreach ($paras($d['about']['body']) as $p)<div class="blk para {{ $loop->first ? 'lead' : '' }}"><p>{{ $plain($p) }}</p></div>@endforeach
-      @elseif ($key === 'songs' && $songs->isNotEmpty())
+        @foreach ($aboutP as $p)<div class="blk para {{ $loop->first ? 'lead' : '' }}"><p>{{ $p }}</p></div>@endforeach
+      @elseif ($key === 'songs' && ($songList = $src('songs')))
         {!! $heading('songs', __('Lagu & Makna'), __('Di balik lagu')) !!}
-        @foreach ($songs as $i)
-          @php $s = $i['song']; @endphp
+        @foreach ($songList as $i)
           <div class="blk song">
-            <div class="song-h"><span class="dot">{{ $i['no'] }}</span><strong>{{ $i['title'] }}</strong></div>
-            <div class="tags">@foreach (array_filter([$s['type'] ?? '', $s['voice'] ?? '']) as $tg)<span class="tag">{{ $tg }}</span>@endforeach @if (!empty($s['scripture']))<span class="ref">{{ $s['scripture'] }}</span>@endif</div>
-            @if ($plain($s['notes'] ?? ''))<p class="note">{{ $plain($s['notes']) }}</p>@endif
+            <div class="song-h">@if ($i['no'] !== '')<span class="dot">{{ $i['no'] }}</span>@endif<strong>{{ $i['title'] }}</strong></div>
+            @if ($i['tags'] !== '' || $i['ref'] !== '')<div class="tags">@foreach (array_filter(array_map('trim', explode(',', $i['tags']))) as $tg)<span class="tag">{{ $tg }}</span>@endforeach @if ($i['ref'] !== '')<span class="ref">{{ $i['ref'] }}</span>@endif</div>@endif
+            @foreach (\App\Support\Booklet::paragraphs($i['note']) as $np)<p class="note">{{ $np }}</p>@endforeach
           </div>
         @endforeach
-      @elseif (in_array($key, ['composer', 'choir', 'conductor', 'soloists'], true))
+      @elseif (in_array($key, \App\Support\Booklet::PERSONS, true))
         @php
-          $list = match ($key) { 'composer' => $d['composers'], 'conductor' => $d['conductors'], 'soloists' => $d['soloists'], 'choir' => trim($d['choir']['name'] ?? '') !== '' ? [$d['choir'] + ['role' => '']] : [] };
+          $list = $src($key);
           $fb = ['composer' => __('Komposer'), 'choir' => __('Tentang Kami'), 'conductor' => __('Konduktor'), 'soloists' => __('Para Solois')][$key];
           $lb = ['composer' => __('Tentang komposer'), 'choir' => __('Profil'), 'conductor' => __('Kenali konduktor'), 'soloists' => __('Kenali solois')][$key];
         @endphp
         @if ($list)
           {!! $heading($key, $fb, $lb) !!}
           @foreach ($list as $p)
-            <div class="blk person {{ !empty($p['photo']) ? 'big' : '' }} {{ $loop->even ? 'flip' : '' }}">
-              <div class="ph">@if (!empty($p['photo']))<img src="{{ $p['photo'] }}" alt="">@else<span>{{ $initials($p['name']) }}</span>@endif</div>
+            @php
+              $size = $p['photo'] === '' ? 'none' : $p['size'];
+              $cls = match ($size) { 'none' => $p['photo'] === '' && $p['size'] !== 'none' ? '' : 'noph', 'small' => '', 'big' => 'big wide', default => 'big' . ($wide($p['photo']) ? ' wide' : '') };
+              $bio = \App\Support\Booklet::paragraphs($p['text']);
+              $inCard = [];
+              $len = 0;
+              while ($bio && (!$inCard || $len + mb_strlen($bio[0]) <= 550)) { $len += mb_strlen($bio[0]); $inCard[] = array_shift($bio); }
+            @endphp
+            <div class="blk person {{ $cls }} {{ $loop->even ? 'flip' : '' }}">
+              @if ($cls !== 'noph')<div class="ph">@if ($p['photo'] !== '' && $size !== 'none')<img src="{{ $p['photo'] }}" alt="">@else<span>{{ $initials($p['name']) }}</span>@endif</div>@endif
               <div class="pt">
-                @if (!empty($p['role']) || !empty($p['years']))<span class="role">{{ trim(($p['role'] ?? '') . (!empty($p['years']) ? ' ' . $p['years'] : '')) }}</span>@endif
+                @if ($p['role'] !== '')<span class="role">{{ $p['role'] }}</span>@endif
                 <strong>{{ $p['name'] }}</strong>
-                @foreach ($paras($p['bio'] ?? '') as $para)<p>{{ $plain($para) }}</p>@endforeach
+                @foreach ($inCard as $para)<p>{{ $para }}</p>@endforeach
               </div>
             </div>
+            @foreach ($bio as $para)<div class="blk para bio-more"><p>{{ $para }}</p></div>@endforeach
           @endforeach
+        @endif
+      @elseif (!empty($set[$key]['custom']))
+        @php
+          $cp = $set[$key];
+          $ct = $cp['title'] !== '' ? preg_split('/\s+/u', $cp['title']) : [];
+          $ca = count($ct) > 1 ? array_pop($ct) : '';
+          $cps = \App\Support\Booklet::paragraphs($cp['text']);
+          $first = array_shift($cps);
+        @endphp
+        @if ($cp['title'] !== '' || $cp['eyebrow'] !== '')
+          <div class="blk h" data-new{{ $cp['newPage'] ? ' data-break' : '' }} data-tone="alt"><span class="h-no"></span><div class="h-glyph">{!! $glyph !!}</div>@if ($cp['eyebrow'] !== '')<span class="eyebrow">{{ $cp['eyebrow'] }}</span>@endif<h2>{{ implode(' ', $ct) }}@if ($ca !== '') <em>{{ $ca }}</em>@endif</h2></div>
+        @endif
+        @if ($cp['photo'] !== '' || $first !== null)
+          <div class="blk free free-{{ $cp['photoPos'] }} {{ $cp['photo'] === '' ? 'nophoto' : '' }}" @if ($cp['title'] === '' && $cp['eyebrow'] === '') data-new{{ $cp['newPage'] ? ' data-break' : '' }} data-tone="alt" @endif>
+            @if ($cp['photo'] !== '' && $cp['photoPos'] !== 'bottom')<div class="free-ph"><img src="{{ $cp['photo'] }}" alt=""></div>@endif
+            @if ($first !== null)<div class="free-tx"><p>{{ $first }}</p>@if ($cp['photoPos'] === 'side')@foreach ($cps as $cx)<p>{{ $cx }}</p>@endforeach @php $cps = []; @endphp @endif</div>@endif
+            @if ($cp['photo'] !== '' && $cp['photoPos'] === 'bottom' && !$cps)<div class="free-ph"><img src="{{ $cp['photo'] }}" alt=""></div>@endif
+          </div>
+          @foreach ($cps as $cx)<div class="blk para"><p>{{ $cx }}</p></div>@endforeach
+          @if ($cp['photo'] !== '' && $cp['photoPos'] === 'bottom' && $cps)<div class="blk free free-bottom"><div class="free-ph"><img src="{{ $cp['photo'] }}" alt=""></div></div>@endif
         @endif
       @elseif (in_array($key, \App\Support\Booklet::PEOPLE, true) && $people($d[$key]))
         @php

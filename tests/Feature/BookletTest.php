@@ -162,4 +162,57 @@ class BookletTest extends TestCase
         $this->assertSame($sessions - 1, substr_count($html, 'data-cont'));
         $this->assertGreaterThan(1, $sessions);
     }
+
+    public function test_edit_sendiri_dan_halaman_tambahan(): void
+    {
+        $c = $this->event();
+        $this->login();
+        $sections = $this->sections([
+            'conductor' => ['mode' => 'own', 'newPage' => true, 'content' => [['name' => 'Nila Ernawati', 'role' => 'Pelatih', 'text' => "Paragraf satu.\n\nParagraf dua.", 'photo' => '/uploads/2026/12/nila.jpg', 'size' => 'none']]],
+            'rules' => ['mode' => 'own', 'content' => [['title' => 'Datang lebih awal', 'text' => 'Pintu dibuka 18.00.']]],
+            'songs' => ['mode' => 'own', 'content' => [['no' => '6', 'title' => 'Merry Christmas', 'tags' => '', 'ref' => '', 'note' => '']]],
+        ]);
+        $sections[] = ['key' => 'xabc', 'custom' => true, 'on' => true, 'eyebrow' => 'Dari kami', 'title' => 'Terima Kasih', 'text' => 'Terima kasih semua.', 'photo' => '/uploads/2026/12/foto.jpg', 'photoPos' => 'side'];
+        $this->post(route('admin.booklet.save', $c), ['booklet' => json_encode(['sections' => $sections])])->assertRedirect();
+
+        $html = $this->get(route('admin.booklet.view', $c))->assertOk()
+            ->assertSee('Nila Ernawati')->assertSee('Pelatih')->assertSee('Paragraf dua.')
+            ->assertDontSee('Stefanus Hadi Nugroho')
+            ->assertSee('Datang lebih awal')->assertDontSee('Ponsel dalam mode senyap')
+            ->assertSee('Merry Christmas')
+            ->assertSee('Terima <em>Kasih</em>', false)->assertSee('free free-side', false)->assertSee('/uploads/2026/12/foto.jpg')
+            ->assertDontSee('/uploads/2026/12/nila.jpg')
+            ->getContent();
+        $this->assertStringContainsString('data-break', $html);
+        $this->get(route('admin.edit', $c))->assertOk();
+    }
+
+    public function test_normalisasi_isi_sendiri(): void
+    {
+        $bk = Booklet::normalize(['sections' => [
+            ['key' => 'program', 'mode' => 'own', 'content' => ['x']],
+            ['key' => 'about', 'mode' => 'own', 'content' => ['text' => str_repeat('a', 7000)]],
+            ['key' => 'soloists', 'mode' => 'own', 'content' => [['name' => 'A', 'photo' => 'https://jahat.com/x.jpg', 'size' => 'raksasa']]],
+            ['key' => 'x../jahat', 'custom' => true],
+            ...array_map(fn ($n) => ['key' => 'x' . $n, 'custom' => true, 'photo' => '/uploads/../.env'], range(1, 12)),
+        ]]);
+        $s = collect($bk['sections'])->keyBy('key');
+        $this->assertSame('web', $s['program']['mode']);
+        $this->assertNull($s['program']['content']);
+        $this->assertSame(6000, mb_strlen($s['about']['content']['text']));
+        $this->assertSame('', $s['soloists']['content'][0]['photo']);
+        $this->assertSame('auto', $s['soloists']['content'][0]['size']);
+        $this->assertFalse($s->has('x../jahat'));
+        $this->assertCount(Booklet::MAX_PAGES, $s->filter(fn ($x) => !empty($x['custom'])));
+        $this->assertSame('', $s['x1']['photo']);
+    }
+
+    public function test_ikut_web_mengambil_isi_web(): void
+    {
+        $c = $this->event();
+        $web = Booklet::fromWeb($c->content(), 'conductor');
+        $this->assertNotEmpty($web);
+        $this->assertArrayHasKey('text', $web[0]);
+        $this->assertStringNotContainsString('<p>', $web[0]['text']);
+    }
 }
