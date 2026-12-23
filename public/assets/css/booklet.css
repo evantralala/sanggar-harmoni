@@ -601,7 +601,8 @@ body:not(.ready) .bk-out::before { content: ""; display: block; width: 40px; hei
 .person.big:not(.wide) .ph, .person.big.flip:not(.wide) .ph { float: left; width: 32mm; margin: 0 5mm 4mm 0; background: none; padding: 0; transform: none; box-shadow: none; }
 .person.big:not(.wide) .ph img { width: 32mm; height: 40mm; max-height: none; object-fit: cover; object-position: 50% 20%; border-radius: 16mm 16mm 1.5mm 1.5mm; border: .8pt solid var(--acc); box-shadow: 0 0 0 1.2mm rgba(0, 0, 0, .22), 0 0 0 1.6mm color-mix(in srgb, var(--acc) 45%, transparent); }
 .person.big:not(.wide) .pt { padding: 0; }
-.person.big:not(.wide) .pt .role { display: block; margin-top: 12mm; }
+.person.big:not(.wide) .pn { min-height: 40mm; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: .5mm; }
+.person.big:not(.wide) .pn .role { display: block; }
 .person.big:not(.wide) .pt strong { font-size: 17pt; }
 .person.big:not(.wide) .pt p:first-of-type { clear: both; padding-top: 1.6mm; border-top: .5pt solid color-mix(in srgb, var(--acc) 35%, transparent); }
 .person.big:not(.wide) .pt p { font-size: 9.2pt; line-height: 1.48; margin-bottom: 1.8mm; }
@@ -610,3 +611,4 @@ body:not(.ready) .bk-out::before { content: ""; display: block; width: 40px; hei
 .tpl-modern .person.big:not(.wide) .pt strong { font-size: 19pt; }
 .person.big.wide.tight .ph img, .person.big.wide.tighter .ph img { object-fit: cover; object-position: 50% 35%; }
 .person.snugger .pt p { font-size: 8.7pt !important; line-height: 1.42 !important; margin-bottom: 1.4mm !important; }
+.person.big:not(.wide) .pn strong { margin-bottom: 0; line-height: 1.05; }

@@ -171,8 +171,7 @@
             <div class="blk person {{ $cls }} {{ $loop->even ? 'flip' : '' }}">
               @if ($cls !== 'noph')<div class="ph">@if ($p['photo'] !== '' && $size !== 'none')<img src="{{ $p['photo'] }}" alt="">@else<span>{{ $initials($p['name']) }}</span>@endif</div>@endif
               <div class="pt">
-                @if ($p['role'] !== '')<span class="role">{{ $p['role'] }}</span>@endif
-                <strong>{{ $p['name'] }}</strong>
+                <div class="pn">@if ($p['role'] !== '')<span class="role">{{ $p['role'] }}</span>@endif<strong>{{ $p['name'] }}</strong></div>
                 @foreach ($inCard as $para)<p>{{ $para }}</p>@endforeach
               </div>
             </div>
