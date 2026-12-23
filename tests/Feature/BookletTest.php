@@ -152,4 +152,14 @@ class BookletTest extends TestCase
             $this->assertArrayHasKey($k, $en, $k);
         }
     }
+
+    public function test_sesi_program_berikutnya_di_halaman_baru(): void
+    {
+        $c = $this->event();
+        $this->login();
+        $sessions = collect($c->content()['program'])->filter(fn ($b) => ($b['type'] ?? '') !== 'intermission')->count();
+        $html = $this->get(route('admin.booklet.view', $c))->assertOk()->getContent();
+        $this->assertSame($sessions - 1, substr_count($html, 'data-cont'));
+        $this->assertGreaterThan(1, $sessions);
+    }
 }

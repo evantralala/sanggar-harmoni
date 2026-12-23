@@ -64,6 +64,10 @@
           if (used > b.clientHeight * 0.62) open(t);
           else node.classList.add('gap');
         }
+      } else if (el.hasAttribute('data-cont')) {
+        var cn = node.querySelector('.h-no');
+        if (cn) cn.textContent = String(chapter).padStart(2, '0');
+        if (!cur || body().children.length) open(t);
       } else if (!cur) open();
       body().appendChild(node);
       if (fits()) return;

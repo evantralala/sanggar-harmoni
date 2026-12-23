@@ -120,11 +120,13 @@
           <div class="blk rule"><span class="dot">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><div><strong>{{ $r['title'] }}</strong>@if ($plain($r['text']))<p>{{ $plain($r['text']) }}</p>@endif</div></div>
         @endforeach
       @elseif ($key === 'program' && $d['program'])
-        {!! $heading('program', __('Susunan Acara'), __('Malam ini')) !!}
+        @php $progHead = $heading('program', __('Susunan Acara'), __('Malam ini')); $sessNo = 0; @endphp
+        {!! $progHead !!}
         @foreach ($d['program'] as $b)
           @if (($b['type'] ?? '') === 'intermission')
             <div class="blk break"><span>{{ in_array(trim($b['title'] ?? ''), ['', 'Istirahat'], true) ? __('Istirahat') : $b['title'] }}@if (!empty($b['time']) && ($b['showTime'] ?? true)) <small>{{ preg_match('/^\s*(\d+)\s*menit\s*$/u', $b['time'], $mm) ? __(':n menit', ['n' => $mm[1]]) : $b['time'] }}</small>@endif</span></div>
           @else
+            @if ($sessNo++ > 0){!! str_replace('data-new', 'data-cont', $progHead) !!}@endif
             @if (trim($b['title'] ?? '') !== '')<div class="blk sess keep"><span>{{ $b['title'] }}</span>@if (!empty($b['time']) && ($b['showTime'] ?? true))<small>{{ $b['time'] }}</small>@endif</div>@endif
             @foreach ($b['items'] ?? [] as $i)
               <div class="blk item"><span class="num">{{ str_pad($i['no'], 2, '0', STR_PAD_LEFT) }}</span><div class="it"><strong>{{ $i['title'] }}</strong>@if ($i['performer'])<span class="perf">{{ $i['performer'] }}</span>@endif</div>@if ($i['composer'])<span class="by">{{ $i['composer'] }}</span>@endif</div>
