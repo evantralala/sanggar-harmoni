@@ -1028,5 +1028,9 @@
     "Ganti foto": "Change photo",
     "Upload foto": "Upload photo",
     "Lagu": "Song",
-    "Orang": "Person"
+    "Orang": "Person",
+    "Sudah diubah untuk booklet. Web tidak ikut berubah.": "Changed for the booklet. The website stays the same.",
+    "Isi ini sama dengan web. Ubah langsung kalau booklet perlu beda.": "This matches the website. Edit it directly if the booklet should differ.",
+    "Diubah untuk booklet": "Changed for booklet",
+    "Samakan dengan web": "Match the website"
 }

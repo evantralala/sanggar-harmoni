@@ -36,7 +36,7 @@
   <a class="btn small ghost back-link" href="{{ route('admin.edit', $concert) }}">{{ $concert->label() }}</a>
   <h1 class="page-title"><em>{{ __('Booklet') }}</em></h1>
 
-  <form class="card bk-set" method="POST" action="{{ route('admin.booklet.save', $concert) }}" x-data="booklet(@js($booklet))" @submit="$refs.data.value = JSON.stringify(bk)">
+  <form class="card bk-set" method="POST" action="{{ route('admin.booklet.save', $concert) }}" x-data="booklet(@js($booklet))" @submit="$refs.data.value = pack()">
     @csrf
     <input type="hidden" name="booklet" x-ref="data">
 
@@ -75,7 +75,7 @@
         <div class="bk-top">
           <button type="button" class="bk-name" @click="open = open === s.key ? '' : s.key">
             <b x-text="s.custom ? t('Halaman tambahan') : hint[s.key].label"></b>
-            <small x-text="s.custom ? (s.title || t('Belum ada judul')) : (s.mode === 'own' ? t('Edit sendiri') : (s.title || hint[s.key].title))"></small>
+            <small x-text="s.custom ? (s.title || t('Belum ada judul')) : (edited(s) ? t('Diubah untuk booklet') : s.title)"></small>
           </button>
           <button type="button" class="icon" :disabled="i === 0" @click="move(i, -1)" title="{{ __('Naik') }}">&#9650;</button>
           <button type="button" class="icon" :disabled="i === bk.sections.length - 1" @click="move(i, 1)" title="{{ __('Turun') }}">&#9660;</button>
@@ -128,20 +128,12 @@
 
           <template x-if="editable.includes(s.key)">
             <div>
-              <div class="field">
-                <span>{{ __('Isi di booklet') }}</span>
-                <div class="bk-seg">
-                  <label :class="{ on: s.mode !== 'own' }"><input type="radio" :checked="s.mode !== 'own'" @change="useWeb(s)">{{ __('Ikut web') }}</label>
-                  <label :class="{ on: s.mode === 'own' }"><input type="radio" :checked="s.mode === 'own'" @change="useOwn(s)">{{ __('Edit sendiri') }}</label>
-                </div>
-                <small class="muted" x-show="s.mode === 'own'">{{ __('Perubahan di sini hanya untuk booklet, web tidak ikut berubah.') }}</small>
-              </div>
-
-              <template x-if="s.mode === 'own' && s.key === 'about'">
+              <p class="bk-note" x-text="edited(s) ? t('Sudah diubah untuk booklet. Web tidak ikut berubah.') : t('Isi ini sama dengan web. Ubah langsung kalau booklet perlu beda.')"></p>
+              <template x-if="s.key === 'about'">
                 <label class="field"><span>{{ __('Teks') }}</span><textarea x-model="s.content.text" rows="10" maxlength="6000"></textarea><small class="muted">{{ __('Pisahkan paragraf dengan satu baris kosong.') }}</small></label>
               </template>
 
-              <template x-if="s.mode === 'own' && s.key === 'rules'">
+              <template x-if="s.key === 'rules'">
                 <div>
                   <template x-for="(r, ri) in s.content" :key="ri">
                     <div class="bk-item">
@@ -154,7 +146,7 @@
                 </div>
               </template>
 
-              <template x-if="s.mode === 'own' && s.key === 'songs'">
+              <template x-if="s.key === 'songs'">
                 <div>
                   <template x-for="(r, ri) in s.content" :key="ri">
                     <div class="bk-item">
@@ -168,7 +160,7 @@
                 </div>
               </template>
 
-              <template x-if="s.mode === 'own' && persons.includes(s.key)">
+              <template x-if="persons.includes(s.key)">
                 <div>
                   <template x-for="(r, ri) in s.content" :key="ri">
                     <div class="bk-item">
@@ -201,7 +193,7 @@
           <div class="bk-row"><span>{{ __('Mulai di halaman baru') }}</span><label class="switch inline"><input type="checkbox" x-model="s.newPage"><span></span></label></div>
           <p class="bk-err" x-show="err" x-text="err"></p>
           <div class="bk-acts">
-            <button type="button" class="btn small ghost" x-show="s.mode === 'own'" @click="useWeb(s)">{{ __('Kembali ikut web') }}</button>
+            <button type="button" class="btn small ghost" x-show="edited(s)" @click="useWeb(s)">{{ __('Samakan dengan web') }}</button>
             <button type="button" class="btn small danger" x-show="s.custom" @click="bk.sections.splice(i, 1)">{{ __('Hapus halaman') }}</button>
           </div>
         </div>
@@ -244,13 +236,37 @@
         if (j < 0 || j >= list.length) return;
         list.splice(j, 0, list.splice(i, 1)[0]);
       },
-      useOwn(s) {
-        if (!s.content) s.content = JSON.parse(JSON.stringify(this.web[s.key]));
-        s.mode = 'own';
+      init() {
+        this.bk.sections.forEach((s) => {
+          if (this.editable.includes(s.key) && (s.mode !== 'own' || !s.content)) s.content = this.copy(this.web[s.key]);
+          if (!s.custom && this.hint[s.key]) {
+            if (s.title === '') s.title = this.hint[s.key].title;
+            if (s.eyebrow === '') s.eyebrow = this.hint[s.key].eyebrow;
+          }
+        });
+      },
+      copy(v) {
+        return JSON.parse(JSON.stringify(v));
+      },
+      edited(s) {
+        return this.editable.includes(s.key) && !!s.content && JSON.stringify(s.content) !== JSON.stringify(this.web[s.key]);
       },
       useWeb(s) {
-        s.mode = 'web';
-        s.content = null;
+        s.content = this.copy(this.web[s.key]);
+      },
+      pack() {
+        const out = this.copy(this.bk);
+        out.sections.forEach((s) => {
+          if (!s.custom && this.hint[s.key]) {
+            if (s.title.trim() === this.hint[s.key].title) s.title = '';
+            if (s.eyebrow.trim() === this.hint[s.key].eyebrow) s.eyebrow = '';
+          }
+          if (!this.editable.includes(s.key)) return;
+          const own = JSON.stringify(s.content) !== JSON.stringify(this.web[s.key]);
+          s.mode = own ? 'own' : 'web';
+          if (!own) s.content = null;
+        });
+        return JSON.stringify(out);
       },
       addPage() {
         const key = 'x' + Date.now().toString(36);

@@ -49,6 +49,7 @@ class BookletTest extends TestCase
         $this->login();
         $this->get(route('admin.booklet', $c))->assertOk()
             ->assertSee('Maroon Malam')->assertSee('Kaca patri')->assertSee('A5 lipat')
+            ->assertSee('Samakan dengan web')->assertDontSee('Kembali ikut web')
             ->assertSee(route('admin.booklet.preview', $c), false);
         $this->get(route('admin.edit', $c))->assertSee(route('admin.booklet', $c), false);
     }
