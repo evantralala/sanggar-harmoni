@@ -40,6 +40,89 @@
     var open = function (t) { tone = t || tone; cur = page(tone); stage.appendChild(cur); pages.push(cur); return cur; };
     var body = function () { return cur.querySelector('.pg-body'); };
     var fits = function () { var b = body(); return b.scrollHeight <= b.clientHeight + 1; };
+    var extra = function (from, cls, text) {
+      var n = document.createElement('div');
+      n.className = 'blk ' + cls;
+      n.setAttribute('data-s', from.getAttribute('data-s'));
+      ['dense', 'denser', 'densest'].forEach(function (c) { if (from.classList.contains(c)) n.classList.add(c); });
+      var p = document.createElement('p');
+      p.textContent = text;
+      n.appendChild(p);
+      return n;
+    };
+    var split = function (node) {
+      if (!node.classList.contains('para') || node.classList.contains('lead') || node.classList.contains('sub')) return false;
+      var p = node.querySelector('p');
+      var text = p ? p.textContent : '';
+      var parts = text.match(/[^.!?]+[.!?]+["\u201d\u2019)]*\s*|[^.!?]+$/g) || [];
+      if (parts.length < 2) return false;
+      for (var k = parts.length - 1; k >= 1; k--) {
+        p.textContent = parts.slice(0, k).join('').trim();
+        if (fits()) {
+          var tail = extra(node, node.className.replace(/\bblk\b|\bgap\b|\bdense\w*\b/g, '').trim() + ' cont', parts.slice(k).join('').trim());
+          place(tail);
+          return true;
+        }
+      }
+      p.textContent = text;
+      return false;
+    };
+    var squeeze = function (node) {
+      if (!node.classList.contains('person')) return;
+      if (node.classList.contains('wide') && !node.classList.contains('landscape')) node.classList.remove('wide');
+      ['tight', 'snug', 'tighter'].forEach(function (c) { if (!fits()) node.classList.add(c); });
+      if (fits()) return;
+      var spill = [];
+      var ps = node.querySelectorAll('.pt p');
+      for (var i = ps.length - 1; i >= 1 && !fits(); i--) {
+        spill.unshift(ps[i].textContent);
+        ps[i].remove();
+      }
+      if (!spill.length) return;
+      var parts = spill[0].match(/[^.!?]+[.!?]+["\u201d\u2019)]*\s*|[^.!?]+$/g) || [];
+      var pt = node.querySelector('.pt');
+      for (var k = parts.length - 1; k >= 1; k--) {
+        var np = document.createElement('p');
+        np.textContent = parts.slice(0, k).join('').trim();
+        pt.appendChild(np);
+        if (fits()) { spill[0] = parts.slice(k).join('').trim(); break; }
+        np.remove();
+      }
+      var head = null;
+      for (var h = node.previousElementSibling; h; h = h.previousElementSibling) {
+        if (h.classList.contains('h')) { head = h.querySelector('h2'); break; }
+      }
+      var label = extra(node, 'para sub keep cont-h', (head ? head.textContent.trim() + ' ' : '') + '(' + cfg.cont + ')');
+      place(label);
+      spill.forEach(function (t) { place(extra(node, 'para bio-more', t)); });
+    };
+    var place = function (node) {
+      if (!cur) open();
+      body().appendChild(node);
+      if (fits()) return;
+      if (body().children.length > 1 && split(node)) return;
+      var moved = [node];
+      body().removeChild(node);
+      node.classList.remove('gap');
+      var prev = body().lastElementChild;
+      while (prev && prev.classList.contains('keep') && body().children.length > 1) {
+        moved.unshift(prev);
+        body().removeChild(prev);
+        prev = body().lastElementChild;
+      }
+      var head = body().lastElementChild;
+      if (head && head.classList.contains('h')) {
+        moved.unshift(head);
+        body().removeChild(head);
+        head.classList.remove('gap');
+        if (!body().children.length) { stage.removeChild(cur); pages.pop(); }
+      }
+      open();
+      moved.forEach(function (n) { body().appendChild(n); });
+      if (fits()) return;
+      if (node.classList.contains('person')) squeeze(node);
+      else split(node);
+    };
 
     Array.prototype.forEach.call(src.children, function (el) {
       var node = el.cloneNode(true);
@@ -69,26 +152,7 @@
         if (cn) cn.textContent = String(chapter).padStart(2, '0');
         if (!cur || body().children.length) open(t);
       } else if (!cur) open();
-      body().appendChild(node);
-      if (fits()) return;
-      var moved = [node];
-      body().removeChild(node);
-      node.classList.remove('gap');
-      var prev = body().lastElementChild;
-      while (prev && prev.classList.contains('keep') && body().children.length > 1) {
-        moved.unshift(prev);
-        body().removeChild(prev);
-        prev = body().lastElementChild;
-      }
-      var head = body().lastElementChild;
-      if (head && head.classList.contains('h')) {
-        moved.unshift(head);
-        body().removeChild(head);
-        head.classList.remove('gap');
-        if (!body().children.length) { stage.removeChild(cur); pages.pop(); }
-      }
-      open();
-      moved.forEach(function (n) { body().appendChild(n); });
+      place(node);
     });
 
     if (tries < 6) {

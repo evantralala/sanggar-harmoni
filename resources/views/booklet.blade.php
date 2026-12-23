@@ -140,7 +140,10 @@
         @endforeach
       @elseif ($key === 'about' && ($aboutP = \App\Support\Booklet::paragraphs($src('about')['text'] ?? '')))
         {!! $heading('about', __('Tentang Konser'), __('Catatan')) !!}
-        @foreach ($aboutP as $p)<div class="blk para {{ $loop->first ? 'lead' : '' }}"><p>{{ $p }}</p></div>@endforeach
+        @foreach ($aboutP as $p)
+          @php $isSub = mb_strlen($p) <= 90 && !preg_match('/[.!?:;,]$/u', $p); @endphp
+          <div class="blk para {{ $isSub ? 'sub keep' : ($loop->first ? 'lead' : '') }}"><p>{{ $p }}</p></div>
+        @endforeach
       @elseif ($key === 'songs' && ($songList = $src('songs')))
         {!! $heading('songs', __('Lagu & Makna'), __('Di balik lagu')) !!}
         @foreach ($songList as $i)
@@ -161,11 +164,9 @@
           @foreach ($list as $p)
             @php
               $size = $p['photo'] === '' ? 'none' : $p['size'];
-              $cls = match ($size) { 'none' => $p['photo'] === '' && $p['size'] !== 'none' ? '' : 'noph', 'small' => '', 'big' => 'big wide', default => 'big' . ($wide($p['photo']) ? ' wide' : '') };
-              $bio = \App\Support\Booklet::paragraphs($p['text']);
-              $inCard = [];
-              $len = 0;
-              while ($bio && (!$inCard || $len + mb_strlen($bio[0]) <= 550)) { $len += mb_strlen($bio[0]); $inCard[] = array_shift($bio); }
+              $land = $p['photo'] !== '' && $wide($p['photo']);
+              $cls = match ($size) { 'none' => $p['photo'] === '' && $p['size'] !== 'none' ? '' : 'noph', 'small' => '', 'big' => 'big wide', default => 'big' . ($land ? ' wide' : '') } . ($land ? ' landscape' : '');
+              $inCard = \App\Support\Booklet::paragraphs($p['text']);
             @endphp
             <div class="blk person {{ $cls }} {{ $loop->even ? 'flip' : '' }}">
               @if ($cls !== 'noph')<div class="ph">@if ($p['photo'] !== '' && $size !== 'none')<img src="{{ $p['photo'] }}" alt="">@else<span>{{ $initials($p['name']) }}</span>@endif</div>@endif
@@ -175,7 +176,6 @@
                 @foreach ($inCard as $para)<p>{{ $para }}</p>@endforeach
               </div>
             </div>
-            @foreach ($bio as $para)<div class="blk para bio-more"><p>{{ $para }}</p></div>@endforeach
           @endforeach
         @endif
       @elseif (!empty($set[$key]['custom']))
@@ -195,7 +195,7 @@
             @if ($first !== null)<div class="free-tx"><p>{{ $first }}</p>@if ($cp['photoPos'] === 'side')@foreach ($cps as $cx)<p>{{ $cx }}</p>@endforeach @php $cps = []; @endphp @endif</div>@endif
             @if ($cp['photo'] !== '' && $cp['photoPos'] === 'bottom' && !$cps)<div class="free-ph"><img src="{{ $cp['photo'] }}" alt=""></div>@endif
           </div>
-          @foreach ($cps as $cx)<div class="blk para"><p>{{ $cx }}</p></div>@endforeach
+          @foreach ($cps as $cx)<div class="blk para {{ mb_strlen($cx) <= 90 && !preg_match('/[.!?:;,]$/u', $cx) ? 'sub keep' : '' }}"><p>{{ $cx }}</p></div>@endforeach
           @if ($cp['photo'] !== '' && $cp['photoPos'] === 'bottom' && $cps)<div class="blk free free-bottom"><div class="free-ph"><img src="{{ $cp['photo'] }}" alt=""></div></div>@endif
         @endif
       @elseif (in_array($key, \App\Support\Booklet::PEOPLE, true) && $people($d[$key]))
@@ -251,7 +251,7 @@
   <main id="bkOut" class="bk-out"></main>
 
   <script>
-    window.BOOKLET = { size: @json($size), back: {{ $bk['back'] ? 'true' : 'false' }}, blank: @json(__('Catatan')), pages: @json(__(':n halaman')), sheets: @json(__(':n lembar A4')) };
+    window.BOOKLET = { size: @json($size), cont: @json(__('lanjutan')), back: {{ $bk['back'] ? 'true' : 'false' }}, blank: @json(__('Catatan')), pages: @json(__(':n halaman')), sheets: @json(__(':n lembar A4')) };
   </script>
   <script src="{{ asset('assets/js/booklet.js') }}?v={{ filemtime(public_path('assets/js/booklet.js')) }}"></script>
 </body>
