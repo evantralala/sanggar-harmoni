@@ -162,6 +162,18 @@
     document.body.classList.add('ready');
   }
 
-  var go = function () { setTimeout(run, 50); };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener('load', go);
+  var images = function () {
+    var list = Array.prototype.slice.call(src.querySelectorAll('img'));
+    return Promise.all(list.map(function (img) {
+      if (img.complete && img.naturalWidth) return null;
+      return new Promise(function (done) {
+        var pre = new Image();
+        pre.onload = pre.onerror = done;
+        pre.src = img.currentSrc || img.src;
+        setTimeout(done, 10000);
+      });
+    }));
+  };
+  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.all([fonts, images()]).then(function () { setTimeout(run, 50); });
 })();
