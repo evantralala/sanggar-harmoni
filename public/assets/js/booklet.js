@@ -52,12 +52,17 @@
     };
     var split = function (node) {
       if (!node.classList.contains('para') || node.classList.contains('lead') || node.classList.contains('sub')) return false;
+      var before = node.previousElementSibling;
+      if (before && before.classList.contains('sub')) return false;
       var p = node.querySelector('p');
       var text = p ? p.textContent : '';
       var parts = text.match(/[^.!?]+[.!?]+["\u201d\u2019)]*\s*|[^.!?]+$/g) || [];
       if (parts.length < 2) return false;
       for (var k = parts.length - 1; k >= 1; k--) {
-        p.textContent = parts.slice(0, k).join('').trim();
+        var keep = parts.slice(0, k).join('').trim();
+        var rest = parts.slice(k).join('').trim();
+        if (keep.length < 180 || rest.length < 120) continue;
+        p.textContent = keep;
         if (fits()) {
           var tail = extra(node, node.className.replace(/\bblk\b|\bgap\b|\bdense\w*\b/g, '').trim() + ' cont', parts.slice(k).join('').trim());
           place(tail);
